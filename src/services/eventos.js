@@ -1,0 +1,40 @@
+import {
+  addDoc,
+  collection,
+  doc,
+  getDocs,
+  serverTimestamp,
+  updateDoc,
+} from "firebase/firestore";
+import { db } from "../firebase";
+
+function obtenerEventosRef() {
+  if (!db) {
+    throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  }
+  return collection(db, "eventos");
+}
+
+export async function guardarEvento(evento) {
+  const documento = await addDoc(obtenerEventosRef(), {
+    ...evento,
+    estado: evento.estado || "activo",
+    creadoEn: serverTimestamp(),
+  });
+  return documento.id;
+}
+
+export async function cargarEvento() {
+  const snapshot = await getDocs(obtenerEventosRef());
+  return snapshot.docs.map((documento) => ({
+    id: documento.id,
+    ...documento.data(),
+  }));
+}
+
+export async function cancelarEvento(id) {
+  if (!db) {
+    throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  }
+  await updateDoc(doc(db, "eventos", id), { estado: "cancelado" });
+}
