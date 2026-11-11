@@ -68,66 +68,29 @@ export default function Catalogo({ refreshToken = 0 }) {
   const eventosMostrados = mostrandoEjemplo ? [eventoDeEjemplo] : eventos;
 
   return (
-    <main
-      style={{
-        width: "min(100% - 32px, 1040px)",
-        margin: "40px auto",
-        color: "#30283b",
-        textAlign: "left",
-      }}
-    >
+    <main>
       <header style={{ marginBottom: "24px" }}>
-        <p
-          style={{
-            margin: "0 0 8px",
-            color: "#7651a5",
-            fontSize: "12px",
-            fontWeight: "700",
-            letterSpacing: "1.2px",
-            textTransform: "uppercase",
-          }}
-        >
+        <p>
           Agenda Ibero
         </p>
-        <h1 style={{ margin: "0 0 8px", fontSize: "32px" }}>Próximos eventos</h1>
-        <p style={{ margin: 0, color: "#716b75", fontSize: "14px" }}>
-          Consulta los eventos de nuestra comunidad.
-        </p>
+        <h1>Próximos eventos</h1>
+        <p>Consulta los eventos de nuestra comunidad.</p>
       </header>
 
-      {error && (
-        <p
-          role="alert"
-          style={{
-            marginBottom: "20px",
-            padding: "12px",
-            borderRadius: "8px",
-            background: "#fff1ef",
-            color: "#913d34",
-          }}
-        >
-          {error}
-        </p>
-      )}
+      {error && (<p role="alert">{error}</p>)}
 
       {cargando ? (
-        <p style={{ color: "#716b75" }}>Cargando eventos...</p>
+        <p>Cargando eventos...</p>
       ) : (
         <>
           {mostrandoEjemplo && (
-            <p style={{ margin: "0 0 12px", color: "#716b75", fontSize: "13px" }}>
+            <p>
               {error
                 ? "Tarjeta de ejemplo para mostrar el diseño; no está guardada."
                 : "Ejemplo de tarjeta. Al crear eventos aparecerán aquí."}
             </p>
           )}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 290px), 340px))",
-              gap: "22px",
-            }}
-          >
+          <div>
             {eventosMostrados.map((evento) => (
               <EventCard
                 key={evento.id}
@@ -138,26 +101,13 @@ export default function Catalogo({ refreshToken = 0 }) {
               />
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setCargando(true);
-              setError("");
-              setActualizar((valor) => valor + 1);
-            }}
+          <button type="button" onClick={() => {
+            setCargando(true);
+            setError("");
+            setActualizar((valor) => valor + 1);
+          }}
             disabled={cargando}
-            style={{
-              marginTop: "22px",
-              padding: "9px 14px",
-              border: "1px solid #d9d1e2",
-              borderRadius: "8px",
-              background: "#fff",
-              color: "#68468e",
-              cursor: "pointer",
-            }}
-          >
-            Actualizar catálogo
-          </button>
+          > Actualizar catálogo </button>
         </>
       )}
     </main>
