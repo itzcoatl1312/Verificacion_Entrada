@@ -6,24 +6,26 @@ El proyecto consiste en desarrollar un prototipo web que permita administrar y v
 
 ## 2. Problema
 
-Los procesos manuales de registro y revisión de accesos pueden ocasionar demoras, errores de captura, registros duplicados y dificultades para identificar si una persona cuenta con autorización para ingresar. Además, cuando la información se encuentra dispersa, consultar quién ingresó y cuándo puede resultar complicado.
+El control de acceso en eventos suele presentar vulnerabilidades asociadas al uso indebido de entradas, tales como la clonación, la reventa no autorizada y el ingreso en fechas no correspondientes. Estas incidencias no solo generan fricción con los asistentes, sino que dificultan la logística organizativa, debido a la necesidad de verificar manualmente la autenticidad de los boletos y controlar el flujo de personas. 
+
 
 ## 3. Usuarios del sistema
 
-- **Administrador:** registra usuarios, configura autorizaciones y consulta el historial.
-- **Personal de seguridad:** escanea los códigos QR y revisa el resultado de la validación.
-- **Visitante o usuario autorizado:** recibe y presenta su código QR para solicitar el acceso.
+- **Administrador:** crea los eventos.
+- **Visitante:** que reserva su boleto y presenta su código
+- **validador:** lo escanea en la entrada
 
 ## 4. Solución propuesta
 
 Desarrollar una aplicación web que permita:
+
+Para abordar esta problemática, se desarrollará un prototipo web con React y JavaScript, integrado a Firebase como base de datos en tiempo real, diseñado para la gestión de eventos y la validación de boletos mediante códigos QR únicos y dinámicos. Este proyecto busca demostrar la viabilidad técnica y operativa de la solución, sentando las bases para su futura escalabilidad en eventos de mayor concurrencia.
 
 1. Registrar y consultar usuarios.
 2. Crear autorizaciones de acceso.
 3. Generar un código QR asociado a cada autorización.
 4. Validar el código QR al momento del ingreso.
 5. Mostrar si el acceso está autorizado, vencido, cancelado o ya utilizado.
-6. Guardar un registro de cada intento de validación.
 
 ## 5. Objetivo general
 
