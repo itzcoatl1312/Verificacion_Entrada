@@ -44,21 +44,19 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
     setError("");
   }
 
-  async function enviarFormulario(event) {
-    event.preventDefault()
-    const resultado = validarEvento(evento)
+  async function guardar(publicar) {
+    const resultado = validarEvento(evento);
     if (!resultado.valido) {
-      setError(resultado.errores.join(". "))
+      setError(resultado.errores.join(". "));
       return;
     }
-
-    setGuardando(true)
-    setError("")
-    try {
-        await guardarEvento({...evento,...(creadoPor ? { creadoPor } : {}),
-        capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,})
-      setEvento(eventoInicial)
-      onGuardado?.()
+    setGuardando(true);
+    setError("");
+    try {await guardarEvento({...evento,...(creadoPor ? { creadoPor } : {}),capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,
+        estado: publicar ? "publicado" : "borrador",
+      });
+      setEvento(eventoInicial);
+      onGuardado?.(publicar);
     } catch (errorGuardado) {
       setError(errorGuardado.message || "No fue posible guardar el evento.");
     } finally {
@@ -69,7 +67,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
   return (
     <section>
       <form
-        onSubmit={enviarFormulario}
+        onSubmit={(event) => event.preventDefault()}
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "14px" }}
       >
         <input
@@ -178,22 +176,22 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
           />
         )}
 
-        <button
-          type="submit"
-          disabled={guardando}
-          style={{
-            minHeight: "42px",
-            padding: "10px 16px",
-            border: 0,
-            borderRadius: "8px",
-            background: "#7651a5",
-            color: "#fff",
-            fontWeight: "700",
-            cursor: guardando ? "wait" : "pointer",
-          }}
-        >
-          {guardando ? "Guardando..." : "Guardar evento"}
-        </button>
+        <div style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => guardar(false)}
+            disabled={guardando}
+            style={{ padding: "10px 16px", border: "1px solid #7651a5", borderRadius: "8px", background: "#fff", color: "#7651a5", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+          >Guardar borrador
+          </button>
+          <button
+            type="button"
+            onClick={() => guardar(true)}
+            disabled={guardando}
+            style={{ padding: "10px 16px", border: 0, borderRadius: "8px", background: "#7651a5", color: "#fff", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+          >Publicar evento
+          </button>
+        </div>
       </form>
 
       {error && (
