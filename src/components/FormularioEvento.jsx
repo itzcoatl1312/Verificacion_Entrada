@@ -11,7 +11,16 @@ const estiloCampo = {
   background: "#fff",
   color: "#30283b",
   font: "inherit",
+  fontSize: "14px",
   boxSizing: "border-box",
+};
+
+const estiloEtiqueta = {
+  display: "block",
+  marginBottom: "6px",
+  color: "#30283b",
+  fontSize: "13px",
+  fontWeight: "600",
 };
 
 const eventoInicial = {
@@ -40,7 +49,10 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
 
   function actualizarCampo(event) {
     const { name, value, type, checked } = event.target;
-    setEvento((actual) => ({...actual,[name]: type === "checkbox" ? checked : value, }))
+    setEvento((actual) => ({
+      ...actual,
+      [name]: type === "checkbox" ? checked : value,
+    }));
     setError("");
   }
 
@@ -65,116 +77,103 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
   }
 
   return (
-    <section>
+    <section
+      style={{
+        background: "#fff",
+        border: "1px solid #e8e3dc",
+        borderRadius: "12px",
+        padding: "24px",
+        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.02)",
+      }}
+    >
       <form
         onSubmit={(event) => event.preventDefault()}
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "14px" }}
       >
-        <input
-          type="text"
-          name="nombre"
-          id="nombre"
-          value={evento.nombre}
-          onChange={actualizarCampo}
-          placeholder="Nombre del evento"
-          required
-          style={estiloCampo}
-        />
-
-        <textarea
-          name="descripcion"
-          id="descripcion"
-          value={evento.descripcion}
-          onChange={actualizarCampo}
-          placeholder="Descripción"
-          rows="4"
-          required
-          style={{ ...estiloCampo, minHeight: "100px", gridColumn: "1 / -1", resize: "vertical" }}
-        />
-
-        <select
-          name="categoria"
-          id="categoria"
-          value={evento.categoria}
-          onChange={actualizarCampo}
-          required
-          style={estiloCampo}
-        >
-          <option value="">Selecciona una categoría</option>
-          {CategoriaEvento.map((categoria) => (
-            <option key={categoria} value={categoria}>
-              {categoria}
-            </option>
-          ))}
-        </select>
-
-        <input
-          type="date"
-          name="fecha"
-          id="fecha"
-          min={fechaLocalActual()}
-          value={evento.fecha}
-          onChange={actualizarCampo}
-          required
-          style={estiloCampo}
-        />
-
-        <input
-          type="time"
-          name="horaInicio"
-          id="horaInicio"
-          value={evento.horaInicio}
-          onChange={actualizarCampo}
-          required
-          style={estiloCampo}
-        />
-
-        <input
-          type="time"
-          name="horaFin"
-          id="horaFin"
-          value={evento.horaFin}
-          onChange={actualizarCampo}
-          required
-          style={estiloCampo}
-        />
-
-        <input
-          type="text"
-          name="ubicacion"
-          id="ubicacion"
-          value={evento.ubicacion}
-          onChange={actualizarCampo}
-          placeholder="Ubicación"
-          required
-          style={estiloCampo}
-        />
-
-        <label htmlFor="capacidadLimitada" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ gridColumn: "1 / -1" }}>
+          <label htmlFor="nombre" style={estiloEtiqueta}>
+            Nombre del evento
+          </label>
           <input
-            type="checkbox"
-            name="capacidadLimitada"
-            id="capacidadLimitada"
-            checked={evento.capacidadLimitada}
+            type="text"
+            name="nombre"
+            id="nombre"
+            value={evento.nombre}
             onChange={actualizarCampo}
-          />
-          Capacidad limitada
-        </label>
-
-        {evento.capacidadLimitada && (
-          <input
-            type="number"
-            name="capacidad"
-            id="capacidad"
-            min="1"
-            step="1"
-            value={evento.capacidad}
-            onChange={actualizarCampo}
-            placeholder="Capacidad"
+            placeholder="Ej. Concierto de bienvenida"
             required
             style={estiloCampo}
           />
-        )}
+        </div>
+
+        <div style={{ gridColumn: "1 / -1" }}>
+          <label htmlFor="descripcion" style={estiloEtiqueta}>
+            Descripción
+          </label>
+          <textarea
+            name="descripcion"
+            id="descripcion"
+            value={evento.descripcion}
+            onChange={actualizarCampo}
+            placeholder="Describe brevemente de qué trata el evento..."
+            rows="4"
+            required
+            style={{ ...estiloCampo, minHeight: "100px", resize: "vertical" }}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="categoria" style={estiloEtiqueta}>
+            Categoría
+          </label>
+          <select
+            name="categoria"
+            id="categoria"
+            value={evento.categoria}
+            onChange={actualizarCampo}
+            required
+            style={estiloCampo}
+          >
+            <option value="">Selecciona una categoría</option>
+            {CategoriaEvento.map((categoria) => (
+              <option key={categoria} value={categoria}>
+                {categoria}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="ubicacion" style={estiloEtiqueta}>
+            Ubicación
+          </label>
+          <input
+            type="text"
+            name="ubicacion"
+            id="ubicacion"
+            value={evento.ubicacion}
+            onChange={actualizarCampo}
+            placeholder="Ej. Auditorio Ibero"
+            required
+            style={estiloCampo}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="fecha" style={estiloEtiqueta}>
+            Fecha
+          </label>
+          <input
+            type="date"
+            name="fecha"
+            id="fecha"
+            min={fechaLocalActual()}
+            value={evento.fecha}
+            onChange={actualizarCampo}
+            required
+            style={estiloCampo}
+          />
+        </div>
 
         <div style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", flexWrap: "wrap" }}>
           <button
@@ -195,9 +194,19 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
       </form>
 
       {error && (
-        <p role="alert" style={{ marginTop: "16px", color: "#913d34", fontSize: "14px" }}>
+        <div
+          role="alert"
+          style={{
+            marginTop: "16px",
+            padding: "12px 16px",
+            background: "#fde8e8",
+            color: "#9b1c1c",
+            borderRadius: "8px",
+            fontSize: "14px",
+          }}
+        >
           {error}
-        </p>
+        </div>
       )}
     </section>
   );

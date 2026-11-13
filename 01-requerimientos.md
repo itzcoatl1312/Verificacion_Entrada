@@ -55,7 +55,7 @@
 | HU-06 | Como organizador, quiero escanear un código QR para comprobar si un boleto permite el acceso. | El sistema muestra claramente si el acceso está autorizado o rechazado. |
 | HU-07 | Como sistema, quiero impedir la reutilización de un QR de un solo uso. | Después de una validación exitosa, un segundo intento se rechaza. |
 | HU-08 | Como administrador, quiero cancelar un evento para evitar que se sigan utilizando sus boletos. | El evento cambia a estado cancelado y sus boletos dejan de permitir el acceso.|
-| HU-07 | Como administrador, quiero consultar el historial para revisar los movimientos registrados. | Se muestran fecha, hora, autorización y resultado de cada intento. |
+| HU-09 | Como administrador, quiero consultar el historial para revisar los movimientos registrados. | Se muestran fecha, hora, autorización y resultado de cada intento. |
 
 ## 5. Reglas de negocio
 
