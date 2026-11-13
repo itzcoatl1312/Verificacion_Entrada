@@ -4,47 +4,77 @@
 
 | Rol | Descripción | Responsabilidades principales |
 |---|---|---|
-| Administrador | Gestiona la plataforma. | Registrar usuarios, crear o cancelar autorizaciones y consultar reportes. |
-| Personal de seguridad | Realiza la validación en el punto de acceso. | Escanear códigos QR y consultar el resultado. |
-| Visitante / usuario autorizado | Persona que solicita ingresar. | Recibir y presentar su código QR. |
+| Administrador | Gestiona la plataforma. | Crear, editar,publicar y cancelar eventos administrar usuarios y asignar organizadores|
+| Validador | Realiza la validación en el punto de acceso. | Consultar los eventos, activar eventos y validar los codigos Qr de acceso|
+| Visitante | Persona que solicita ingresar. | Consultar el catálogo de eventos, revisar sus detalles, registrarse y obtener sus boletos QR para presentarlos en el acceso. |
 
 ## 2. Requerimientos funcionales
 
-- **RF-01. Autenticación:** el sistema debe permitir que el personal autorizado inicie sesión.
-- **RF-02. Gestión de usuarios:** el administrador debe poder registrar, consultar, editar y desactivar usuarios.
-- **RF-03. Gestión de autorizaciones:** el administrador debe poder crear, consultar y cancelar autorizaciones de acceso.
-- **RF-04. Generación de QR:** el sistema debe generar un código QR único asociado a una autorización.
-- **RF-05. Validación de QR:** el personal de seguridad debe poder escanear un código y consultar su estado.
-- **RF-06. Control de vigencia:** el sistema debe identificar códigos vencidos o cancelados.
+- **RF-01. Autenticación:** El sistema debe permitir que el personal autorizado inicie sesión.
+- **RF-02. Gestión de usuarios:** El administrador debe poder registrar, consultar, editar y desactivar usuarios.
+- **RF-03. Gestión de eventos:** El administrador debe poder crear, consultar y editar eventos.
+
+- **RF-04. Publicacion de Eventos:** El administrador debe poder guardar eventos como borradores o publicarlos para que sean visibles en el catalogo publico
+
+- **RF-04. Catalogo de eventos** El sistema debe mostrar los eventos publicados y permitir a los visitantes consultar su información
+
+- **RF-05 Activacion de eventos** El organizador debe poder activar un evento que tenga asignado, habilitando la validacion de Codigos Qr
+
+- **RF-07 Generacion de Codigo QR** El sistema debe generar un Codigo Qr unico para cada boleto o registro de acceso, asociado al evento.
+
+- **RF-08. Validación de QR:** el personal de seguridad debe poder escanear un código y consultar su estado.
+
+- **RF-09. Control de vigencia:** el sistema debe identificar códigos vencidos o cancelados.
 - **RF-07. Control de uso:** cuando una autorización sea de un solo uso, el sistema debe impedir que se utilice nuevamente después de una entrada válida.
 - **RF-08. Historial:** el sistema debe guardar los intentos de validación y permitir que el administrador consulte el historial.
 
 ## 3. Requerimientos no funcionales
 
-- **RNF-01. Usabilidad:** las pantallas deben ser claras y sencillas para los distintos roles.
-- **RNF-02. Seguridad:** las funciones administrativas deben estar protegidas mediante autenticación y permisos.
-- **RNF-03. Integridad:** cada autorización debe tener un identificador único.
-- **RNF-04. Disponibilidad:** la plataforma debe estar disponible durante el horario de operación previsto.
-- **RNF-05. Trazabilidad:** las validaciones deben conservar fecha, hora y resultado.
-- **RNF-06. Compatibilidad:** la interfaz debe poder utilizarse desde navegadores web actuales y adaptarse a pantallas de escritorio y móviles.
+- **RNF-01. Usabilidad:** La interfaz debe ser clara, intuitiva y sencilla para los distintos roles del sistema.
+- **RNF-02. Seguridad:** Las funciones administrativas y de organización deben estar protegidas mediante autenticación y permisos de acceso.
+- **RNF-03. Integridad:** Cada evento y boleto debe contar con un identificador único que permita relacionar correctamente la información almacenada.
+
+- **RNF-04. Disponibilidad:** La plataforma debe estar disponible durante los periodos de consulta, administración y operación de los eventos.
+
+- **RNF-05. Trazabilidad:** Las validaciones deben conservar fecha, hora y resultado.
+
+- **RNF-06. Compatibilidad:** La interfaz debe poder utilizarse desde navegadores web actuales y adaptarse a pantallas de escritorio y móviles.
+
+- **RNF-07. Compatibilidad:** El sistema debe responder oportunamente a las consultas del catálogo y a las solicitudes de validación de códigos QR.
 
 ## 4. Historias de usuario prioritarias
 
 | ID | Historia de usuario | Criterio de aceptación |
 |---|---|---|
 | HU-01 | Como administrador, quiero registrar usuarios para mantener un padrón de personas. | El usuario queda guardado y puede consultarse en el listado. |
-| HU-02 | Como administrador, quiero crear una autorización para definir quién puede ingresar y durante qué periodo. | La autorización muestra usuario, vigencia y estado. |
-| HU-03 | Como administrador, quiero generar un QR único para cada autorización. | El QR corresponde a una sola autorización y puede consultarse o presentarse. |
-| HU-04 | Como visitante, quiero presentar mi QR para solicitar el acceso. | El código puede ser leído por el dispositivo de validación. |
-| HU-05 | Como personal de seguridad, quiero escanear un QR para conocer si el acceso está permitido. | El sistema muestra claramente acceso autorizado o rechazado y su motivo. |
-| HU-06 | Como sistema, quiero impedir la reutilización de un QR de un solo uso. | Después de una validación exitosa, un segundo intento se rechaza. |
-| HU-07 | Como administrador, quiero consultar el historial para revisar los movimientos registrados. | Se muestran fecha, hora, autorización y resultado de cada intento. |
+| HU-02 |Como administrador, quiero crear eventos para publicar actividades disponibles para los visitantes. |El evento queda guardado con sus datos y un estado inicial de borrador.|
+| HU-03 |Como administrador, quiero publicar un evento para que los visitantes puedan consultarlo en el catálogo. | El evento publicado aparece en el catálogo público. |
+| HU-04 |Como visitante, quiero consultar los eventos disponibles para conocer sus características y decidir a cuáles asistir. | El catálogo muestra los eventos publicados y sus detalles. |
+| HU-05 | Como visitante, quiero obtener un boleto QR para presentar mi entrada al evento. | El sistema genera un QR único asociado al boleto y al evento correspondiente. |
+| HU-05 | Como organizador, quiero activar un evento para habilitar la validación de boletos. | El evento cambia a estado activo y permite validar sus códigos QR. |
+| HU-06 | Como organizador, quiero escanear un código QR para comprobar si un boleto permite el acceso. | El sistema muestra claramente si el acceso está autorizado o rechazado. |
+| HU-07 | Como sistema, quiero impedir la reutilización de un QR de un solo uso. | Después de una validación exitosa, un segundo intento se rechaza. |
+| HU-08 | Como administrador, quiero cancelar un evento para evitar que se sigan utilizando sus boletos. | El evento cambia a estado cancelado y sus boletos dejan de permitir el acceso.|
+| HU-09 | Como administrador, quiero consultar el historial para revisar los movimientos registrados. | Se muestran fecha, hora, autorización y resultado de cada intento. |
 
 ## 5. Reglas de negocio
 
-1. Cada código QR debe estar asociado a una autorización registrada.
-2. Una autorización debe tener un estado: pendiente, vigente, utilizada, vencida o cancelada.
-3. Un código vencido o cancelado no debe permitir el acceso.
-4. Las autorizaciones de un solo uso no pueden volver a utilizarse después de una validación exitosa.
-5. Cada intento de validación debe generar un registro, incluso si el acceso es rechazado.
-6. Solo los roles con permisos correspondientes pueden administrar usuarios y autorizaciones.
+1. Solamente el administrador puede crear eventos y modificar su información administrativa.
+2. Los eventos deben contar con un estado: borrador, publicado, activo, finalizado o cancelado.
+3. Los eventos en estado borrador no deben aparecer en el catálogo público.
+4. Los eventos publicados deben aparecer en el catálogo, pero todavía no deben permitir la validación de accesos.
+5. Cada boleto debe estar asociado a un evento y contar con un identificador único.
+6. Cada código QR debe corresponder a un boleto registrado en el sistema.
+7. Los eventos con capacidad limitada no deben permitir la emisión de boletos por encima de los lugares disponibles.
+8. Un boleto utilizado, cancelado o vencido no debe permitir un nuevo acceso.
+9. Cada intento de validación debe generar un registro, incluso cuando el acceso sea rechazado.
+10. La cancelación de un evento debe invalidar sus boletos para futuras entradas.
+11. Un evento finalizado no debe aceptar nuevas validaciones.
+
+
+
+
+
+
+
+
