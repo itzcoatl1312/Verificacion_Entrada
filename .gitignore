@@ -147,8 +147,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
-<<<<<<< Updated upstream
-=======
+
 
 .env
->>>>>>> Stashed changes
