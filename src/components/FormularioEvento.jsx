@@ -56,24 +56,19 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
     setError("");
   }
 
-  async function enviarFormulario(event) {
-    event.preventDefault();
+  async function guardar(publicar) {
     const resultado = validarEvento(evento);
     if (!resultado.valido) {
       setError(resultado.errores.join(". "));
       return;
     }
-
     setGuardando(true);
     setError("");
-    try {
-      await guardarEvento({
-        ...evento,
-        ...(creadoPor ? { creadoPor } : {}),
-        capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,
+    try {await guardarEvento({...evento,...(creadoPor ? { creadoPor } : {}),capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,
+        estado: publicar ? "publicado" : "borrador",
       });
       setEvento(eventoInicial);
-      onGuardado?.();
+      onGuardado?.(publicar);
     } catch (errorGuardado) {
       setError(errorGuardado.message || "No fue posible guardar el evento.");
     } finally {
@@ -92,12 +87,8 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
       }}
     >
       <form
-        onSubmit={enviarFormulario}
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-          gap: "18px",
-        }}
+        onSubmit={(event) => event.preventDefault()}
+        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "14px" }}
       >
         <div style={{ gridColumn: "1 / -1" }}>
           <label htmlFor="nombre" style={estiloEtiqueta}>
@@ -184,105 +175,20 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
           />
         </div>
 
-        <div>
-          <label htmlFor="horaInicio" style={estiloEtiqueta}>
-            Hora de inicio
-          </label>
-          <input
-            type="time"
-            name="horaInicio"
-            id="horaInicio"
-            value={evento.horaInicio}
-            onChange={actualizarCampo}
-            required
-            style={estiloCampo}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="horaFin" style={estiloEtiqueta}>
-            Hora de fin
-          </label>
-          <input
-            type="time"
-            name="horaFin"
-            id="horaFin"
-            value={evento.horaFin}
-            onChange={actualizarCampo}
-            required
-            style={estiloCampo}
-          />
-        </div>
-
-        <div
-          style={{
-            gridColumn: "1 / -1",
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "16px",
-            paddingTop: "16px",
-            marginTop: "4px",
-            borderTop: "1px solid #f2ede4",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px" }}>
-            <label
-              htmlFor="capacidadLimitada"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                color: "#30283b",
-                fontSize: "14px",
-                fontWeight: "500",
-                cursor: "pointer",
-              }}
-            >
-              <input
-                type="checkbox"
-                name="capacidadLimitada"
-                id="capacidadLimitada"
-                checked={evento.capacidadLimitada}
-                onChange={actualizarCampo}
-                style={{ width: "16px", height: "16px", accentColor: "#68468e" }}
-              />
-              Capacidad limitada
-            </label>
-
-            {evento.capacidadLimitada && (
-              <input
-                type="number"
-                name="capacidad"
-                id="capacidad"
-                min="1"
-                step="1"
-                value={evento.capacidad}
-                onChange={actualizarCampo}
-                placeholder="Número de lugares"
-                required
-                style={{ ...estiloCampo, width: "180px" }}
-              />
-            )}
-          </div>
-
+        <div style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", flexWrap: "wrap" }}>
           <button
-            type="submit"
+            type="button"
+            onClick={() => guardar(false)}
             disabled={guardando}
-            style={{
-              minHeight: "42px",
-              padding: "10px 24px",
-              border: 0,
-              borderRadius: "8px",
-              background: "#68468e",
-              color: "#fff",
-              fontWeight: "600",
-              fontSize: "14px",
-              cursor: guardando ? "wait" : "pointer",
-            }}
-          >
-            {guardando ? "Guardando..." : "Guardar evento"}
+            style={{ padding: "10px 16px", border: "1px solid #7651a5", borderRadius: "8px", background: "#fff", color: "#7651a5", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+          >Guardar borrador
+          </button>
+          <button
+            type="button"
+            onClick={() => guardar(true)}
+            disabled={guardando}
+            style={{ padding: "10px 16px", border: 0, borderRadius: "8px", background: "#7651a5", color: "#fff", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+          >Publicar evento
           </button>
         </div>
       </form>

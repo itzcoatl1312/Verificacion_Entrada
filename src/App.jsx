@@ -41,10 +41,14 @@ function App() {
         <Catalogo refreshToken={refreshToken} />
       ) : (
         <CrearEvento
-          onGuardado={() => {
-            setRefreshToken((token) => token + 1);
-            setVista("catalogo");
-          }}
+          onGuardado={(publicado) => {
+            if (publicado) {
+              setRefreshToken((token) => token + 1);
+              setVista("catalogo");
+            } else {
+              alert("Borrador guardado.");
+             }
+}}
         />
       )}
     </div>
