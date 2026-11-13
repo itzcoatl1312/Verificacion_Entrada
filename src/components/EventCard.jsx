@@ -100,20 +100,20 @@ export default function EventCard({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ fontWeight: "600", color: "#30283b" }}>📅 Fecha:</span> 
+            <span style={{ fontWeight: "600", color: "#30283b" }}>Fecha:</span> 
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ fontWeight: "600", color: "#30283b" }}>⏰ Horario:</span> 
+            <span style={{ fontWeight: "600", color: "#30283b" }}>Horario:</span> 
             <span>{evento.horaInicio || "—"} – {evento.horaFin || "—"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ fontWeight: "600", color: "#30283b" }}>📍 Ubicación:</span> 
+            <span style={{ fontWeight: "600", color: "#30283b" }}>Ubicación:</span> 
             <span>{evento.ubicacion || "Por confirmar"}</span>
           </div>
           {evento.capacidadLimitada && (
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <span style={{ fontWeight: "600", color: "#30283b" }}>👥 Capacidad:</span> 
+              <span style={{ fontWeight: "600", color: "#30283b" }}>Capacidad:</span> 
               <span>{evento.capacidad} asistentes</span>
             </div>
           )}

@@ -176,7 +176,7 @@ export default function Catalogo({ refreshToken = 0 }) {
             gap: "10px"
           }}
         >
-          <span>💡</span>
+          <span style={{fontWeight:'bold', color:"#9b1c1c"}}>!</span>
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
           </div>

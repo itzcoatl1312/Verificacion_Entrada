@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
+import './App.css';
 
 const estiloNavegacion = {
   display: "flex",
