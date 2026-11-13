@@ -19,76 +19,103 @@ export default function EventCard({
   return (
     <article
       style={{
-        overflow: "hidden",
-        border: "1px solid #e8e3dc",
-        borderRadius: "16px",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
         background: "#fff",
-        boxShadow: "0 8px 26px rgba(48, 40, 59, 0.08)",
         color: "#30283b",
         textAlign: "left",
       }}
     >
       <div
-        role="img"
-        aria-label="Espacio reservado para la imagen del evento"
-        style={{ height: "185px", background: "#eeeaf2" }}
-      />
-      <div style={{ padding: "20px" }}>
+        style={{
+          height: "130px",
+          background: "linear-gradient(135deg, #f1ebf7 0%, #e2d6ec 100%)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#68468e",
+          fontSize: "14px",
+          fontWeight: "600",
+          letterSpacing: "0.02em",
+          borderBottom: "1px solid #f0ece6",
+        }}
+      >
+        {evento.categoria || "Evento Comunitario"}
+      </div>
+
+      <div style={{ padding: "20px", display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             gap: "12px",
+            marginBottom: "8px",
           }}
         >
           <span
             style={{
-              padding: "6px 10px",
+              padding: "4px 10px",
               borderRadius: "20px",
-              background: "#f1ebf7",
+              background: "#f7f5f9",
               color: "#68468e",
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: "700",
+              textTransform: "uppercase",
             }}
           >
-            {evento.categoria || "Evento"}
+            {evento.categoria || "General"}
           </span>
-          <span style={{ color: cancelado ? "#9b514b" : "#47734e", fontSize: "12px" }}>
+          <span
+            style={{
+              padding: "2px 8px",
+              borderRadius: "12px",
+              background: cancelado ? "#fde8e8" : "#e6f4ea",
+              color: cancelado ? "#9b1c1c" : "#137333",
+              fontSize: "11px",
+              fontWeight: "600",
+            }}
+          >
             {cancelado ? "Cancelado" : "Activo"}
           </span>
         </div>
 
-        <h2 style={{ margin: "14px 0 8px", fontSize: "21px", lineHeight: "1.25" }}>
+        <h2 style={{ margin: "8px 0 10px", fontSize: "18px", lineHeight: "1.3", color: "#2d2438" }}>
           {evento.nombre}
         </h2>
-        <p style={{ margin: "0 0 18px", color: "#716b75", fontSize: "14px", lineHeight: "1.55" }}>
+        
+        <p style={{ margin: "0 0 16px", color: "#665e6d", fontSize: "13px", lineHeight: "1.5", flex: 1 }}>
           {evento.descripcion}
         </p>
 
         <div
           style={{
             display: "grid",
-            gap: "10px",
-            paddingTop: "15px",
-            borderTop: "1px solid #eeeaf2",
-            color: "#49434f",
+            gap: "8px",
+            paddingTop: "14px",
+            borderTop: "1px solid #f2ede4",
+            color: "#524b59",
             fontSize: "13px",
           }}
         >
-          <p style={{ margin: 0 }}>
-            <strong>Fecha:</strong> {fechaLegible(evento.fecha)}
-          </p>
-          <p style={{ margin: 0 }}>
-            <strong>Horario:</strong> {evento.horaInicio || "—"} – {evento.horaFin || "—"}
-          </p>
-          <p style={{ margin: 0 }}>
-            <strong>Ubicación:</strong> {evento.ubicacion || "Por confirmar"}
-          </p>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontWeight: "600", color: "#30283b" }}>📅 Fecha:</span> 
+            <span>{fechaLegible(evento.fecha)}</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontWeight: "600", color: "#30283b" }}>⏰ Horario:</span> 
+            <span>{evento.horaInicio || "—"} – {evento.horaFin || "—"}</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontWeight: "600", color: "#30283b" }}>📍 Ubicación:</span> 
+            <span>{evento.ubicacion || "Por confirmar"}</span>
+          </div>
           {evento.capacidadLimitada && (
-            <p style={{ margin: 0 }}>
-              <strong>Capacidad:</strong> {evento.capacidad}
-            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <span style={{ fontWeight: "600", color: "#30283b" }}>👥 Capacidad:</span> 
+              <span>{evento.capacidad} asistentes</span>
+            </div>
           )}
         </div>
 
@@ -98,13 +125,17 @@ export default function EventCard({
             onClick={onCancelar}
             disabled={cancelando}
             style={{
-              marginTop: "18px",
-              padding: "9px 13px",
-              border: 0,
+              marginTop: "16px",
+              width: "100%",
+              padding: "8px 12px",
+              border: "1px solid #fad2cf",
               borderRadius: "8px",
-              background: "#f8e9e7",
-              color: "#963e36",
+              background: "#fdf2f2",
+              color: "#b3261e",
+              fontWeight: "600",
+              fontSize: "13px",
               cursor: cancelando ? "wait" : "pointer",
+              transition: "background 0.2s",
             }}
           >
             {cancelando ? "Cancelando..." : "Cancelar evento"}
