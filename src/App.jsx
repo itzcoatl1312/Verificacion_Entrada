@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Login from "./pages/Login";
+import { cerrarSesion } from "./data/auth";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
 import './App.css';
@@ -13,9 +15,10 @@ function App() {
   const [refreshToken, setRefreshToken] = useState(0);
 
   return (
+    <Login>
     <div className="uno">
       <header className="unopuntodos">
-        <a href="/" onClick={(event) => { event.preventDefault(); setVista("catalogo");}} className="dos">
+        <a href="/" onClick={(event) => { event.preventDefault(); setVista("catalogo"); }} className="dos">
           Patito
         </a>
         <nav aria-label="Navegación principal" style={estiloNavegacion}>
@@ -35,6 +38,9 @@ function App() {
           >
             Crear evento
           </button>
+          <button type="button" onClick={() => cerrarSesion()}>
+            cerrar sesión
+          </button>
         </nav>
       </header>
 
@@ -48,11 +54,12 @@ function App() {
               setVista("catalogo");
             } else {
               alert("Borrador guardado.");
-             }
-}}
+            }
+          }}
         />
       )}
     </div>
+    </Login>
   );
 }
 

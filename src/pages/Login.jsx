@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
-import { registrar, iniciarSesion, escucharSesion, cerrarSesion } from "./data/auth";
+import { registrar, iniciarSesion, escucharSesion } from "../data/auth";
 
-function Login(){
-     const [email, setEmail] = useState('')
+function Login({ children }) {
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [usuario, setUsuario] = useState(null)
     const [revisando, setRevisando] = useState(true)
 
-    // escuchar cambios de sesión
     useEffect(() => {
         const dejarDeEscuchar = escucharSesion((user) => {
             setUsuario(user)
@@ -16,15 +15,6 @@ function Login(){
         })
         return dejarDeEscuchar
     }, [])
-
-    async function salir() {
-        setError('')
-        try {
-            await cerrarSesion()
-        } catch (err) {
-            setError(err.message)
-        }
-    }
 
     async function entrar(e) {
         e.preventDefault()
@@ -47,7 +37,6 @@ function Login(){
 
     if (revisando) return <p>Cargando...</p>
 
-    // formulario de login
     if (!usuario) {
         return (
             <main>
@@ -68,6 +57,8 @@ function Login(){
             </main>
         )
     }
+
+    return children
 }
 
 export default Login
