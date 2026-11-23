@@ -1,0 +1,118 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function perfil() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function tieneRol(rol) {
+      return autenticado()
+        && perfil().estado == true
+        && perfil().rol == rol;
+    }
+
+    function esAdmin() {
+      return tieneRol('administrador');
+    }
+
+    function esValidador() {
+      return tieneRol('validador');
+    }
+
+    function usuarioActivo() {
+      return tieneRol('visitante');
+    }
+
+    match /usuarios/{uid} {
+      allow read: if esAdmin() || (autenticado() && request.auth.uid == uid);
+      allow create: if esAdmin()
+        || (autenticado()
+          && request.auth.uid == uid
+          && request.resource.data.rol == 'visitante'
+          && request.resource.data.estado == true
+          && request.resource.data.keys().hasOnly([
+            'nombre', 'correo', 'rol', 'estado', 'creadoEn'
+          ]));
+      allow update: if esAdmin()
+        || (autenticado()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'nombre', 'correo', 'identificacion'
+          ]));
+      allow delete: if esAdmin();
+    }
+
+    match /eventos/{eventoId} {
+      allow read: if esAdmin()
+        || resource.data.estado in ['publicado', 'activo', 'finalizado'];
+      allow create, delete: if esAdmin();
+      allow update: if esAdmin()
+        || (usuarioActivo()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boletosEmitidos', 'ultimaReservaId'])
+          && request.resource.data.boletosEmitidos == resource.data.get('boletosEmitidos', 0) + 1
+          && request.resource.data.estado in ['publicado', 'activo']
+          && (!resource.data.capacidadLimitada
+            || request.resource.data.boletosEmitidos <= resource.data.capacidad)
+          && !exists(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid))
+          && existsAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid))
+          && getAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid)).data.eventoId == eventoId
+          && getAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid)).data.usuarioId == request.auth.uid
+          && request.resource.data.ultimaReservaId == getAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid)).data.boletoId
+          && !exists(/databases/$(database)/documents/boletos/$(request.resource.data.ultimaReservaId))
+          && existsAfter(/databases/$(database)/documents/boletos/$(request.resource.data.ultimaReservaId))
+          && getAfter(/databases/$(database)/documents/boletos/$(request.resource.data.ultimaReservaId)).data.eventoId == eventoId
+          && getAfter(/databases/$(database)/documents/boletos/$(request.resource.data.ultimaReservaId)).data.usuarioId == request.auth.uid);
+    }
+
+    match /reservas/{reservaId} {
+      allow read: if esAdmin()
+        || (autenticado() && resource.data.usuarioId == request.auth.uid);
+      allow create: if usuarioActivo()
+        && reservaId == request.resource.data.eventoId + '_' + request.auth.uid
+        && request.resource.data.usuarioId == request.auth.uid
+        && request.resource.data.boletoId is string
+        && getAfter(/databases/$(database)/documents/boletos/$(request.resource.data.boletoId)).data.eventoId == request.resource.data.eventoId
+        && getAfter(/databases/$(database)/documents/boletos/$(request.resource.data.boletoId)).data.usuarioId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.boletosEmitidos
+          == get(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.get('boletosEmitidos', 0) + 1
+        && request.resource.data.keys().hasOnly(['eventoId', 'usuarioId', 'boletoId', 'creadoEn']);
+      allow update, delete: if false;
+    }
+
+    match /boletos/{boletoId} {
+      allow read: if esAdmin()
+        || esValidador()
+        || (autenticado() && resource.data.usuarioId == request.auth.uid);
+      allow create: if usuarioActivo()
+        && request.resource.data.usuarioId == request.auth.uid
+        && request.resource.data.estado == 'vigente'
+        && getAfter(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.estado in ['publicado', 'activo']
+        && getAfter(/databases/$(database)/documents/reservas/$(request.resource.data.eventoId + '_' + request.auth.uid)).data.boletoId == boletoId
+        && request.resource.data.keys().hasOnly([
+          'eventoId', 'eventoNombre', 'usuarioId', 'token', 'estado', 'tipoUso', 'creadoEn'
+        ]);
+      allow update: if esAdmin()
+        || (esValidador()
+          && resource.data.estado == 'vigente'
+          && request.resource.data.estado == 'utilizado'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'utilizadoEn']));
+      allow delete: if esAdmin();
+    }
+
+    match /validaciones/{validacionId} {
+      allow read: if esAdmin();
+      allow create: if esValidador()
+        && request.resource.data.validadorId == request.auth.uid
+        && request.resource.data.resultado in ['autorizado', 'rechazado']
+        && request.resource.data.keys().hasOnly([
+          'idBoleto', 'eventoId', 'eventoNombre', 'usuarioId',
+          'validadorId', 'fechaHora', 'resultado', 'motivo'
+        ]);
+      allow update, delete: if esAdmin();
+    }
+  }
+}
