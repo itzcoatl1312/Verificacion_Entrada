@@ -38,8 +38,8 @@ function App() {
           >
             Crear evento
           </button>
-          <button type="button" onClick={() => cerrarSesion()}>
-            cerrar sesión
+          <button className="crear_evento_btn" type="button" onClick={() => cerrarSesion()}>
+            Cerrar sesión
           </button>
         </nav>
       </header>
