@@ -11,7 +11,7 @@ export async function registrar(email, password) {
     const credencial = await createUserWithEmailAndPassword(auth, email, password);
     return credencial.user;
   } catch (error) {
-    throw new Error(error.message);
+    throw new Error(error.message, { cause: error });
   }
 }
 

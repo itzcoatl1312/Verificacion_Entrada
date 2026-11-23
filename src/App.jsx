@@ -1,45 +1,48 @@
 import { useState } from "react";
+import "./App.css";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
-
-const estiloNavegacion = {
-  display: "flex",
-  gap: "8px",
-};
+import Administrador from "./pages/Administrador";
+import Visitante from "./pages/Visitante";
+import MisBoletos from "./pages/MisBoletos";
+import Validador from "./pages/Validador";
 
 function App() {
   const [vista, setVista] = useState("catalogo");
   const [refreshToken, setRefreshToken] = useState(0);
 
+  const opciones = [
+    ["catalogo", "Catálogo"],
+    ["crear", "Crear evento"],
+    ["visitante", "Reservar"],
+    ["boletos", "Mis boletos"],
+    ["validador", "Validador"],
+    ["admin", "Administrador"],
+  ];
+
   return (
     <div className="uno">
       <header className="unopuntodos">
-        <a href="/" onClick={(event) => { event.preventDefault(); setVista("catalogo");}} className="dos">
+        <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
           Patito
-        </a>
-        <nav aria-label="Navegación principal" style={estiloNavegacion}>
-          <button
-            type="button"
-            onClick={() => setVista("catalogo")}
-            aria-current={vista === "catalogo" ? "page" : undefined}
-            className="catalogo_btn"
-          >
-            Catálogo
-          </button>
-          <button
-            type="button"
-            onClick={() => setVista("crear")}
-            aria-current={vista === "crear" ? "page" : undefined}
-            className="crear_evento_btn"
-          >
-            Crear evento
-          </button>
+        </button>
+        <nav aria-label="Navegación principal" className="app-nav">
+          {opciones.map(([nombre, texto]) => (
+            <button
+              key={nombre}
+              type="button"
+              onClick={() => setVista(nombre)}
+              aria-current={vista === nombre ? "page" : undefined}
+              className="catalogo_btn"
+            >
+              {texto}
+            </button>
+          ))}
         </nav>
       </header>
 
-      {vista === "catalogo" ? (
-        <Catalogo refreshToken={refreshToken} />
-      ) : (
+      {vista === "catalogo" && <Catalogo refreshToken={refreshToken} />}
+      {vista === "crear" && (
         <CrearEvento
           onGuardado={(publicado) => {
             if (publicado) {
@@ -47,10 +50,14 @@ function App() {
               setVista("catalogo");
             } else {
               alert("Borrador guardado.");
-             }
-}}
+            }
+          }}
         />
       )}
+      {vista === "visitante" && <Visitante />}
+      {vista === "boletos" && <MisBoletos />}
+      {vista === "validador" && <Validador />}
+      {vista === "admin" && <Administrador />}
     </div>
   );
 }
