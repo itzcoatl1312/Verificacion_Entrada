@@ -1,29 +1,22 @@
 import {
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signOut,
-} from "firebase/auth";
-import { auth } from "../firebase";
+    createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from 'firebase/auth'
+import { auth } from '../firebase'
 
 export async function registrar(email, password) {
-  try {
-    const credencial = await createUserWithEmailAndPassword(auth, email, password);
-    return credencial.user;
-  } catch (error) {
-    throw new Error(error.message);
-  }
+    const credencial = await createUserWithEmailAndPassword(auth, email, password)
+    return credencial.user
 }
 
 export async function iniciarSesion(email, password) {
-  const credencial = await signInWithEmailAndPassword(auth, email, password);
-  return credencial.user;
+    const credencial = await signInWithEmailAndPassword(auth, email, password)
+    return credencial.user
 }
 
 export async function cerrarSesion() {
-  await signOut(auth);
+    await signOut(auth)
 }
 
 export function escucharSesion(callback) {
-  return onAuthStateChanged(auth, callback);
+    return onAuthStateChanged(auth, callback)
 }
