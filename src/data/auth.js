@@ -4,8 +4,12 @@ import {
 import { auth } from '../firebase'
 
 export async function registrar(email, password) {
-    const credencial = await createUserWithEmailAndPassword(auth, email, password)
-    return credencial.user
+  try {
+    const credencial = await createUserWithEmailAndPassword(auth, email, password);
+    return credencial.user;
+  } catch (error) {
+    throw new Error(error.message, { cause: error });
+  }
 }
 
 export async function iniciarSesion(email, password) {
