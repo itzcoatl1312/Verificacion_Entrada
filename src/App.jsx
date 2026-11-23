@@ -21,6 +21,7 @@ function App() {
   ];
 
   return (
+    <Login>
     <div className="uno">
       <header className="unopuntodos">
         <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
@@ -59,6 +60,7 @@ function App() {
       {vista === "validador" && <Validador />}
       {vista === "admin" && <Administrador />}
     </div>
+    </Login>
   );
 }
 
