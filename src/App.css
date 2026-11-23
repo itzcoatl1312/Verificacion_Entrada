@@ -45,3 +45,28 @@
   border-bottom: 1px solid #e8e3dc;
   background: #fff;
 }
+
+.app-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-logo {
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  .unopuntodos {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

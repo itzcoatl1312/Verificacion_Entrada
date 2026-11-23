@@ -2,27 +2,6 @@ import { useState } from "react";
 import { CategoriaEvento, validarEvento } from "../logic/evento";
 import { guardarEvento } from "../services/eventos";
 
-const estiloCampo = {
-  width: "100%",
-  minHeight: "42px",
-  padding: "10px 12px",
-  border: "1px solid #dcd6e2",
-  borderRadius: "8px",
-  background: "#fff",
-  color: "#30283b",
-  font: "inherit",
-  fontSize: "14px",
-  boxSizing: "border-box",
-};
-
-const estiloEtiqueta = {
-  display: "block",
-  marginBottom: "6px",
-  color: "#30283b",
-  fontSize: "13px",
-  fontWeight: "600",
-};
-
 const eventoInicial = {
   nombre: "",
   descripcion: "",
@@ -77,21 +56,13 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
   }
 
   return (
-    <section
-      style={{
-        background: "#fff",
-        border: "1px solid #e8e3dc",
-        borderRadius: "12px",
-        padding: "24px",
-        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.02)",
-      }}
-    >
+    <section className="formulario-evento">
       <form
         onSubmit={(event) => event.preventDefault()}
-        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "14px" }}
+        className="formulario-evento__grid"
       >
-        <div style={{ gridColumn: "1 / -1" }}>
-          <label htmlFor="nombre" style={estiloEtiqueta}>
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label htmlFor="nombre" className="formulario-evento__etiqueta">
             Nombre del evento
           </label>
           <input
@@ -102,12 +73,12 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={actualizarCampo}
             placeholder="Ej. Concierto de bienvenida"
             required
-            style={estiloCampo}
+            className="formulario-evento__control"
           />
         </div>
 
-        <div style={{ gridColumn: "1 / -1" }}>
-          <label htmlFor="descripcion" style={estiloEtiqueta}>
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label htmlFor="descripcion" className="formulario-evento__etiqueta">
             Descripción
           </label>
           <textarea
@@ -118,12 +89,27 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             placeholder="Describe brevemente de qué trata el evento..."
             rows="4"
             required
-            style={{ ...estiloCampo, minHeight: "100px", resize: "vertical" }}
+            className="formulario-evento__control formulario-evento__control--descripcion"
           />
         </div>
 
-        <div>
-          <label htmlFor="categoria" style={estiloEtiqueta}>
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label htmlFor="imagen" className="formulario-evento__etiqueta">
+            Imagen (opcional)
+          </label>
+          <input
+            type="url"
+            name="imagen"
+            id="imagen"
+            value={evento.imagen}
+            onChange={actualizarCampo}
+            placeholder="https://ejemplo.com/imagen.jpg"
+            className="formulario-evento__control"
+          />
+        </div>
+
+        <div className="formulario-evento__campo">
+          <label htmlFor="categoria" className="formulario-evento__etiqueta">
             Categoría
           </label>
           <select
@@ -132,7 +118,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.categoria}
             onChange={actualizarCampo}
             required
-            style={estiloCampo}
+            className="formulario-evento__control"
           >
             <option value="">Selecciona una categoría</option>
             {CategoriaEvento.map((categoria) => (
@@ -143,8 +129,8 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
           </select>
         </div>
 
-        <div>
-          <label htmlFor="ubicacion" style={estiloEtiqueta}>
+        <div className="formulario-evento__campo">
+          <label htmlFor="ubicacion" className="formulario-evento__etiqueta">
             Ubicación
           </label>
           <input
@@ -155,12 +141,12 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={actualizarCampo}
             placeholder="Ej. Auditorio Ibero"
             required
-            style={estiloCampo}
+            className="formulario-evento__control"
           />
         </div>
 
-        <div>
-          <label htmlFor="fecha" style={estiloEtiqueta}>
+        <div className="formulario-evento__campo">
+          <label htmlFor="fecha" className="formulario-evento__etiqueta">
             Fecha
           </label>
           <input
@@ -171,40 +157,91 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.fecha}
             onChange={actualizarCampo}
             required
-            style={estiloCampo}
+            className="formulario-evento__control"
           />
         </div>
 
-        <div style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", flexWrap: "wrap" }}>
+        <div className="formulario-evento__campo">
+          <label htmlFor="horaInicio" className="formulario-evento__etiqueta">
+            Hora de inicio
+          </label>
+          <input
+            type="time"
+            name="horaInicio"
+            id="horaInicio"
+            value={evento.horaInicio}
+            onChange={actualizarCampo}
+            required
+            className="formulario-evento__control"
+          />
+        </div>
+
+        <div className="formulario-evento__campo">
+          <label htmlFor="horaFin" className="formulario-evento__etiqueta">
+            Hora de finalización
+          </label>
+          <input
+            type="time"
+            name="horaFin"
+            id="horaFin"
+            value={evento.horaFin}
+            onChange={actualizarCampo}
+            required
+            className="formulario-evento__control"
+          />
+        </div>
+
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label className="formulario-evento__opcion">
+            <input
+              type="checkbox"
+              name="capacidadLimitada"
+              checked={evento.capacidadLimitada}
+              onChange={actualizarCampo}
+            />
+            El evento tiene capacidad limitada
+          </label>
+        </div>
+
+        {evento.capacidadLimitada && (
+          <div className="formulario-evento__campo">
+            <label htmlFor="capacidad" className="formulario-evento__etiqueta">
+              Capacidad de asistentes
+            </label>
+            <input
+              type="number"
+              name="capacidad"
+              id="capacidad"
+              min="1"
+              step="1"
+              value={evento.capacidad}
+              onChange={actualizarCampo}
+              required
+              className="formulario-evento__control"
+            />
+          </div>
+        )}
+
+        <div className="formulario-evento__acciones">
           <button
             type="button"
             onClick={() => guardar(false)}
             disabled={guardando}
-            style={{ padding: "10px 16px", border: "1px solid #7651a5", borderRadius: "8px", background: "#fff", color: "#7651a5", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+            className="formulario-evento__boton formulario-evento__boton--borrador"
           >Guardar borrador
           </button>
           <button
             type="button"
             onClick={() => guardar(true)}
             disabled={guardando}
-            style={{ padding: "10px 16px", border: 0, borderRadius: "8px", background: "#7651a5", color: "#fff", fontWeight: "700", cursor: guardando ? "wait" : "pointer" }}
+            className="formulario-evento__boton formulario-evento__boton--publicar"
           >Publicar evento
           </button>
         </div>
       </form>
 
       {error && (
-        <div
-          role="alert"
-          style={{
-            marginTop: "16px",
-            padding: "12px 16px",
-            background: "#fde8e8",
-            color: "#9b1c1c",
-            borderRadius: "8px",
-            fontSize: "14px",
-          }}
-        >
+        <div role="alert" className="formulario-evento__error">
           {error}
         </div>
       )}

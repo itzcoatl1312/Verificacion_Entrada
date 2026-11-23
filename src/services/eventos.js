@@ -38,3 +38,13 @@ export async function cancelarEvento(id) {
   }
   await updateDoc(doc(db, "eventos", id), { estado: "cancelado" });
 }
+
+export async function activarEvento(id) {
+  if (!db) throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  await updateDoc(doc(db, "eventos", id), { estado: "activo" });
+}
+
+export async function finalizarEvento(id) {
+  if (!db) throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  await updateDoc(doc(db, "eventos", id), { estado: "finalizado" });
+}

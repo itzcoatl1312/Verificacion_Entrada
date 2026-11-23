@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import { cancelarEvento, cargarEvento } from "../services/eventos";
+import "../Catalogo.css";
 
 const estadosVisibles = ["activo", "cancelado", "publicado"];
 
@@ -91,48 +92,16 @@ export default function Catalogo({ refreshToken = 0 }) {
   const eventosMostrados = mostrandoEjemplo ? eventosDeEjemplo : eventos;
 
   return (
-    <main
-      style={{
-        maxWidth: "1040px",
-        margin: "0 auto",
-        padding: "32px 16px",
-      }}
-    >
-      <header
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          marginBottom: "28px",
-          borderBottom: "1px solid #e8e3dc",
-          paddingBottom: "16px",
-        }}
-      >
+    <main className="catalogo-page">
+      <header className="catalogo-header">
         <div>
-          <span
-            style={{
-              fontSize: "11px",
-              fontWeight: "700",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              color: "#68468e",
-              background: "#f1ebf7",
-              padding: "4px 8px",
-              borderRadius: "4px",
-            }}
-          >
+          <span className="catalogo-eyebrow">
             Agenda Ibero
           </span>
-          <h1
-            style={{
-              fontSize: "26px",
-              color: "#30283b",
-              margin: "8px 0 4px 0",
-            }}
-          >
+          <h1 className="catalogo-title">
             Próximos eventos
           </h1>
-          <p style={{ color: "#665e6d", margin: 0, fontSize: "14px" }}>
+          <p className="catalogo-description">
             Consulta la oferta de eventos y actividades de nuestra comunidad.
           </p>
         </div>
@@ -145,16 +114,7 @@ export default function Catalogo({ refreshToken = 0 }) {
             setActualizar((valor) => valor + 1);
           }}
           disabled={cargando}
-          style={{
-            padding: "8px 16px",
-            background: "#fff",
-            border: "1px solid #dcd6d0",
-            borderRadius: "8px",
-            color: "#30283b",
-            cursor: "pointer",
-            fontWeight: "500",
-            fontSize: "14px",
-          }}
+          className="catalogo-refresh"
         >
           {cargando ? "Actualizando..." : "Actualizar catálogo"}
         </button>
@@ -162,21 +122,8 @@ export default function Catalogo({ refreshToken = 0 }) {
 
       {/* Alerta unificada si Firebase no está conectado o se muestran ejemplos */}
       {mostrandoEjemplo && (
-        <div
-          style={{
-            padding: "14px 18px",
-            background: "#fdf8ee",
-            color: "#854f0b",
-            borderRadius: "10px",
-            marginBottom: "24px",
-            fontSize: "135x",
-            border: "1px solid #fae1bb",
-            display: "flex",
-            alignities: "center",
-            gap: "10px"
-          }}
-        >
-          <span style={{fontWeight:'bold', color:"#9b1c1c"}}>!</span>
+        <div className="catalogo-demo">
+          <span>💡</span>
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
           </div>
@@ -184,45 +131,19 @@ export default function Catalogo({ refreshToken = 0 }) {
       )}
 
       {error && !mostrandoEjemplo && (
-        <div
-          role="alert"
-          style={{
-            padding: "12px 16px",
-            background: "#fde8e8",
-            color: "#9b1c1c",
-            borderRadius: "8px",
-            marginBottom: "20px",
-            fontSize: "14px",
-          }}
-        >
+        <div role="alert" className="catalogo-error">
           {error}
         </div>
       )}
 
       {cargando && !mostrandoEjemplo ? (
-        <div style={{ textAlign: "center", padding: "40px", color: "#665e6d" }}>
+        <div className="catalogo-loading">
           Cargando eventos...
         </div>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-            gap: "20px",
-          }}
-        >
+        <div className="catalogo-grid">
           {eventosMostrados.map((evento) => (
-            <div
-              key={evento.id}
-              style={{
-                background: "#fff",
-                borderRadius: "12px",
-                border: "1px solid #e8e3dc",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
-                overflow: "hidden",
-                transition: "transform 0.2s ease, box-shadow 0.2s ease",
-              }}
-            >
+            <div key={evento.id} className="catalogo-card">
               <EventCard
                 evento={evento}
                 mostrarAcciones={!mostrandoEjemplo}
