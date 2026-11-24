@@ -4,9 +4,9 @@
 
 Se propone una arquitectura web cliente-servidor dividida en tres capas:
 
-1. **Frontend:** interfaz con la que interactúan el administrador, el personal de seguridad y el visitante.
-2. **Backend / API:** procesa las solicitudes, aplica las reglas de negocio, gestiona usuarios y autorizaciones, y valida los códigos QR.
-3. **Base de datos:** almacena usuarios, autorizaciones, códigos QR y registros de acceso.
+1. **Frontend:** interfaz con la que interactúan el administrador, el personal validador y el visitante.
+2. **Servicios de Firebase:** autentican usuarios, aplican reglas de acceso y procesan eventos, boletos y validaciones.
+3. **Firestore:** almacena perfiles, eventos, boletos y registros de acceso.
 
 ## 2. Componentes
 
@@ -14,7 +14,7 @@ Se propone una arquitectura web cliente-servidor dividida en tres capas:
 |---|---|
 | Interfaz web | Presenta formularios, paneles, listados y resultados. |
 | Módulo de autenticación | Identifica al usuario y controla sus permisos. |
-| Módulo de usuarios | Administra los datos de las personas registradas. |
+| Perfiles y roles | Se configuran en Firebase Authentication y Firestore, fuera de la aplicación. |
 | Módulo de autorizaciones | Crea, consulta y cancela permisos de acceso. |
 | Generador QR | Crea un QR a partir de un token asociado a la autorización. |
 | Validador QR | Recibe el token y verifica su estado y vigencia. |
@@ -30,7 +30,7 @@ flowchart TD
     V[Visitante] --> F
     F --> API[Backend / API]
     API --> AUTH[Autenticación y permisos]
-    API --> U[Gestión de usuarios]
+    API --> U[Perfiles y roles en Firebase]
     API --> AU[Gestión de autorizaciones]
     API --> QR[Generación y validación QR]
     API --> H[Historial de accesos]
@@ -43,12 +43,11 @@ flowchart TD
 
 ## 4. Flujo de generación de un código QR
 
-1. El administrador inicia sesión.
-2. Registra o selecciona al usuario.
-3. Crea una autorización y define su vigencia y tipo de uso.
-4. El backend genera un token único.
-5. El sistema relaciona el token con la autorización.
-6. El generador crea la imagen QR para que pueda compartirse o presentarse.
+1. El administrador inicia sesión y publica un evento.
+2. El visitante inicia sesión y reserva un boleto para ese evento.
+3. El sistema genera un token único.
+4. El sistema relaciona el token con el boleto y el evento.
+5. El generador crea la imagen QR para que pueda presentarse en el acceso.
 
 ## 5. Flujo de validación
 

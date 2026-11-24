@@ -6,6 +6,7 @@ import Administrador from "./pages/Administrador";
 import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
+import Login from "./pages/Login";
 
 function App() {
   const [vista, setVista] = useState("catalogo");
@@ -21,44 +22,46 @@ function App() {
   ];
 
   return (
-    <div className="uno">
-      <header className="unopuntodos">
-        <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
-          Patito
-        </button>
-        <nav aria-label="Navegación principal" className="app-nav">
-          {opciones.map(([nombre, texto]) => (
-            <button
-              key={nombre}
-              type="button"
-              onClick={() => setVista(nombre)}
-              aria-current={vista === nombre ? "page" : undefined}
-              className="catalogo_btn"
-            >
-              {texto}
-            </button>
-          ))}
-        </nav>
-      </header>
+    <Login>
+      <div className="uno">
+        <header className="unopuntodos">
+          <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
+            Patito
+          </button>
+          <nav aria-label="Navegación principal" className="app-nav">
+            {opciones.map(([nombre, texto]) => (
+              <button
+                key={nombre}
+                type="button"
+                onClick={() => setVista(nombre)}
+                aria-current={vista === nombre ? "page" : undefined}
+                className="catalogo_btn"
+              >
+                {texto}
+              </button>
+            ))}
+          </nav>
+        </header>
 
-      {vista === "catalogo" && <Catalogo refreshToken={refreshToken} />}
-      {vista === "crear" && (
-        <CrearEvento
-          onGuardado={(publicado) => {
-            if (publicado) {
-              setRefreshToken((token) => token + 1);
-              setVista("catalogo");
-            } else {
-              alert("Borrador guardado.");
-            }
-          }}
-        />
-      )}
-      {vista === "visitante" && <Visitante />}
-      {vista === "boletos" && <MisBoletos />}
-      {vista === "validador" && <Validador />}
-      {vista === "admin" && <Administrador />}
-    </div>
+        {vista === "catalogo" && <Catalogo refreshToken={refreshToken} />}
+        {vista === "crear" && (
+          <CrearEvento
+            onGuardado={(publicado) => {
+              if (publicado) {
+                setRefreshToken((token) => token + 1);
+                setVista("catalogo");
+              } else {
+                alert("Borrador guardado.");
+              }
+            }}
+          />
+        )}
+        {vista === "visitante" && <Visitante />}
+        {vista === "boletos" && <MisBoletos />}
+        {vista === "validador" && <Validador />}
+        {vista === "admin" && <Administrador />}
+      </div>
+    </Login>
   );
 }
 
