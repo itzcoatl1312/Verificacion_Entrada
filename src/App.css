@@ -59,6 +59,25 @@
   font: inherit;
 }
 
+.app-logout {
+  padding: 9px 12px;
+  border: 1px solid #dcd6d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #68468e;
+  cursor: pointer;
+}
+
+.app-logout:hover {
+  background: #f1ebf7;
+}
+
+.app-session-error {
+  width: min(100% - 32px, 1040px);
+  margin: 16px auto;
+  color: #9b1c1c;
+}
+
 @media (max-width: 760px) {
   .unopuntodos {
     align-items: flex-start;

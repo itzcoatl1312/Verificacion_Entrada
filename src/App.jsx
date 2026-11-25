@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import { cerrarSesion } from "./data/auth";
+import { useAuth } from "./hooks/useAuth";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
 import Administrador from "./pages/Administrador";
@@ -8,18 +10,41 @@ import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
 import Login from "./pages/Login";
 
+const opcionesPorRol = {
+  administrador: [
+    ["catalogo", "Catálogo"],
+    ["crear", "Crear evento"],
+    ["admin", "Administrador"],
+  ],
+  validador: [
+    ["catalogo", "Catálogo"],
+    ["validador", "Validador"],
+  ],
+  visitante: [
+    ["catalogo", "Catálogo"],
+    ["visitante", "Reservar"],
+    ["boletos", "Mis boletos"],
+  ],
+};
+
 function App() {
   const [vista, setVista] = useState("catalogo");
   const [refreshToken, setRefreshToken] = useState(0);
+  const [errorSesion, setErrorSesion] = useState("");
+  const { user, profile } = useAuth();
+  const rol = profile?.rol;
+  const opciones = opcionesPorRol[rol] || [];
+  const vistaPermitida = opciones.some(([nombre]) => nombre === vista);
+  const vistaActual = vistaPermitida ? vista : "catalogo";
 
-  const opciones = [
-    ["catalogo", "Catálogo"],
-    ["crear", "Crear evento"],
-    ["visitante", "Reservar"],
-    ["boletos", "Mis boletos"],
-    ["validador", "Validador"],
-    ["admin", "Administrador"],
-  ];
+  async function salir() {
+    setErrorSesion("");
+    try {
+      await cerrarSesion();
+    } catch (error) {
+      setErrorSesion(error.message || "No fue posible cerrar sesión.");
+    }
+  }
 
   return (
     <Login>
@@ -34,17 +59,29 @@ function App() {
                 key={nombre}
                 type="button"
                 onClick={() => setVista(nombre)}
-                aria-current={vista === nombre ? "page" : undefined}
+                aria-current={vistaActual === nombre ? "page" : undefined}
                 className="catalogo_btn"
               >
                 {texto}
               </button>
             ))}
+            {user && (
+              <button type="button" onClick={salir} className="app-logout">
+                Cerrar sesión
+              </button>
+            )}
           </nav>
         </header>
 
-        {vista === "catalogo" && <Catalogo refreshToken={refreshToken} />}
-        {vista === "crear" && (
+        {errorSesion && <p role="alert" className="app-session-error">{errorSesion}</p>}
+
+        {vistaActual === "catalogo" && (
+          <Catalogo
+            refreshToken={refreshToken}
+            puedeCancelar={rol === "administrador"}
+          />
+        )}
+        {rol === "administrador" && vistaActual === "crear" && (
           <CrearEvento
             onGuardado={(publicado) => {
               if (publicado) {
@@ -56,10 +93,10 @@ function App() {
             }}
           />
         )}
-        {vista === "visitante" && <Visitante />}
-        {vista === "boletos" && <MisBoletos />}
-        {vista === "validador" && <Validador />}
-        {vista === "admin" && <Administrador />}
+        {rol === "visitante" && vistaActual === "visitante" && <Visitante />}
+        {rol === "visitante" && vistaActual === "boletos" && <MisBoletos />}
+        {rol === "validador" && vistaActual === "validador" && <Validador />}
+        {rol === "administrador" && vistaActual === "admin" && <Administrador />}
       </div>
     </Login>
   );

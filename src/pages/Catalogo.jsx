@@ -41,7 +41,7 @@ const eventosDeEjemplo = [
   },
 ];
 
-export default function Catalogo({ refreshToken = 0 }) {
+export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
   const [eventos, setEventos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -146,7 +146,7 @@ export default function Catalogo({ refreshToken = 0 }) {
             <div key={evento.id} className="catalogo-card">
               <EventCard
                 evento={evento}
-                mostrarAcciones={!mostrandoEjemplo}
+                mostrarAcciones={puedeCancelar && !mostrandoEjemplo}
                 cancelando={cancelando === evento.id}
                 onCancelar={() => manejarCancelacion(evento)}
               />
