@@ -6,6 +6,7 @@ import Administrador from "./pages/Administrador";
 import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
+import Login from "./pages/Login";
 
 function App() {
   const [vista, setVista] = useState("catalogo");
