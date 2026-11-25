@@ -1,4 +1,4 @@
-# Prototipo web para gestión y validación de accesos mediante códigos QR
+# Patito — gestión y validación de accesos mediante códigos QR
 
 ## 1. Descripción del proyecto
 

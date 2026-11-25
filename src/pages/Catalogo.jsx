@@ -1,95 +1,35 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import EventCard from "../components/EventCard";
-import { cancelarEvento, cargarEvento } from "../services/eventos";
+import { activarEvento, cancelarEvento, finalizarEvento, publicarEvento } from "../services/eventos";
+import { useEventos } from "../hooks/useEventos";
 import "../Catalogo.css";
 
-const estadosVisibles = ["activo", "cancelado", "publicado"];
-
-const eventosDeEjemplo = [
-  {
-    id: "evento-ejemplo-1",
-    categoria: "Música",
-    nombre: "Concierto de bienvenida",
-    descripcion: "Celebremos el inicio de un nuevo ciclo con música en vivo y toda la comunidad Ibero.",
-    fecha: "2026-11-20",
-    horaInicio: "18:00",
-    horaFin: "21:00",
-    ubicacion: "Auditorio Ibero",
-    estado: "activo",
-  },
-  {
-    id: "evento-ejemplo-2",
-    categoria: "Académico",
-    nombre: "Feria de Innovación Tecnológica",
-    descripcion: "Exhibición de proyectos de ingeniería, sistemas de gestión y prototipos con códigos QR.",
-    fecha: "2026-11-25",
-    horaInicio: "10:00",
-    horaFin: "15:00",
-    ubicacion: "Explanada central",
-    estado: "activo",
-  },
-  {
-    id: "evento-ejemplo-3",
-    categoria: "Cultural",
-    nombre: "Exposición de Arte Contemporáneo",
-    descripcion: "Muestra visual organizada por estudiantes del departamento de arte y arquitectura.",
-    fecha: "2026-12-02",
-    horaInicio: "12:00",
-    horaFin: "18:00",
-    ubicacion: "Galería universitaria",
-    estado: "activo",
-  },
-];
-
 export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
-  const [eventos, setEventos] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
   const [cancelando, setCancelando] = useState("");
-  const [actualizar, setActualizar] = useState(0);
+  const { eventos: resultados, cargando, error, recargar } = useEventos({
+    incluirPrivados: puedeCancelar,
+    refreshToken,
+  });
+  const [errorOperacion, setErrorOperacion] = useState("");
+  const eventos = [...resultados].sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
 
-  useEffect(() => {
-    let vigente = true;
-    cargarEvento()
-      .then((resultados) => {
-        if (!vigente) return;
-        const visibles = resultados
-          .filter((evento) => estadosVisibles.includes(evento.estado))
-          .sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
-        setEventos(visibles);
-      })
-      .catch((errorCarga) => {
-        if (vigente) {
-          setError(errorCarga.message || "No fue posible cargar los eventos.");
-        }
-      })
-      .finally(() => {
-        if (vigente) setCargando(false);
-      });
-
-    return () => {
-      vigente = false;
-    };
-  }, [refreshToken, actualizar]);
-
-  async function manejarCancelacion(evento) {
-    if (!window.confirm(`¿Cancelar "${evento.nombre}"?`)) return;
-
+  async function cambiarEstado(evento, estado) {
+    const cancelar = estado === "cancelado";
+    if (cancelar && !window.confirm(`¿Cancelar "${evento.nombre}"?`)) return;
     setCancelando(evento.id);
-    setError("");
-    setCargando(true);
+    setErrorOperacion("");
     try {
-      await cancelarEvento(evento.id);
-      setActualizar((valor) => valor + 1);
+      if (estado === "publicado") await publicarEvento(evento.id);
+      if (estado === "activo") await activarEvento(evento.id);
+      if (estado === "finalizado") await finalizarEvento(evento.id);
+      if (cancelar) await cancelarEvento(evento.id);
+      await recargar();
     } catch (errorCancelacion) {
-      setError(errorCancelacion.message || "No fue posible cancelar el evento.");
+      setErrorOperacion(errorCancelacion.message || "No fue posible cambiar el estado del evento.");
     } finally {
       setCancelando("");
     }
   }
-
-  const mostrandoEjemplo = eventos.length === 0;
-  const eventosMostrados = mostrandoEjemplo ? eventosDeEjemplo : eventos;
 
   return (
     <main className="catalogo-page">
@@ -109,9 +49,8 @@ export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
         <button
           type="button"
           onClick={() => {
-            setCargando(true);
-            setError("");
-            setActualizar((valor) => valor + 1);
+            setErrorOperacion("");
+            void recargar();
           }}
           disabled={cargando}
           className="catalogo-refresh"
@@ -120,39 +59,31 @@ export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
         </button>
       </header>
 
-      {/* Alerta unificada si Firebase no está conectado o se muestran ejemplos */}
-      {mostrandoEjemplo && (
-        <div className="catalogo-demo">
-          <span>💡</span>
-          <div>
-            <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
-          </div>
-        </div>
-      )}
-
-      {error && !mostrandoEjemplo && (
+      {(error || errorOperacion) && (
         <div role="alert" className="catalogo-error">
-          {error}
+          {errorOperacion || error}
         </div>
       )}
 
-      {cargando && !mostrandoEjemplo ? (
+      {cargando ? (
         <div className="catalogo-loading">
           Cargando eventos...
         </div>
-      ) : (
+      ) : eventos.length > 0 ? (
         <div className="catalogo-grid">
-          {eventosMostrados.map((evento) => (
+          {eventos.map((evento) => (
             <div key={evento.id} className="catalogo-card">
               <EventCard
                 evento={evento}
-                mostrarAcciones={puedeCancelar && !mostrandoEjemplo}
-                cancelando={cancelando === evento.id}
-                onCancelar={() => manejarCancelacion(evento)}
+                mostrarAcciones={puedeCancelar}
+                estadoCambiando={cancelando === evento.id}
+                onCambiarEstado={cambiarEstado}
               />
             </div>
           ))}
         </div>
+      ) : (
+        <p className="catalogo-loading">No hay eventos disponibles.</p>
       )}
     </main>
   );

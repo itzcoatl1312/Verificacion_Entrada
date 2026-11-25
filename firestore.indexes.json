@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "boletos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "eventoId", "order": "ASCENDING" },
+        { "fieldPath": "usuarioId", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "boletos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "eventoId", "order": "ASCENDING" },
+        { "fieldPath": "estado", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./App.css";
-import { cerrarSesion } from "./data/auth";
+import { cerrarSesion } from "./services/auth";
 import { useAuth } from "./hooks/useAuth";
+import BarraNavegacion from "./components/BarraNavegacion";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
 import Administrador from "./pages/Administrador";
@@ -53,24 +54,13 @@ function App() {
           <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
             Patito
           </button>
-          <nav aria-label="Navegación principal" className="app-nav">
-            {opciones.map(([nombre, texto]) => (
-              <button
-                key={nombre}
-                type="button"
-                onClick={() => setVista(nombre)}
-                aria-current={vistaActual === nombre ? "page" : undefined}
-                className="catalogo_btn"
-              >
-                {texto}
-              </button>
-            ))}
-            {user && (
-              <button type="button" onClick={salir} className="app-logout">
-                Cerrar sesión
-              </button>
-            )}
-          </nav>
+          <BarraNavegacion
+            opciones={opciones}
+            vistaActual={vistaActual}
+            onCambiarVista={setVista}
+            mostrarCerrarSesion={Boolean(user)}
+            onCerrarSesion={salir}
+          />
         </header>
 
         {errorSesion && <p role="alert" className="app-session-error">{errorSesion}</p>}
@@ -83,6 +73,7 @@ function App() {
         )}
         {rol === "administrador" && vistaActual === "crear" && (
           <CrearEvento
+            creadoPor={user.uid}
             onGuardado={(publicado) => {
               if (publicado) {
                 setRefreshToken((token) => token + 1);

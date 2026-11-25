@@ -2,6 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getFunctions } from "firebase/functions";
 //import { getStorage } from "firebase/storage";
 // La configuración se obtiene de las variables definidas en el archivo .env.
 const firebaseConfig = {
@@ -17,4 +18,5 @@ export const firebaseReady = Object.values(firebaseConfig).every(Boolean);
 const app = firebaseReady ? initializeApp(firebaseConfig) : null;
 export const auth = app ? getAuth(app) : null;
 export const db = app ? getFirestore(app) : null;
+export const functions = app ? getFunctions(app, "us-central1") : null;
 //export const storage = app ? getStorage(app) : null;

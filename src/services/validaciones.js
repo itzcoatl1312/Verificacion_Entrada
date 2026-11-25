@@ -2,25 +2,37 @@ import {
   collection,
   doc,
   getDocs,
+  limit,
+  query,
   serverTimestamp,
   runTransaction,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { evaluarValidacion } from "../logic/validacion";
 
-export async function validarCodigo(token, personalId = "personal-demo") {
+export async function validarCodigo(token, validadorId, eventoIdEsperado) {
   if (!db) throw new Error("Firebase no está configurado.");
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
+  if (!validadorId) throw new Error("No se pudo identificar al validador.");
+  if (!eventoIdEsperado) throw new Error("Selecciona el evento que estás validando.");
+
+  const encontrados = await getDocs(query(
+    collection(db, "boletos"),
+    where("token", "==", codigo),
+    limit(1),
+  ));
+  const encontrado = encontrados.docs[0];
 
   return runTransaction(db, async (transaction) => {
-    const snapshot = await getDocs(collection(db, "boletos"));
-    const encontrado = snapshot.docs.find((documento) => documento.data().token === codigo);
-
     if (!encontrado) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        personalId,
+        eventoId: eventoIdEsperado,
+        eventoEsperadoId: eventoIdEsperado,
+        validadorId,
         fechaHora: serverTimestamp(),
         resultado: "rechazado",
         motivo: "Código no reconocido",
@@ -28,39 +40,49 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       return { autorizado: false, motivo: "Código no reconocido" };
     }
 
-    const boletoRef = encontrado.ref;
-    const boleto = encontrado.data();
-    let motivo = null;
-
-    if (boleto.estado === "utilizado") motivo = "Código utilizado";
-    if (boleto.estado === "cancelado") motivo = "Boleto cancelado";
-
-    const eventoRef = doc(db, "eventos", boleto.eventoId);
-    const eventoSnap = await transaction.get(eventoRef);
-    if (!eventoSnap.exists()) motivo = "Evento no encontrado";
-    if (eventoSnap.exists()) {
-      const estadoEvento = eventoSnap.data().estado;
-      if (estadoEvento === "cancelado") motivo = "Evento cancelado";
-      if (estadoEvento === "finalizado") motivo = "Evento finalizado";
-      if (estadoEvento !== "activo") motivo = "El evento no está activo";
+    const boletoRef = doc(db, "boletos", encontrado.id);
+    const boletoSnap = await transaction.get(boletoRef);
+    if (!boletoSnap.exists()) {
+      const registroRef = doc(collection(db, "validaciones"));
+      transaction.set(registroRef, {
+        idBoleto: null,
+        eventoId: eventoIdEsperado,
+        eventoEsperadoId: eventoIdEsperado,
+        validadorId,
+        fechaHora: serverTimestamp(),
+        resultado: "rechazado",
+        motivo: "Código no reconocido",
+      });
+      return { autorizado: false, motivo: "Código no reconocido" };
     }
 
-    const resultado = motivo ? "rechazado" : "autorizado";
-    if (!motivo) transaction.update(boletoRef, { estado: "utilizado", utilizadoEn: serverTimestamp() });
+    const boleto = boletoSnap.data();
+    const eventoRef = doc(db, "eventos", boleto.eventoId);
+    const eventoSnap = await transaction.get(eventoRef);
+    const evento = eventoSnap.exists() ? eventoSnap.data() : null;
+    const motivo = evaluarValidacion({ boleto, evento, eventoIdEsperado });
+    const autorizado = !motivo;
+    if (autorizado) {
+      transaction.update(boletoRef, {
+        estado: "utilizado",
+        utilizadoEn: serverTimestamp(),
+      });
+    }
 
     const registroRef = doc(collection(db, "validaciones"));
     transaction.set(registroRef, {
       idBoleto: encontrado.id,
       eventoId: boleto.eventoId,
+      eventoEsperadoId: eventoIdEsperado,
       eventoNombre: boleto.eventoNombre,
       usuarioId: boleto.usuarioId,
-      personalId,
+      validadorId,
       fechaHora: serverTimestamp(),
-      resultado,
+      resultado: autorizado ? "autorizado" : "rechazado",
       motivo,
     });
 
-    return { autorizado: !motivo, motivo, boleto: { id: encontrado.id, ...boleto } };
+    return { autorizado, motivo, boleto: { id: encontrado.id, ...boleto } };
   });
 }
 

@@ -9,6 +9,31 @@ export const CategoriaEvento = [
   "otro",
 ];
 
+export const transicionesEstadoEvento = {
+  borrador: ["publicado", "cancelado"],
+  publicado: ["activo", "cancelado"],
+  activo: ["finalizado", "cancelado"],
+  finalizado: [],
+  cancelado: [],
+};
+
+export function puedeTransicionarEvento(estadoActual, estadoNuevo) {
+  return transicionesEstadoEvento[estadoActual]?.includes(estadoNuevo) ?? false;
+}
+
+export function obtenerAccionesEvento(estado) {
+  const acciones = {
+    publicado: "Publicar",
+    activo: "Activar",
+    finalizado: "Finalizar",
+    cancelado: "Cancelar",
+  };
+  return (transicionesEstadoEvento[estado] || []).map((siguiente) => ({
+    estado: siguiente,
+    etiqueta: acciones[siguiente] || siguiente,
+  }));
+}
+
 function obtenerFechaActual() {
   return new Date().toLocaleDateString("en-CA"); // formato YYYY-MM-DD
 }
@@ -35,11 +60,18 @@ function validarFecha(fecha) {
   return fecha >= obtenerFechaActual() ? null: "La fecha del evento no puede ser anterior a hoy";
 }
 
-function validarHorario(horaInicio, horaFin) {
-  if (!horaInicio || !horaFin) {
-    return "Indique la hora de inicio y la hora de finalización";
+function validarHorario(fecha, horaInicio, fechaFin, horaFin) {
+  if (!fecha || !fechaFin || !horaInicio || !horaFin) {
+    return "Indique las fechas y horas de inicio y finalización";
   }
-  return horaFin > horaInicio? null: "La hora de finalización debe ser posterior a la de inicio";
+  const inicio = new Date(`${fecha}T${horaInicio}`);
+  const fin = new Date(`${fechaFin}T${horaFin}`);
+  return fin > inicio ? null : "La fecha y hora de finalización deben ser posteriores al inicio";
+}
+
+function validarFechaFin(fecha, fechaFin) {
+  if (!fechaFin) return "Seleccione una fecha de finalización";
+  return fechaFin >= fecha ? null : "La fecha de finalización no puede ser anterior a la de inicio";
 }
 
 function validarUbicacion(ubicacion) {
@@ -60,7 +92,8 @@ export function validarEvento(evento) {
     validarCategoria(evento.categoria),
     validarImagen(evento.imagen),
     validarFecha(evento.fecha),
-    validarHorario(evento.horaInicio, evento.horaFin),
+    validarFechaFin(evento.fecha, evento.fechaFin),
+    validarHorario(evento.fecha, evento.horaInicio, evento.fechaFin, evento.horaFin),
     validarUbicacion(evento.ubicacion),
     validarCapacidad(evento.capacidadLimitada, evento.capacidad),
   ].filter((error) => error !== null);

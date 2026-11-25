@@ -1,0 +1,122 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function sesionIniciada() {
+      return request.auth != null;
+    }
+
+    function perfilExiste() {
+      return sesionIniciada()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+
+    function perfil() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function perfilActivo() {
+      return perfilExiste()
+        && perfil().estado == true
+        && perfil().rol in ['administrador', 'validador', 'visitante'];
+    }
+
+    function esAdministrador() {
+      return perfilActivo() && perfil().rol == 'administrador';
+    }
+
+    function esValidador() {
+      return perfilActivo() && perfil().rol == 'validador';
+    }
+
+    function transicionEventoValida(estadoAnterior, estadoNuevo) {
+      return (estadoAnterior == 'borrador' && estadoNuevo in ['publicado', 'cancelado'])
+        || (estadoAnterior == 'publicado' && estadoNuevo in ['activo', 'cancelado'])
+        || (estadoAnterior == 'activo' && estadoNuevo in ['finalizado', 'cancelado']);
+    }
+
+    match /usuarios/{uid} {
+      allow read: if sesionIniciada() && request.auth.uid == uid;
+      allow create: if sesionIniciada()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['nombre', 'correo', 'rol', 'estado', 'creadoEn'])
+        && request.resource.data.keys().hasOnly(['nombre', 'correo', 'rol', 'estado', 'creadoEn'])
+        && request.resource.data.nombre is string
+        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.rol == 'visitante'
+        && request.resource.data.estado == true
+        && request.resource.data.creadoEn == request.time;
+      allow update, delete: if false;
+    }
+
+    match /eventos/{eventoId} {
+      allow get: if esAdministrador()
+        || (esValidador() && resource.data.estado in ['publicado', 'activo', 'finalizado', 'cancelado'])
+        || (perfilActivo() && resource.data.estado in ['publicado', 'activo', 'finalizado']);
+      allow list: if esAdministrador()
+        || (perfilActivo() && resource.data.estado in ['publicado', 'activo', 'finalizado']);
+      allow create: if esAdministrador()
+        && request.resource.data.keys().hasAll([
+          'nombre', 'descripcion', 'categoria', 'imagen', 'fecha', 'fechaFin',
+          'horaInicio', 'horaFin', 'ubicacion', 'capacidadLimitada', 'capacidad',
+          'estado', 'creadoPor', 'boletosEmitidos', 'creadoEn'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'nombre', 'descripcion', 'categoria', 'imagen', 'fecha', 'fechaFin',
+          'horaInicio', 'horaFin', 'ubicacion', 'capacidadLimitada', 'capacidad',
+          'estado', 'creadoPor', 'boletosEmitidos', 'creadoEn'
+        ])
+        && request.resource.data.nombre is string
+        && request.resource.data.descripcion is string
+        && request.resource.data.categoria is string
+        && request.resource.data.imagen is string
+        && request.resource.data.fecha is string
+        && request.resource.data.fechaFin is string
+        && request.resource.data.horaInicio is string
+        && request.resource.data.horaFin is string
+        && request.resource.data.ubicacion is string
+        && request.resource.data.capacidadLimitada is bool
+        && request.resource.data.estado in ['borrador', 'publicado']
+        && request.resource.data.creadoPor == request.auth.uid
+        && request.resource.data.boletosEmitidos == 0
+        && request.resource.data.creadoEn == request.time;
+      allow update: if esAdministrador()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+        && transicionEventoValida(resource.data.estado, request.resource.data.estado);
+      allow delete: if false;
+    }
+
+    match /boletos/{boletoId} {
+      allow read: if perfilActivo()
+        && (esAdministrador() || esValidador() || resource.data.usuarioId == request.auth.uid);
+      allow create, delete: if false;
+      allow update: if (esValidador()
+          && resource.data.estado == 'vigente'
+          && request.resource.data.estado == 'utilizado'
+          && request.resource.data.utilizadoEn == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'utilizadoEn']))
+        || (esAdministrador()
+          && resource.data.estado == 'vigente'
+          && request.resource.data.estado == 'cancelado'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']));
+    }
+
+    match /validaciones/{validacionId} {
+      allow create: if esValidador()
+        && request.resource.data.keys().hasAll([
+          'idBoleto', 'eventoId', 'eventoEsperadoId', 'validadorId',
+          'fechaHora', 'resultado', 'motivo'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'idBoleto', 'eventoId', 'eventoEsperadoId', 'eventoNombre',
+          'usuarioId', 'validadorId', 'fechaHora', 'resultado', 'motivo'
+        ])
+        && request.resource.data.validadorId == request.auth.uid
+        && request.resource.data.fechaHora == request.time
+        && request.resource.data.resultado in ['autorizado', 'rechazado']
+        && (request.resource.data.idBoleto == null || request.resource.data.idBoleto is string)
+        && (request.resource.data.motivo == null || request.resource.data.motivo is string);
+      allow read: if esAdministrador();
+      allow update, delete: if false;
+    }
+  }
+}

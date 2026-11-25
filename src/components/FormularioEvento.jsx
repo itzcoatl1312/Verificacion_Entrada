@@ -8,6 +8,7 @@ const eventoInicial = {
   categoria: "",
   imagen: "",
   fecha: "",
+  fechaFin: "",
   horaInicio: "",
   horaFin: "",
   ubicacion: "",
@@ -28,10 +29,16 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
 
   function actualizarCampo(event) {
     const { name, value, type, checked } = event.target;
-    setEvento((actual) => ({
-      ...actual,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    setEvento((actual) => {
+      const actualizado = {
+        ...actual,
+        [name]: type === "checkbox" ? checked : value,
+      };
+      if (name === "fecha" && (!actual.fechaFin || actual.fechaFin < value)) {
+        actualizado.fechaFin = value;
+      }
+      return actualizado;
+    });
     setError("");
   }
 
@@ -170,6 +177,22 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             name="horaInicio"
             id="horaInicio"
             value={evento.horaInicio}
+            onChange={actualizarCampo}
+            required
+            className="formulario-evento__control"
+          />
+        </div>
+
+        <div className="formulario-evento__campo">
+          <label htmlFor="fechaFin" className="formulario-evento__etiqueta">
+            Fecha de finalización
+          </label>
+          <input
+            type="date"
+            name="fechaFin"
+            id="fechaFin"
+            min={evento.fecha || fechaLocalActual()}
+            value={evento.fechaFin}
             onChange={actualizarCampo}
             required
             className="formulario-evento__control"

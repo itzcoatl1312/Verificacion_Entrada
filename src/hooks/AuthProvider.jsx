@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db, firebaseReady } from "../firebase";
+import { perfilActivo } from "../logic/usuario";
 import { AuthContext } from "./authContext";
-const rolesValidos = ["administrador", "validador", "visitante"];
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -17,38 +17,64 @@ export function AuthProvider({ children }) {
     if (!firebaseReady || !auth || !db) return undefined;
 
     let dejarDeEscucharPerfil;
+    let temporizadorPerfil;
     const dejarDeEscucharAuth = onAuthStateChanged(auth, (currentUser) => {
       dejarDeEscucharPerfil?.();
       dejarDeEscucharPerfil = undefined;
+      clearTimeout(temporizadorPerfil);
+      temporizadorPerfil = undefined;
       setUser(currentUser);
       setProfile(null);
-      setAuthError("");
 
       if (!currentUser) {
         setLoading(false);
         return;
       }
 
+      setAuthError("");
       setLoading(true);
+      let sesionRechazada = false;
+      const rechazarSesion = (mensaje) => {
+        setProfile(null);
+        setAuthError(mensaje);
+        setLoading(false);
+        if (sesionRechazada) return;
+        sesionRechazada = true;
+        signOut(auth).catch((error) => {
+          setAuthError(`${mensaje} No se pudo cerrar la sesión: ${error.message}`);
+        });
+      };
+
       dejarDeEscucharPerfil = onSnapshot(
         doc(db, "usuarios", currentUser.uid),
+        { includeMetadataChanges: true },
         (snapshot) => {
           if (auth.currentUser?.uid !== currentUser.uid) return;
 
           setProfile(null);
           if (!snapshot.exists()) {
-            setAuthError(`No existe el perfil usuarios/${currentUser.uid}. Configúralo en Firebase.`);
+            if (snapshot.metadata.fromCache) return;
+            if (!temporizadorPerfil) {
+              temporizadorPerfil = setTimeout(() => {
+                if (auth.currentUser?.uid === currentUser.uid) {
+                  rechazarSesion("No existe tu perfil en Firebase. Contacta al administrador.");
+                }
+              }, 3000);
+            }
           } else {
+            if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
+            clearTimeout(temporizadorPerfil);
+            temporizadorPerfil = undefined;
             const datosPerfil = snapshot.data();
             if (datosPerfil.estado !== true) {
-              setAuthError("La cuenta está desactivada. Contacta al administrador.");
-            } else if (!rolesValidos.includes(datosPerfil.rol)) {
-              setAuthError("El perfil no tiene un rol válido. Configúralo en Firebase.");
+              rechazarSesion("La cuenta está desactivada. Contacta al administrador.");
+            } else if (!perfilActivo(datosPerfil)) {
+              rechazarSesion("El perfil no tiene un rol válido. Contacta al administrador.");
             } else {
               setProfile({ ...datosPerfil, uid: currentUser.uid });
+              setAuthError("");
             }
           }
-          setLoading(false);
         },
         (error) => {
           if (auth.currentUser?.uid !== currentUser.uid) return;
@@ -63,6 +89,7 @@ export function AuthProvider({ children }) {
     });
 
     return () => {
+      clearTimeout(temporizadorPerfil);
       dejarDeEscucharPerfil?.();
       dejarDeEscucharAuth();
     };

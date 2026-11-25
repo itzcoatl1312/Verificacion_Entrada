@@ -22,7 +22,7 @@ Permite administrar eventos y consultar el historial de accesos. La gestión de 
 
 Elementos:
 - Estado de los eventos.
-- Acciones para activar, finalizar o cancelar eventos.
+- Acciones válidas para publicar, activar, finalizar o cancelar eventos.
 - Historial de accesos.
 
 ### 2.3 Cuentas y roles en Firebase
@@ -42,7 +42,7 @@ Elementos:
 
 ### 2.5 Escáner y validación
 
-Es la pantalla utilizada por el personal de seguridad para leer los códigos QR.
+Es la pantalla utilizada por el validador para leer los códigos QR después de seleccionar el evento.
 
 Elementos:
 - Área de lectura mediante cámara o entrada de prueba.
@@ -58,7 +58,7 @@ Permite consultar los intentos de entrada registrados.
 Elementos:
 - Fecha y hora.
 - Persona o autorización relacionada.
-- Personal que realizó la validación.
+- Validador que realizó la validación.
 - Resultado.
 - Motivo del rechazo, si aplica.
 

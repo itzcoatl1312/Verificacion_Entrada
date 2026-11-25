@@ -1,40 +1,57 @@
-﻿import { useEffect, useState } from "react";
-import { activarEvento, cargarEvento, cancelarEvento, finalizarEvento } from "../services/eventos";
+﻿import { useCallback, useEffect, useState } from "react";
+import { activarEvento, cancelarEvento, finalizarEvento, publicarEvento } from "../services/eventos";
 import { cargarValidaciones } from "../services/validaciones";
+import { obtenerAccionesEvento } from "../logic/evento";
+import { useEventos } from "../hooks/useEventos";
 
 export default function Administrador() {
-  const [eventos, setEventos] = useState([]);
+  const { eventos, cargando, error: errorEventos, recargar } = useEventos({
+    incluirPrivados: true,
+  });
   const [historial, setHistorial] = useState([]);
   const [error, setError] = useState("");
+  const [actualizandoEvento, setActualizandoEvento] = useState("");
 
-  async function cargar() {
-    setError("");
+  const cargarHistorial = useCallback(async () => {
     try {
-      const [listaEventos, listaValidaciones] = await Promise.all([cargarEvento(), cargarValidaciones()]);
-      setEventos(listaEventos);
-      setHistorial(listaValidaciones);
+      setHistorial(await cargarValidaciones());
     } catch (errorCarga) {
-      setError(errorCarga.message || "No fue posible cargar la información.");
+      setError(errorCarga.message || "No fue posible cargar el historial.");
+    }
+  }, []);
+
+  useEffect(() => {
+    let vigente = true;
+    cargarValidaciones()
+      .then((lista) => {
+        if (vigente) setHistorial(lista);
+      })
+      .catch((errorCarga) => {
+        if (vigente) setError(errorCarga.message || "No fue posible cargar el historial.");
+      });
+    return () => {
+      vigente = false;
+    };
+  }, []);
+
+  async function cambiarEstadoEvento(evento, estado) {
+    try {
+      setError("");
+      setActualizandoEvento(evento.id);
+      if (estado === "publicado") await publicarEvento(evento.id);
+      if (estado === "activo") await activarEvento(evento.id);
+      if (estado === "finalizado") await finalizarEvento(evento.id);
+      if (estado === "cancelado") await cancelarEvento(evento.id);
+      await recargar();
+      await cargarHistorial();
+    } catch (errorCambio) {
+      setError(errorCambio.message || "No fue posible actualizar el evento.");
+    } finally {
+      setActualizandoEvento("");
     }
   }
 
-  useEffect(() => {
-    Promise.all([cargarEvento(), cargarValidaciones()])
-      .then(([listaEventos, listaValidaciones]) => {
-        setEventos(listaEventos);
-        setHistorial(listaValidaciones);
-      })
-      .catch((errorCarga) => setError(errorCarga.message || "No fue posible cargar la información."));
-  }, []);
-
-  async function cambiarEstadoEvento(evento, accion) {
-    try {
-      if (accion === "activar") await activarEvento(evento.id);
-      if (accion === "finalizar") await finalizarEvento(evento.id);
-      if (accion === "cancelar") await cancelarEvento(evento.id);
-      await cargar();
-    } catch (errorCambio) { setError(errorCambio.message); }
-  }
+  const errorVisible = error || errorEventos;
 
   return (
     <main className="crear-evento-page">
@@ -46,20 +63,30 @@ export default function Administrador() {
         </p>
       </header>
 
-      {error && <div role="alert" className="formulario-evento__error">{error}</div>}
+      {errorVisible && <div role="alert" className="formulario-evento__error">{errorVisible}</div>}
 
       <section className="formulario-evento pagina-seccion">
         <h2 className="evento-card__titulo">Eventos</h2>
+        {cargando && <p className="catalogo-loading">Cargando eventos...</p>}
         {eventos.map((item) => (
           <div key={item.id} className="evento-card__detalle admin-fila admin-fila-evento">
             <span>{item.nombre} — {item.estado}</span>
             <span className="admin-acciones">
-              {item.estado !== "activo" && <button type="button" onClick={() => cambiarEstadoEvento(item, "activar")} className="formulario-evento__boton formulario-evento__boton--borrador">Activar</button>}
-              {item.estado !== "finalizado" && <button type="button" onClick={() => cambiarEstadoEvento(item, "finalizar")} className="formulario-evento__boton formulario-evento__boton--borrador">Finalizar</button>}
-              {item.estado !== "cancelado" && <button type="button" onClick={() => cambiarEstadoEvento(item, "cancelar")} className="evento-card__cancelar admin-boton">Cancelar</button>}
+              {obtenerAccionesEvento(item.estado).map((accion) => (
+                <button
+                  key={accion.estado}
+                  type="button"
+                  onClick={() => cambiarEstadoEvento(item, accion.estado)}
+                  disabled={actualizandoEvento === item.id}
+                  className={accion.estado === "cancelado" ? "evento-card__cancelar admin-boton" : "formulario-evento__boton formulario-evento__boton--borrador"}
+                >
+                  {accion.etiqueta}
+                </button>
+              ))}
             </span>
           </div>
         ))}
+        {!cargando && eventos.length === 0 && <p className="catalogo-description">Todavía no hay eventos registrados.</p>}
       </section>
 
       <section className="formulario-evento">

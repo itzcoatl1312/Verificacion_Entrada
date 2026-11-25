@@ -1,3 +1,5 @@
+import { obtenerAccionesEvento } from "../logic/evento";
+
 function fechaLegible(fecha) {
   if (!fecha) return "Fecha por confirmar";
 
@@ -10,10 +12,17 @@ function fechaLegible(fecha) {
 
 export default function EventCard({
   evento,
-  onCancelar,
-  cancelando = false,
+  onCambiarEstado,
+  estadoCambiando = false,
   mostrarAcciones = false,
 }) {
+  const estados = {
+    borrador: "Borrador",
+    publicado: "Publicado",
+    activo: "Activo",
+    finalizado: "Finalizado",
+    cancelado: "Cancelado",
+  };
   const cancelado = evento.estado === "cancelado";
 
   return (
@@ -28,7 +37,7 @@ export default function EventCard({
             {evento.categoria || "General"}
           </span>
           <span className={`evento-card__estado${cancelado ? " evento-card__estado--cancelado" : ""}`}>
-            {cancelado ? "Cancelado" : "Activo"}
+            {estados[evento.estado] || evento.estado}
           </span>
         </div>
 
@@ -47,7 +56,10 @@ export default function EventCard({
           </div>
           <div className="evento-card__detalle">
             <span className="evento-card__detalle-etiqueta">⏰ Horario:</span>
-            <span>{evento.horaInicio || "—"} – {evento.horaFin || "—"}</span>
+            <span>
+              {evento.horaInicio || "—"} – {evento.horaFin || "—"}
+              {evento.fechaFin && evento.fechaFin !== evento.fecha ? ` (${fechaLegible(evento.fechaFin)})` : ""}
+            </span>
           </div>
           <div className="evento-card__detalle">
             <span className="evento-card__detalle-etiqueta">📍 Ubicación:</span>
@@ -61,15 +73,20 @@ export default function EventCard({
           )}
         </div>
 
-        {mostrarAcciones && !cancelado && (
-          <button
-            type="button"
-            onClick={onCancelar}
-            disabled={cancelando}
-            className="evento-card__cancelar"
-          >
-            {cancelando ? "Cancelando..." : "Cancelar evento"}
-          </button>
+        {mostrarAcciones && obtenerAccionesEvento(evento.estado).length > 0 && (
+          <div className="admin-acciones">
+            {obtenerAccionesEvento(evento.estado).map((accion) => (
+              <button
+                key={accion.estado}
+                type="button"
+                onClick={() => onCambiarEstado?.(evento, accion.estado)}
+                disabled={estadoCambiando}
+                className={accion.estado === "cancelado" ? "evento-card__cancelar" : "formulario-evento__boton formulario-evento__boton--borrador"}
+              >
+                {estadoCambiando ? "Actualizando..." : accion.etiqueta}
+              </button>
+            ))}
+          </div>
         )}
       </div>
     </article>

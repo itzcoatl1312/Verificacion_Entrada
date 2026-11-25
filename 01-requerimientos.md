@@ -5,7 +5,7 @@
 | Rol | Descripción | Responsabilidades principales |
 |---|---|---|
 | Administrador | Gestiona los eventos de la plataforma. | Crear, editar, publicar, activar, finalizar y cancelar eventos. |
-| Validador | Realiza la validación en el punto de acceso. | Consultar los eventos, activar eventos y validar los codigos Qr de acceso|
+| Validador | Realiza la validación en el punto de acceso. | Consultar eventos activos y validar los códigos QR de acceso. |
 | Visitante | Persona que solicita ingresar. | Consultar el catálogo de eventos, revisar sus detalles, registrarse y obtener sus boletos QR para presentarlos en el acceso. |
 
 ## 2. Requerimientos funcionales
@@ -22,7 +22,7 @@
 
 - **RF-07 Generacion de Codigo QR** El sistema debe generar un Codigo Qr unico para cada boleto o registro de acceso, asociado al evento.
 
-- **RF-08. Validación de QR:** el personal de seguridad debe poder escanear un código y consultar su estado.
+- **RF-08. Validación de QR:** el validador debe poder escanear un código y consultar su estado.
 
 - **RF-09. Control de vigencia:** el sistema debe identificar códigos vencidos o cancelados.
 - **RF-07. Control de uso:** cuando una autorización sea de un solo uso, el sistema debe impedir que se utilice nuevamente después de una entrada válida.
@@ -50,7 +50,7 @@
 | HU-02 | Como administrador, quiero publicar un evento para que los visitantes puedan consultarlo en el catálogo. | El evento publicado aparece en el catálogo público. |
 | HU-03 | Como visitante, quiero consultar los eventos disponibles para conocer sus características y decidir a cuáles asistir. | El catálogo muestra los eventos publicados y sus detalles. |
 | HU-04 | Como visitante, quiero obtener un boleto QR para presentar mi entrada al evento. | El sistema genera un QR único asociado al boleto y al evento correspondiente. |
-| HU-05 | Como validador, quiero activar un evento para habilitar la validación de boletos. | El evento cambia a estado activo y permite validar sus códigos QR. |
+| HU-05 | Como administrador, quiero activar un evento publicado para habilitar la validación de boletos. | El evento cambia a estado activo y permite validar sus códigos QR. |
 | HU-06 | Como validador, quiero escanear un código QR para comprobar si un boleto permite el acceso. | El sistema muestra claramente si el acceso está autorizado o rechazado. |
 | HU-07 | Como sistema, quiero impedir la reutilización de un QR de un solo uso. | Después de una validación exitosa, un segundo intento se rechaza. |
 | HU-08 | Como administrador, quiero cancelar un evento para evitar que se sigan utilizando sus boletos. | El evento cambia a estado cancelado y sus boletos dejan de permitir el acceso. |

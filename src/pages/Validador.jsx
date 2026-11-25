@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import ResultadoValidacion from "../components/ResultadoValidacion";
+import { useAuth } from "../hooks/useAuth";
+import { useEventos } from "../hooks/useEventos";
 import { validarCodigo } from "../services/validaciones";
 import "../Validador.css";
 
 export default function Validador() {
+  const { user } = useAuth();
+  const { eventos, cargando: cargandoEventos, error: errorEventos } = useEventos();
+  const eventosActivos = eventos.filter((evento) => evento.estado === "activo");
+  const [eventoId, setEventoId] = useState("");
+  const eventoIdSeleccionado = eventosActivos.some((evento) => evento.id === eventoId)
+    ? eventoId
+    : eventosActivos[0]?.id || "";
   const [codigo, setCodigo] = useState("");
   const [resultado, setResultado] = useState(null);
   const [errorCamara, setErrorCamara] = useState("");
@@ -24,7 +33,7 @@ export default function Validador() {
     validandoRef.current = true;
     setValidando(true);
     try {
-      setResultado(await validarCodigo(token));
+      setResultado(await validarCodigo(token, user?.uid, eventoIdSeleccionado));
     } catch (errorValidacion) {
       setResultado({
         autorizado: false,
@@ -109,11 +118,33 @@ export default function Validador() {
         </p>
       </header>
       <section className="formulario-evento">
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label className="formulario-evento__etiqueta" htmlFor="eventoValidacion">Evento a validar</label>
+          <select
+            id="eventoValidacion"
+            value={eventoIdSeleccionado}
+            onChange={(event) => setEventoId(event.target.value)}
+            disabled={cargandoEventos || eventosActivos.length === 0}
+            className="formulario-evento__control"
+            required
+          >
+            <option value="">
+              {cargandoEventos ? "Cargando eventos..." : "Selecciona un evento"}
+            </option>
+            {eventosActivos.map((evento) => (
+              <option key={evento.id} value={evento.id}>{evento.nombre}</option>
+            ))}
+          </select>
+        </div>
+        {errorEventos && <div role="alert" className="catalogo-error">{errorEventos}</div>}
+        {!cargandoEventos && eventosActivos.length === 0 && (
+          <p className="catalogo-loading">No hay eventos activos para validar.</p>
+        )}
         <div className="qr-scanner__acciones">
           <button
             type="button"
             onClick={escaneando ? detenerEscaneo : iniciarEscaneo}
-            disabled={validando}
+            disabled={validando || !eventoIdSeleccionado}
             className="formulario-evento__boton formulario-evento__boton--publicar"
           >
             {escaneando ? "Detener cámara" : "Validar con cámara"}
@@ -136,13 +167,14 @@ export default function Validador() {
               value={codigo}
               onChange={(event) => setCodigo(event.target.value)}
               required
+              disabled={!eventoIdSeleccionado}
               className="formulario-evento__control"
             />
           </div>
           <div className="formulario-evento__acciones">
             <button
               type="submit"
-              disabled={validando || escaneando}
+              disabled={validando || escaneando || !eventoIdSeleccionado}
               className="formulario-evento__boton formulario-evento__boton--borrador"
             >
               {validando ? "Validando..." : "Validar código manual"}

@@ -4,15 +4,22 @@ import {
   signOut,
 } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { auth, db, firebaseReady } from "../firebase";
+
+function requerirFirebase() {
+  if (!firebaseReady || !auth || !db) {
+    throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  }
+}
 
 export async function iniciarSesion(email, password) {
+  requerirFirebase();
   const credencial = await signInWithEmailAndPassword(auth, email, password);
   return credencial.user;
 }
 
 export async function registrarVisitante({ nombre, email, password }) {
-  if (!auth || !db) throw new Error("Firebase no está configurado.");
+  requerirFirebase();
   if (!nombre.trim()) throw new Error("Escribe tu nombre para crear la cuenta.");
 
   const credencial = await createUserWithEmailAndPassword(auth, email, password);
@@ -27,5 +34,6 @@ export async function registrarVisitante({ nombre, email, password }) {
 }
 
 export async function cerrarSesion() {
+  requerirFirebase();
   await signOut(auth);
 }
