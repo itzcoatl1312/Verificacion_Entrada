@@ -7,10 +7,16 @@ import {
   runTransaction,
   where,
 } from "firebase/firestore";
-import { db } from "../firebase";
+import { auth, db } from "../firebase";
 
-export async function validarCodigo(token, personalId = "personal-demo") {
+export async function validarCodigo(token) {
   if (!db) throw new Error("Firebase no está configurado.");
+
+  const usuarioActual = auth?.currentUser;
+  if (!usuarioActual) {
+    throw new Error("Debes iniciar sesión como validador para verificar códigos.");
+  }
+
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
 
@@ -19,11 +25,16 @@ export async function validarCodigo(token, personalId = "personal-demo") {
   const candidato = consultaInicial.docs[0];
 
   return runTransaction(db, async (transaction) => {
+    const validadorId = usuarioActual.uid;
+
     if (!candidato) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        personalId,
+        eventoId: null,
+        eventoNombre: null,
+        usuarioId: null,
+        validadorId,
         fechaHora: serverTimestamp(),
         resultado: "rechazado",
         motivo: "Código no reconocido",
@@ -38,7 +49,10 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        personalId,
+        eventoId: null,
+        eventoNombre: null,
+        usuarioId: null,
+        validadorId,
         fechaHora: serverTimestamp(),
         resultado: "rechazado",
         motivo: "Código no reconocido",
@@ -56,6 +70,8 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       motivo = "Código utilizado";
     } else if (boleto.estado === "cancelado") {
       motivo = "Boleto cancelado";
+    } else if (boleto.estado && boleto.estado !== "vigente") {
+      motivo = "Estado de boleto no válido";
     } else if (!eventoSnap.exists()) {
       motivo = "Evento no encontrado";
     } else {
@@ -81,10 +97,10 @@ export async function validarCodigo(token, personalId = "personal-demo") {
     const registroRef = doc(collection(db, "validaciones"));
     transaction.set(registroRef, {
       idBoleto: boletoSnap.id,
-      eventoId: boleto.eventoId,
-      eventoNombre: boleto.eventoNombre,
-      usuarioId: boleto.usuarioId,
-      personalId,
+      eventoId: boleto.eventoId ?? null,
+      eventoNombre: boleto.eventoNombre ?? null,
+      usuarioId: boleto.usuarioId ?? null,
+      validadorId,
       fechaHora: serverTimestamp(),
       resultado,
       motivo,

@@ -53,15 +53,13 @@ export default function Validador() {
           await detenerCamara();
           await ejecutarValidacion(decodedText);
         },
-        () => {
-          // Errores de frame sin QR se ignoran mientras busca código
-        }
+        () => {}
       );
     } catch (err) {
       setEscaneando(false);
       setErrorCamara(
         err?.message ||
-          "No se pudo acceder a la cámara. Revisa los permisos del navegador y que estés en HTTPS o localhost."
+          "No se pudo acceder a la cámara. Revisa los permisos y que estés en HTTPS o localhost."
       );
     }
   }
@@ -77,9 +75,14 @@ export default function Validador() {
         await instancia.stop();
       }
       await instancia.clear();
-    } catch {
-      // Evita errores si ya se había detenido
-    }
+    } catch {}
+  }
+
+  async function prepararSiguienteEscaneo() {
+    setCodigo("");
+    setResultado(null);
+    setErrorCamara("");
+    await iniciarCamara();
   }
 
   useEffect(() => {
@@ -126,9 +129,7 @@ export default function Validador() {
           )}
         </div>
 
-        {errorCamara && (
-          <p role="alert">{errorCamara}</p>
-        )}
+        {errorCamara && <p role="alert">{errorCamara}</p>}
 
         <div
           id={lectorId}
@@ -163,7 +164,12 @@ export default function Validador() {
           </div>
         </form>
 
-        {resultado && <ResultadoValidacion resultado={resultado} />}
+        {resultado && (
+          <ResultadoValidacion
+            resultado={resultado}
+            onSiguiente={prepararSiguienteEscaneo}
+          />
+        )}
       </section>
     </main>
   );
