@@ -2,8 +2,10 @@ import {
   collection,
   doc,
   getDocs,
+  query,
   serverTimestamp,
   runTransaction,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -12,11 +14,12 @@ export async function validarCodigo(token, personalId = "personal-demo") {
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
 
-  return runTransaction(db, async (transaction) => {
-    const snapshot = await getDocs(collection(db, "boletos"));
-    const encontrado = snapshot.docs.find((documento) => documento.data().token === codigo);
+  const boletosQuery = query(collection(db, "boletos"), where("token", "==", codigo));
+  const consultaInicial = await getDocs(boletosQuery);
+  const candidato = consultaInicial.docs[0];
 
-    if (!encontrado) {
+  return runTransaction(db, async (transaction) => {
+    if (!candidato) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
@@ -28,29 +31,56 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       return { autorizado: false, motivo: "Código no reconocido" };
     }
 
-    const boletoRef = encontrado.ref;
-    const boleto = encontrado.data();
-    let motivo = null;
+    const boletoRef = candidato.ref;
+    const boletoSnap = await transaction.get(boletoRef);
 
-    if (boleto.estado === "utilizado") motivo = "Código utilizado";
-    if (boleto.estado === "cancelado") motivo = "Boleto cancelado";
+    if (!boletoSnap.exists()) {
+      const registroRef = doc(collection(db, "validaciones"));
+      transaction.set(registroRef, {
+        idBoleto: null,
+        personalId,
+        fechaHora: serverTimestamp(),
+        resultado: "rechazado",
+        motivo: "Código no reconocido",
+      });
+      return { autorizado: false, motivo: "Código no reconocido" };
+    }
 
+    const boleto = boletoSnap.data();
     const eventoRef = doc(db, "eventos", boleto.eventoId);
     const eventoSnap = await transaction.get(eventoRef);
-    if (!eventoSnap.exists()) motivo = "Evento no encontrado";
-    if (eventoSnap.exists()) {
-      const estadoEvento = eventoSnap.data().estado;
-      if (estadoEvento === "cancelado") motivo = "Evento cancelado";
-      if (estadoEvento === "finalizado") motivo = "Evento finalizado";
-      if (estadoEvento !== "activo") motivo = "El evento no está activo";
+
+    let motivo = null;
+
+    if (boleto.estado === "utilizado") {
+      motivo = "Código utilizado";
+    } else if (boleto.estado === "cancelado") {
+      motivo = "Boleto cancelado";
+    } else if (!eventoSnap.exists()) {
+      motivo = "Evento no encontrado";
+    } else {
+      const estadoEvento = eventoSnap.data()?.estado?.trim().toLowerCase();
+      if (estadoEvento === "cancelado") {
+        motivo = "Evento cancelado";
+      } else if (estadoEvento === "finalizado") {
+        motivo = "Evento finalizado";
+      } else if (!["activo", "publicado"].includes(estadoEvento)) {
+        motivo = "El evento no está activo";
+      }
     }
 
     const resultado = motivo ? "rechazado" : "autorizado";
-    if (!motivo) transaction.update(boletoRef, { estado: "utilizado", utilizadoEn: serverTimestamp() });
+
+    if (!motivo) {
+      transaction.update(boletoRef, {
+        estado: "utilizado",
+        utilizadoEn: serverTimestamp(),
+      });
+    }
 
     const registroRef = doc(collection(db, "validaciones"));
     transaction.set(registroRef, {
-      idBoleto: encontrado.id,
+      idBoleto: boletoSnap.id,
       eventoId: boleto.eventoId,
       eventoNombre: boleto.eventoNombre,
       usuarioId: boleto.usuarioId,
@@ -60,7 +90,11 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       motivo,
     });
 
-    return { autorizado: !motivo, motivo, boleto: { id: encontrado.id, ...boleto } };
+    return {
+      autorizado: !motivo,
+      motivo,
+      boleto: { id: boletoSnap.id, ...boleto },
+    };
   });
 }
 
