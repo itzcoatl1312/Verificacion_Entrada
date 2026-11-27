@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CategoriaEvento, validarEvento } from "../logic/evento";
-import { guardarEvento } from "../services/eventos";
+import { actualizarEvento, guardarEvento } from "../services/eventos";
 
 const eventoInicial = {
   nombre: "",
@@ -21,8 +21,24 @@ function fechaLocalActual() {
   return fecha.toISOString().slice(0, 10);
 }
 
-export default function FormularioEvento({ creadoPor, onGuardado }) {
-  const [evento, setEvento] = useState(eventoInicial);
+function crearValoresIniciales(eventoExistente) {
+  if (!eventoExistente) return eventoInicial;
+  return {
+    nombre: eventoExistente.nombre || "",
+    descripcion: eventoExistente.descripcion || "",
+    categoria: eventoExistente.categoria || "",
+    imagen: eventoExistente.imagen || "",
+    fecha: eventoExistente.fecha || "",
+    horaInicio: eventoExistente.horaInicio || "",
+    horaFin: eventoExistente.horaFin || "",
+    ubicacion: eventoExistente.ubicacion || "",
+    capacidadLimitada: eventoExistente.capacidadLimitada === true,
+    capacidad: eventoExistente.capacidad ?? "",
+  };
+}
+
+export default function FormularioEvento({ creadoPor, eventoExistente, onGuardado }) {
+  const [evento, setEvento] = useState(() => crearValoresIniciales(eventoExistente));
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
 
@@ -43,9 +59,18 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
     }
     setGuardando(true);
     setError("");
-    try {await guardarEvento({...evento,...(creadoPor ? { creadoPor } : {}),capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,
+    try {
+      const datosEvento = {
+        ...evento,
+        ...(creadoPor ? { creadoPor } : {}),
+        capacidad: evento.capacidadLimitada ? Number(evento.capacidad) : null,
         estado: publicar ? "publicado" : "borrador",
-      });
+      };
+      if (eventoExistente?.id) {
+        await actualizarEvento(eventoExistente.id, datosEvento);
+      } else {
+        await guardarEvento(datosEvento);
+      }
       setEvento(eventoInicial);
       onGuardado?.(publicar);
     } catch (errorGuardado) {

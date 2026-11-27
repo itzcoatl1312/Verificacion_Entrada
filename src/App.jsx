@@ -5,6 +5,7 @@ import CrearEvento from "./pages/CrearEvento";
 import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
+import Borradores from "./pages/Borradores";
 import Login from "./pages/Login";
 import BarraNavegacion from "./components/BarraNavegacion";
 import { useAuth } from "./hooks/useAuth";
@@ -22,6 +23,7 @@ const opcionesPorRol = {
   administrador: [
     ["catalogo", "Catálogo"],
     ["crear", "Crear evento"],
+    ["borradores", "Borradores"],
   ],
 };
 
@@ -72,6 +74,7 @@ function App() {
           }}
         />
       )}
+      {vistaActual === "borradores" && vistasPermitidas.includes("borradores") && <Borradores />}
       {vistaActual === "visitante" && vistasPermitidas.includes("visitante") && <Visitante />}
       {vistaActual === "boletos" && vistasPermitidas.includes("boletos") && <MisBoletos />}
       {vistaActual === "validador" && vistasPermitidas.includes("validador") && <Validador />}

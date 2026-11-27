@@ -42,20 +42,20 @@ export default function EventCard({
 
         <div className="evento-card__detalles">
           <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">📅 Fecha:</span>
+            <span className="evento-card__detalle-etiqueta"> Fecha:</span>
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
           <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">⏰ Horario:</span>
+            <span className="evento-card__detalle-etiqueta"> Horario:</span>
             <span>{evento.horaInicio || "—"} – {evento.horaFin || "—"}</span>
           </div>
           <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">📍 Ubicación:</span>
+            <span className="evento-card__detalle-etiqueta"> Ubicación:</span>
             <span>{evento.ubicacion || "Por confirmar"}</span>
           </div>
           {evento.capacidadLimitada && (
             <div className="evento-card__detalle">
-              <span className="evento-card__detalle-etiqueta">👥 Capacidad:</span>
+              <span className="evento-card__detalle-etiqueta"> Capacidad:</span>
               <span>{evento.capacidad} asistentes</span>
             </div>
           )}

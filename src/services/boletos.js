@@ -2,6 +2,7 @@ import {
   collection,
   getDocs,
   doc,
+  onSnapshot,
   query,
   serverTimestamp,
   runTransaction,
@@ -27,6 +28,19 @@ export async function cargarBoletosUsuario(usuarioId) {
     id: documento.id,
     ...documento.data(),
   }));
+}
+
+export function escucharBoletosUsuario(usuarioId, alCambiar, alError) {
+  if (!usuarioId) throw new Error("Inicia sesión para consultar tus boletos.");
+  const consulta = query(obtenerBoletosRef(), where("usuarioId", "==", usuarioId));
+  return onSnapshot(
+    consulta,
+    (snapshot) => alCambiar(snapshot.docs.map((documento) => ({
+      id: documento.id,
+      ...documento.data(),
+    }))),
+    alError,
+  );
 }
 
 export async function crearBoleto({ evento, usuarioId }) {
