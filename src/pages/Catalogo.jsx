@@ -123,7 +123,7 @@ export default function Catalogo({ refreshToken = 0 }) {
       {/* Alerta unificada si Firebase no está conectado o se muestran ejemplos */}
       {mostrandoEjemplo && (
         <div className="catalogo-demo">
-          <span>💡</span>
+          <span></span>
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
           </div>
