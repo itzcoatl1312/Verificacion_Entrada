@@ -1,26 +1,58 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import ResultadoValidacion from "../components/ResultadoValidacion";
+import { cargarEventosDisponibles } from "../services/eventos";
 import { validarCodigo } from "../services/validaciones";
 
 export default function Validador() {
+  const [eventos, setEventos] = useState([]);
+  const [eventoSeleccionado, setEventoSeleccionado] = useState("");
   const [codigo, setCodigo] = useState("");
   const [resultado, setResultado] = useState(null);
   const [validando, setValidando] = useState(false);
   const [escaneando, setEscaneando] = useState(false);
   const [errorCamara, setErrorCamara] = useState("");
+  const [error, setError] = useState("");
+  const [cargandoEventos, setCargandoEventos] = useState(true);
 
   const scannerRef = useRef(null);
   const lectorId = "lector-qr-camara";
   const procesandoLecturaRef = useRef(false);
 
+  useEffect(() => {
+    let vigente = true;
+    cargarEventosDisponibles()
+      .then((lista) => {
+        if (vigente) setEventos(lista);
+      })
+      .catch((errorCarga) => {
+        if (vigente) setError(errorCarga.message || "No fue posible cargar los eventos.");
+      })
+      .finally(() => {
+        if (vigente) setCargandoEventos(false);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, []);
+
   async function ejecutarValidacion(valorCrudo) {
     const token = (valorCrudo ?? "").trim();
     if (!token) return;
 
+    const evento = eventos.find((item) => item.id === eventoSeleccionado);
+    if (!evento) {
+      setError("Selecciona el evento al que se dará acceso.");
+      return;
+    }
+
+    setError("");
     setValidando(true);
     try {
-      const res = await validarCodigo(token);
+      const res = await validarCodigo(token, {
+        id: evento.id,
+        nombre: evento.nombre,
+      });
       setResultado(res);
     } catch (errorValidacion) {
       setResultado({ autorizado: false, motivo: errorValidacion.message });
@@ -31,6 +63,7 @@ export default function Validador() {
 
   async function iniciarCamara() {
     setErrorCamara("");
+    setError("");
     setResultado(null);
     procesandoLecturaRef.current = false;
 
@@ -94,6 +127,14 @@ export default function Validador() {
     await ejecutarValidacion(codigo);
   }
 
+  function cambiarEvento(event) {
+    setEventoSeleccionado(event.target.value);
+    setCodigo("");
+    setResultado(null);
+    setError("");
+    procesandoLecturaRef.current = false;
+  }
+
   return (
     <main className="crear-evento-page">
       <header className="crear-evento-header">
@@ -105,12 +146,36 @@ export default function Validador() {
       </header>
 
       <section className="formulario-evento">
+        <div className="formulario-evento__campo formulario-evento__campo--completo">
+          <label className="formulario-evento__etiqueta" htmlFor="eventoAcceso">
+            Evento al que se dará acceso
+          </label>
+          <select
+            id="eventoAcceso"
+            value={eventoSeleccionado}
+            onChange={cambiarEvento}
+            disabled={escaneando || validando || cargandoEventos}
+            required
+            className="formulario-evento__control"
+          >
+            <option value="">
+              {cargandoEventos ? "Cargando eventos..." : "Selecciona un evento"}
+            </option>
+            {eventos.map((evento) => (
+              <option key={evento.id} value={evento.id}>
+                {evento.nombre}
+              </option>
+            ))}
+          </select>
+        </div>
+        {error && <p role="alert">{error}</p>}
+
         <div className="formulario-evento__acciones">
           {!escaneando ? (
             <button
               type="button"
               onClick={iniciarCamara}
-              disabled={validando}
+              disabled={validando || cargandoEventos || !eventoSeleccionado}
               className="formulario-evento__boton formulario-evento__boton--publicar"
             >
               Abrir cámara para escanear
@@ -155,7 +220,7 @@ export default function Validador() {
           </div>
           <div className="formulario-evento__acciones">
             <button
-              disabled={validando}
+              disabled={validando || cargandoEventos || !eventoSeleccionado}
               className="formulario-evento__boton formulario-evento__boton--publicar"
             >
               {validando ? "Validando..." : "Validar acceso"}
