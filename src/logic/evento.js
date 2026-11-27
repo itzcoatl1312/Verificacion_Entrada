@@ -58,11 +58,11 @@ export function validarEvento(evento) {
     validarNombre(evento.nombre),
     validarDescripcion(evento.descripcion),
     validarCategoria(evento.categoria),
-    /*validarImagen(evento.imagen),*/
+    validarImagen(evento.imagen),
     validarFecha(evento.fecha),
-    /*validarHorario(evento.horaInicio, evento.horaFin),*/
+    validarHorario(evento.horaInicio, evento.horaFin),
     validarUbicacion(evento.ubicacion),
-    /*validarCapacidad(evento.capacidadLimitada, evento.capacidad),*/
+    validarCapacidad(evento.capacidadLimitada, evento.capacidad),
   ].filter((error) => error !== null);
 
   return { valido: errores.length === 0, errores };

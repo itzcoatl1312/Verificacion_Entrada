@@ -14,14 +14,25 @@ export async function registrarVisitante({ email, password, nombre }) {
   requerirFirebase();
   if (!nombre?.trim()) throw new Error("El nombre es obligatorio.");
   const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
-  await setDoc(doc(db, "usuarios", credential.user.uid), {
+  await guardarPerfilVisitante(credential.user, nombre);
+  return credential.user;
+}
+
+export async function restaurarPerfilVisitante(nombre) {
+  requerirFirebase();
+  if (!auth.currentUser) throw new Error("Inicia sesión para restaurar tu perfil.");
+  await guardarPerfilVisitante(auth.currentUser, nombre);
+}
+
+async function guardarPerfilVisitante(user, nombre) {
+  if (!nombre?.trim()) throw new Error("El nombre es obligatorio.");
+  await setDoc(doc(db, "usuarios", user.uid), {
     nombre: nombre.trim(),
-    correo: credential.user.email,
+    correo: user.email || "",
     rol: "visitante",
     estado: true,
     creadoEn: serverTimestamp(),
   });
-  return credential.user;
 }
 
 export async function iniciarSesion(email, password) {

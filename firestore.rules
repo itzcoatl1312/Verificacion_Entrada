@@ -48,6 +48,7 @@ service cloud.firestore {
 
     match /eventos/{eventoId} {
       allow read: if esAdmin()
+        || esValidador()
         || resource.data.estado in ['publicado', 'activo', 'finalizado'];
       allow create, delete: if esAdmin();
       allow update: if esAdmin()

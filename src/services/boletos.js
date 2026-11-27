@@ -2,8 +2,10 @@ import {
   collection,
   getDocs,
   doc,
+  query,
   serverTimestamp,
   runTransaction,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -18,15 +20,18 @@ function crearToken() {
 }
 
 export async function cargarBoletosUsuario(usuarioId) {
-  const snapshot = await getDocs(obtenerBoletosRef());
-  return snapshot.docs
-    .map((documento) => ({ id: documento.id, ...documento.data() }))
-    .filter((boleto) => boleto.usuarioId === usuarioId);
+  if (!usuarioId) throw new Error("Inicia sesión para consultar tus boletos.");
+  const consulta = query(obtenerBoletosRef(), where("usuarioId", "==", usuarioId));
+  const snapshot = await getDocs(consulta);
+  return snapshot.docs.map((documento) => ({
+    id: documento.id,
+    ...documento.data(),
+  }));
 }
 
 export async function crearBoleto({ evento, usuarioId }) {
   if (!db) throw new Error("Firebase no está configurado.");
-  if (!usuarioId) throw new Error("Debes indicar el nombre del visitante.");
+  if (!usuarioId) throw new Error("Inicia sesión para reservar un boleto.");
 
   return runTransaction(db, async (transaction) => {
     const eventoRef = doc(db, "eventos", evento.id);
@@ -34,20 +39,26 @@ export async function crearBoleto({ evento, usuarioId }) {
     if (!eventoSnap.exists()) throw new Error("El evento ya no existe.");
 
     const datosEvento = eventoSnap.data();
-    if (datosEvento.estado === "cancelado") throw new Error("El evento fue cancelado.");
+    if (!["activo", "publicado"].includes(datosEvento.estado)) {
+      throw new Error("El evento no está disponible para reservar.");
+    }
 
+    const boletosEmitidos = Number(datosEvento.boletosEmitidos || 0);
     if (datosEvento.capacidadLimitada) {
-      const boletosSnapshot = await getDocs(obtenerBoletosRef());
-      const emitidos = boletosSnapshot.docs.filter((documento) =>
-        documento.data().eventoId === evento.id
-      ).length;
-      if (emitidos >= Number(datosEvento.capacidad)) {
+      if (boletosEmitidos >= Number(datosEvento.capacidad)) {
         throw new Error("El evento ya alcanzó su capacidad.");
       }
     }
 
     const boletoRef = doc(collection(db, "boletos"));
+    const reservaRef = doc(db, "reservas", `${evento.id}_${usuarioId}`);
     const token = crearToken();
+    const nuevoConteo = boletosEmitidos + 1;
+
+    transaction.update(eventoRef, {
+      boletosEmitidos: nuevoConteo,
+      ultimaReservaId: boletoRef.id,
+    });
     transaction.set(boletoRef, {
       eventoId: evento.id,
       eventoNombre: datosEvento.nombre,
@@ -55,6 +66,12 @@ export async function crearBoleto({ evento, usuarioId }) {
       token,
       estado: "vigente",
       tipoUso: "unico",
+      creadoEn: serverTimestamp(),
+    });
+    transaction.set(reservaRef, {
+      eventoId: evento.id,
+      usuarioId,
+      boletoId: boletoRef.id,
       creadoEn: serverTimestamp(),
     });
     return { id: boletoRef.id, eventoId: evento.id, eventoNombre: datosEvento.nombre, usuarioId, token, estado: "vigente" };

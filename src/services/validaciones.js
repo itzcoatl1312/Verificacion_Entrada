@@ -7,10 +7,12 @@ import {
   runTransaction,
   where,
 } from "firebase/firestore";
-import { db } from "../firebase";
+import { auth, db } from "../firebase";
 
-export async function validarCodigo(token, personalId = "personal-demo") {
+export async function validarCodigo(token) {
   if (!db) throw new Error("Firebase no está configurado.");
+  if (!auth?.currentUser) throw new Error("Inicia sesión como validador para verificar el boleto.");
+  const validadorId = auth.currentUser.uid;
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
 
@@ -23,7 +25,10 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        personalId,
+        eventoId: null,
+        eventoNombre: null,
+        usuarioId: null,
+        validadorId,
         fechaHora: serverTimestamp(),
         resultado: "rechazado",
         motivo: "Código no reconocido",
@@ -38,7 +43,10 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        personalId,
+        eventoId: null,
+        eventoNombre: null,
+        usuarioId: null,
+        validadorId,
         fechaHora: serverTimestamp(),
         resultado: "rechazado",
         motivo: "Código no reconocido",
@@ -84,7 +92,7 @@ export async function validarCodigo(token, personalId = "personal-demo") {
       eventoId: boleto.eventoId,
       eventoNombre: boleto.eventoNombre,
       usuarioId: boleto.usuarioId,
-      personalId,
+      validadorId,
       fechaHora: serverTimestamp(),
       resultado,
       motivo,

@@ -1,16 +1,27 @@
 ﻿import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { cargarBoletosUsuario } from "../services/boletos";
+import { useAuth } from "../hooks/useAuth";
 
 export default function MisBoletos() {
+  const { user } = useAuth();
   const [boletos, setBoletos] = useState([]);
   const [error, setError] = useState("");
-  const nombre = localStorage.getItem("visitanteNombre") || "";
 
   useEffect(() => {
-    if (!nombre) return;
-    cargarBoletosUsuario(nombre).then(setBoletos).catch((errorCarga) => setError(errorCarga.message));
-  }, [nombre]);
+    if (!user?.uid) return;
+    let vigente = true;
+    cargarBoletosUsuario(user.uid)
+      .then((lista) => {
+        if (vigente) setBoletos(lista);
+      })
+      .catch((errorCarga) => {
+        if (vigente) setError(errorCarga.message);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [user?.uid]);
 
   return (
     <main className="catalogo-page">
@@ -18,7 +29,7 @@ export default function MisBoletos() {
         <div><span className="catalogo-eyebrow">Visitante</span><h1 className="catalogo-title">Mis boletos</h1></div>
       </header>
       {error && <div role="alert" className="catalogo-error">{error}</div>}
-      {!nombre && <p className="catalogo-demo">Reserva un boleto desde la sección Reservar para crear tu identificación.</p>}
+      {!user?.uid && <p className="catalogo-demo">Inicia sesión para consultar tus boletos.</p>}
       <div className="catalogo-grid">
         {boletos.map((boleto) => (
           <article key={boleto.id} className="catalogo-card">
@@ -33,7 +44,7 @@ export default function MisBoletos() {
           </article>
         ))}
       </div>
-      {nombre && boletos.length === 0 && <p className="catalogo-loading">No tienes boletos registrados.</p>}
+      {user?.uid && boletos.length === 0 && <p className="catalogo-loading">No tienes boletos registrados.</p>}
     </main>
   );
 }

@@ -3,8 +3,10 @@ import {
   collection,
   doc,
   getDocs,
+  query,
   serverTimestamp,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -26,6 +28,18 @@ export async function guardarEvento(evento) {
 
 export async function cargarEvento() {
   const snapshot = await getDocs(obtenerEventosRef());
+  return snapshot.docs.map((documento) => ({
+    id: documento.id,
+    ...documento.data(),
+  }));
+}
+
+export async function cargarEventosDisponibles() {
+  const consulta = query(
+    obtenerEventosRef(),
+    where("estado", "in", ["activo", "publicado"]),
+  );
+  const snapshot = await getDocs(consulta);
   return snapshot.docs.map((documento) => ({
     id: documento.id,
     ...documento.data(),
