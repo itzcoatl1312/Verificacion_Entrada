@@ -1,29 +1,37 @@
 ﻿import { useEffect, useState } from "react";
-import { cargarEvento } from "../services/eventos";
+import { cargarEventosDisponibles } from "../services/eventos";
 import { crearBoleto } from "../services/boletos";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Visitante() {
+  const { user, profile } = useAuth();
   const [eventos, setEventos] = useState([]);
-  const [nombre, setNombre] = useState(localStorage.getItem("visitanteNombre") || "");
   const [reservando, setReservando] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    cargarEvento()
-      .then((lista) => setEventos(lista.filter((item) => ["activo", "publicado"].includes(item.estado))))
-      .catch((errorCarga) => setError(errorCarga.message));
+    let vigente = true;
+    cargarEventosDisponibles()
+      .then((lista) => {
+        if (vigente) setEventos(lista);
+      })
+      .catch((errorCarga) => {
+        if (vigente) setError(errorCarga.message);
+      });
+    return () => {
+      vigente = false;
+    };
   }, []);
 
   async function reservar(evento) {
-    if (!nombre.trim()) {
-      setError("Escribe tu nombre antes de reservar.");
+    if (!user?.uid) {
+      setError("Inicia sesión como visitante para reservar.");
       return;
     }
     setReservando(evento.id); setError(""); setMensaje("");
-    localStorage.setItem("visitanteNombre", nombre.trim());
     try {
-      await crearBoleto({ evento, usuarioId: nombre.trim() });
+      await crearBoleto({ evento, usuarioId: user.uid });
       setMensaje(`Boleto generado para "${evento.nombre}". Consulta Mis boletos.`);
     } catch (errorReserva) { setError(errorReserva.message); }
     finally { setReservando(""); }
@@ -36,10 +44,9 @@ export default function Visitante() {
       </header>
       {error && <div role="alert" className="catalogo-error">{error}</div>}
       {mensaje && <div className="catalogo-demo"><strong>{mensaje}</strong></div>}
-      <div className="formulario-evento pagina-seccion">
-        <label className="formulario-evento__etiqueta" htmlFor="visitanteNombre">Nombre del visitante</label>
-        <input id="visitanteNombre" value={nombre} onChange={(event) => setNombre(event.target.value)} className="formulario-evento__control" />
-      </div>
+      <p className="catalogo-description">
+        Reservando como {profile?.nombre || user?.email || "visitante"}.
+      </p>
       <div className="catalogo-grid">
         {eventos.map((evento) => (
           <article key={evento.id} className="catalogo-card">

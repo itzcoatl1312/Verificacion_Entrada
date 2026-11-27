@@ -2,49 +2,65 @@ import { useState } from "react";
 import "./App.css";
 import Catalogo from "./pages/Catalogo";
 import CrearEvento from "./pages/CrearEvento";
-import Administrador from "./pages/Administrador";
 import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
 import Login from "./pages/Login";
+import BarraNavegacion from "./components/BarraNavegacion";
+import { useAuth } from "./hooks/useAuth";
+import { cerrarSesion } from "./data/auth";
+
+const opcionesPorRol = {
+  visitante: [
+    ["catalogo", "Catálogo"],
+    ["visitante", "Reservar"],
+    ["boletos", "Mis boletos"],
+  ],
+  validador: [
+    ["validador", "Validador"],
+  ],
+  administrador: [
+    ["catalogo", "Catálogo"],
+    ["crear", "Crear evento"],
+  ],
+};
 
 function App() {
   const [vista, setVista] = useState("catalogo");
   const [refreshToken, setRefreshToken] = useState(0);
+  const { role } = useAuth();
 
-  const opciones = [
-    ["catalogo", "Catálogo"],
-    ["crear", "Crear evento"],
-    ["visitante", "Reservar"],
-    ["boletos", "Mis boletos"],
-    ["validador", "Validador"],
-    ["admin", "Administrador"],
-  ];
+  const opciones = opcionesPorRol[role] || [];
+  const vistasPermitidas = opciones.map(([nombre]) => nombre);
+  const vistaActual = vistasPermitidas.includes(vista)
+    ? vista
+    : vistasPermitidas[0];
+
+  async function salir() {
+    await cerrarSesion();
+  }
 
   return (
     <Login>
     <div className="uno">
       <header className="unopuntodos">
-        <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
-          Patito
-        </button>
-        <nav aria-label="Navegación principal" className="app-nav">
-          {opciones.map(([nombre, texto]) => (
-            <button
-              key={nombre}
-              type="button"
-              onClick={() => setVista(nombre)}
-              aria-current={vista === nombre ? "page" : undefined}
-              className="catalogo_btn"
-            >
-              {texto}
-            </button>
-          ))}
-        </nav>
+        <div className="app-brand">
+          <button type="button" onClick={() => setVista(vistasPermitidas[0] || "catalogo")} className="dos app-logo">
+            Patito
+          </button>
+          <button type="button" onClick={salir} className="app-logout">
+            Cerrar sesión
+          </button>
+        </div>
+        <BarraNavegacion
+          opciones={opciones}
+          vistaActual={vistaActual}
+          onCambiarVista={setVista}
+        />
       </header>
 
-      {vista === "catalogo" && <Catalogo refreshToken={refreshToken} />}
-      {vista === "crear" && (
+      {vistaActual === "catalogo" && vistasPermitidas.includes("catalogo") && <Catalogo refreshToken={refreshToken} />}
+      {vistaActual === "crear" && vistasPermitidas.includes("crear") && (
         <CrearEvento
           onGuardado={(publicado) => {
             if (publicado) {
@@ -56,10 +72,9 @@ function App() {
           }}
         />
       )}
-      {vista === "visitante" && <Visitante />}
-      {vista === "boletos" && <MisBoletos />}
-      {vista === "validador" && <Validador />}
-      {vista === "admin" && <Administrador />}
+      {vistaActual === "visitante" && vistasPermitidas.includes("visitante") && <Visitante />}
+      {vistaActual === "boletos" && vistasPermitidas.includes("boletos") && <MisBoletos />}
+      {vistaActual === "validador" && vistasPermitidas.includes("validador") && <Validador />}
     </div>
     </Login>
   );

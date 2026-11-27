@@ -30,13 +30,11 @@ flowchart TD
     V[Visitante] --> F
     F --> API[Backend / API]
     API --> AUTH[Autenticación y permisos]
-    API --> U[Gestión de usuarios]
-    API --> AU[Gestión de autorizaciones]
+    API --> U[Gestión de autorizaciones]
     API --> QR[Generación y validación QR]
     API --> H[Historial de accesos]
     AUTH --> DB[(Base de datos)]
     U --> DB
-    AU --> DB
     QR --> DB
     H --> DB
 ```

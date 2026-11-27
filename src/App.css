@@ -59,6 +59,141 @@
   font: inherit;
 }
 
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-logout {
+  padding: 9px 12px;
+  border: 1px solid #68468e;
+  border-radius: 8px;
+  background: #fff;
+  color: #68468e;
+  cursor: pointer;
+  font: inherit;
+}
+
+.app-logout:hover {
+  background: #f1ebf7;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at top left, #eee6f5 0, transparent 48%),
+    #f7f5f2;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 36px;
+  border: 1px solid #e8e3dc;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(48 40 59 / 10%);
+}
+
+.login-brand {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #68468e;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.login-eyebrow {
+  margin-bottom: 8px;
+  color: #68468e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-card h1 {
+  margin-bottom: 8px;
+  color: #30283b;
+  font-size: 1.8rem;
+}
+
+.login-description {
+  margin-bottom: 24px;
+  color: #716b78;
+  line-height: 1.5;
+}
+
+.login-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-field {
+  display: grid;
+  gap: 7px;
+  color: #40384a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d9d3df;
+  border-radius: 8px;
+  color: #30283b;
+}
+
+.login-field input:focus {
+  border-color: #68468e;
+  outline: 3px solid rgb(104 70 142 / 15%);
+}
+
+.login-submit {
+  min-height: 46px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: #68468e;
+  color: #fff;
+  font-weight: 700;
+}
+
+.login-submit:hover {
+  background: #563773;
+}
+
+.login-toggle {
+  width: 100%;
+  margin-top: 20px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #68468e;
+  font-weight: 600;
+}
+
+.login-error {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #a12e29;
+  line-height: 1.4;
+}
+
+.login-loading {
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #fff;
+  color: #68468e;
+}
+
 @media (max-width: 760px) {
   .unopuntodos {
     align-items: flex-start;
@@ -68,5 +203,9 @@
   .app-nav {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .login-card {
+    padding: 28px 22px;
   }
 }

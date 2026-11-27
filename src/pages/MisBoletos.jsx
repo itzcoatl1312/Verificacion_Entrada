@@ -1,48 +1,69 @@
-﻿import { useEffect, useState } from "react";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { db } from "../firebase";
+import { escucharBoletosUsuario } from "../services/boletos";
+import { escucharEventosPublicos } from "../services/eventos";
+import { useAuth } from "../hooks/useAuth";
 
 export default function MisBoletos() {
+  const { user } = useAuth();
   const [boletos, setBoletos] = useState([]);
+  const [eventos, setEventos] = useState([]);
   const [error, setError] = useState("");
   const [verAnteriores, setVerAnteriores] = useState(false);
   const [boletoSeleccionadoId, setBoletoSeleccionadoId] = useState(null);
-  const nombre = localStorage.getItem("visitanteNombre") || "";
+  const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    if (!nombre) {
+    if (!user?.uid) {
       setBoletos([]);
+      setEventos([]);
+      setCargando(false);
       return;
     }
 
-    if (!db) {
-      setError("Firebase no está configurado.");
-      return;
-    }
-
+    let vigente = true;
+    let boletosListos = false;
+    let eventosListos = false;
     setError("");
-    const q = query(
-      collection(db, "boletos"),
-      where("usuarioId", "==", nombre)
-    );
+    setCargando(true);
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const lista = snapshot.docs.map((docSnap) => ({
-          id: docSnap.id,
-          ...docSnap.data(),
-        }));
+    const actualizarCarga = () => {
+      if (boletosListos && eventosListos) setCargando(false);
+    };
+
+    const manejarError = (errorCarga) => {
+      if (!vigente) return;
+      setError(errorCarga.message);
+      setCargando(false);
+    };
+
+    const dejarDeEscucharBoletos = escucharBoletosUsuario(
+      user.uid,
+      (lista) => {
+        if (!vigente) return;
         setBoletos(lista);
+        boletosListos = true;
+        actualizarCarga();
       },
-      (errorCarga) => {
-        setError(errorCarga.message);
-      }
+      manejarError,
     );
 
-    return () => unsubscribe();
-  }, [nombre]);
+    const dejarDeEscucharEventos = escucharEventosPublicos(
+      (lista) => {
+        if (!vigente) return;
+        setEventos(lista);
+        eventosListos = true;
+        actualizarCarga();
+      },
+      manejarError,
+    );
+
+    return () => {
+      vigente = false;
+      dejarDeEscucharBoletos();
+      dejarDeEscucharEventos();
+    };
+  }, [user?.uid]);
 
   useEffect(() => {
     if (!boletoSeleccionadoId) return;
@@ -57,7 +78,12 @@ export default function MisBoletos() {
     return () => window.removeEventListener("keydown", manejarTecla);
   }, [boletoSeleccionadoId]);
 
-  const boletosVigentes = boletos.filter((b) => b.estado === "vigente");
+  const estadosEventos = new Map(eventos.map((evento) => [evento.id, evento.estado]));
+  const boletosVisibles = boletos.filter((boleto) =>
+    boleto.estado === "vigente"
+    && estadosEventos.has(boleto.eventoId)
+    && estadosEventos.get(boleto.eventoId) !== "cancelado"
+  );
   const boletosAnteriores = boletos.filter((b) => b.estado !== "vigente");
   const boletoAmpliado = boletos.find((b) => b.id === boletoSeleccionadoId) || null;
 
@@ -81,16 +107,22 @@ export default function MisBoletos() {
         </div>
       )}
 
-      {!nombre && (
+      {!user?.uid && (
         <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-          Reserva un boleto desde la sección Reservar para crear tu identificación.
+          Inicia sesión para consultar tus boletos.
         </p>
       )}
 
-      {boletosVigentes.length > 0 && (
+      {user?.uid && cargando && (
+        <p className="mt-4 text-sm text-slate-600">
+          Cargando boletos...
+        </p>
+      )}
+
+      {user?.uid && !cargando && boletosVisibles.length > 0 && (
         <section aria-label="Boletos vigentes">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {boletosVigentes.map((boleto) => (
+            {boletosVisibles.map((boleto) => (
               <article
                 key={boleto.id}
                 onClick={() => setBoletoSeleccionadoId(boleto.id)}
@@ -128,13 +160,13 @@ export default function MisBoletos() {
         </section>
       )}
 
-      {nombre && boletosVigentes.length === 0 && boletosAnteriores.length > 0 && (
+      {user?.uid && !cargando && boletosVisibles.length === 0 && boletosAnteriores.length > 0 && (
         <p className="mt-4 text-sm text-slate-600">
           No tienes boletos vigentes por ahora.
         </p>
       )}
 
-      {nombre && boletos.length === 0 && !error && (
+      {user?.uid && !cargando && boletos.length === 0 && !error && (
         <p className="mt-4 text-sm text-slate-600">
           No tienes boletos registrados.
         </p>

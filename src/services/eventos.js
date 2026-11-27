@@ -3,8 +3,11 @@ import {
   collection,
   doc,
   getDocs,
+  onSnapshot,
+  query,
   serverTimestamp,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -30,6 +33,33 @@ export async function cargarEvento() {
     id: documento.id,
     ...documento.data(),
   }));
+}
+
+export async function cargarEventosDisponibles() {
+  const consulta = query(
+    obtenerEventosRef(),
+    where("estado", "in", ["activo", "publicado"]),
+  );
+  const snapshot = await getDocs(consulta);
+  return snapshot.docs.map((documento) => ({
+    id: documento.id,
+    ...documento.data(),
+  }));
+}
+
+export function escucharEventosPublicos(alCambiar, alError) {
+  const consulta = query(
+    obtenerEventosRef(),
+    where("estado", "in", ["activo", "publicado", "finalizado", "cancelado"]),
+  );
+  return onSnapshot(
+    consulta,
+    (snapshot) => alCambiar(snapshot.docs.map((documento) => ({
+      id: documento.id,
+      ...documento.data(),
+    }))),
+    alError,
+  );
 }
 
 export async function cancelarEvento(id) {

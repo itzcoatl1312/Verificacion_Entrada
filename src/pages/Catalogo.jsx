@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import { cancelarEvento, cargarEvento } from "../services/eventos";
+import { useAuth } from "../hooks/useAuth";
 import "../Catalogo.css";
 
 const estadosVisibles = ["activo", "cancelado", "publicado"];
@@ -42,6 +43,7 @@ const eventosDeEjemplo = [
 ];
 
 export default function Catalogo({ refreshToken = 0 }) {
+  const { role } = useAuth();
   const [eventos, setEventos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -146,7 +148,7 @@ export default function Catalogo({ refreshToken = 0 }) {
             <div key={evento.id} className="catalogo-card">
               <EventCard
                 evento={evento}
-                mostrarAcciones={!mostrandoEjemplo}
+                mostrarAcciones={role === "administrador" && !mostrandoEjemplo}
                 cancelando={cancelando === evento.id}
                 onCancelar={() => manejarCancelacion(evento)}
               />
