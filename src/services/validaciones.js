@@ -9,9 +9,10 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
-export async function validarCodigo(token) {
+export async function validarCodigo(token, eventoEsperado) {
   if (!db) throw new Error("Firebase no está configurado.");
   if (!auth?.currentUser) throw new Error("Inicia sesión como validador para verificar el boleto.");
+  if (!eventoEsperado?.id) throw new Error("Selecciona el evento al que se dará acceso.");
   const validadorId = auth.currentUser.uid;
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
@@ -25,8 +26,8 @@ export async function validarCodigo(token) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        eventoId: null,
-        eventoNombre: null,
+        eventoId: eventoEsperado.id,
+        eventoNombre: eventoEsperado.nombre || null,
         usuarioId: null,
         validadorId,
         fechaHora: serverTimestamp(),
@@ -43,8 +44,8 @@ export async function validarCodigo(token) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
         idBoleto: null,
-        eventoId: null,
-        eventoNombre: null,
+        eventoId: eventoEsperado.id,
+        eventoNombre: eventoEsperado.nombre || null,
         usuarioId: null,
         validadorId,
         fechaHora: serverTimestamp(),
@@ -55,25 +56,28 @@ export async function validarCodigo(token) {
     }
 
     const boleto = boletoSnap.data();
-    const eventoRef = doc(db, "eventos", boleto.eventoId);
-    const eventoSnap = await transaction.get(eventoRef);
-
     let motivo = null;
 
     if (boleto.estado === "utilizado") {
       motivo = "Código utilizado";
     } else if (boleto.estado === "cancelado") {
       motivo = "Boleto cancelado";
-    } else if (!eventoSnap.exists()) {
-      motivo = "Evento no encontrado";
+    } else if (boleto.eventoId !== eventoEsperado.id) {
+      motivo = "El boleto no pertenece al evento seleccionado.";
     } else {
-      const estadoEvento = eventoSnap.data()?.estado?.trim().toLowerCase();
-      if (estadoEvento === "cancelado") {
-        motivo = "Evento cancelado";
-      } else if (estadoEvento === "finalizado") {
-        motivo = "Evento finalizado";
-      } else if (!["activo", "publicado"].includes(estadoEvento)) {
-        motivo = "El evento no está activo";
+      const eventoRef = doc(db, "eventos", eventoEsperado.id);
+      const eventoSnap = await transaction.get(eventoRef);
+      if (!eventoSnap.exists()) {
+        motivo = "Evento no encontrado";
+      } else {
+        const estadoEvento = eventoSnap.data()?.estado?.trim().toLowerCase();
+        if (estadoEvento === "cancelado") {
+          motivo = "Evento cancelado";
+        } else if (estadoEvento === "finalizado") {
+          motivo = "Evento finalizado";
+        } else if (!["activo", "publicado"].includes(estadoEvento)) {
+          motivo = "El evento no está activo";
+        }
       }
     }
 
@@ -89,8 +93,8 @@ export async function validarCodigo(token) {
     const registroRef = doc(collection(db, "validaciones"));
     transaction.set(registroRef, {
       idBoleto: boletoSnap.id,
-      eventoId: boleto.eventoId,
-      eventoNombre: boleto.eventoNombre,
+      eventoId: eventoEsperado.id,
+      eventoNombre: eventoEsperado.nombre || null,
       usuarioId: boleto.usuarioId,
       validadorId,
       fechaHora: serverTimestamp(),

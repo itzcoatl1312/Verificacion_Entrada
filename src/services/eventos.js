@@ -3,6 +3,7 @@ import {
   collection,
   doc,
   getDocs,
+  onSnapshot,
   query,
   serverTimestamp,
   updateDoc,
@@ -44,6 +45,21 @@ export async function cargarEventosDisponibles() {
     id: documento.id,
     ...documento.data(),
   }));
+}
+
+export function escucharEventosPublicos(alCambiar, alError) {
+  const consulta = query(
+    obtenerEventosRef(),
+    where("estado", "in", ["activo", "publicado", "finalizado", "cancelado"]),
+  );
+  return onSnapshot(
+    consulta,
+    (snapshot) => alCambiar(snapshot.docs.map((documento) => ({
+      id: documento.id,
+      ...documento.data(),
+    }))),
+    alError,
+  );
 }
 
 export async function cancelarEvento(id) {
