@@ -11,9 +11,16 @@ import { auth, db } from "../firebase";
 
 export async function validarCodigo(token, eventoEsperado) {
   if (!db) throw new Error("Firebase no está configurado.");
-  if (!auth?.currentUser) throw new Error("Inicia sesión como validador para verificar el boleto.");
-  if (!eventoEsperado?.id) throw new Error("Selecciona el evento al que se dará acceso.");
-  const validadorId = auth.currentUser.uid;
+
+  const usuarioActual = auth?.currentUser;
+  if (!usuarioActual) {
+    throw new Error("Debes iniciar sesión como validador para verificar códigos.");
+  }
+
+  if (!eventoEsperado?.id) {
+    throw new Error("Selecciona el evento al que se dará acceso.");
+  }
+
   const codigo = token?.trim();
   if (!codigo) throw new Error("Ingresa o escanea un código QR.");
 
@@ -22,6 +29,8 @@ export async function validarCodigo(token, eventoEsperado) {
   const candidato = consultaInicial.docs[0];
 
   return runTransaction(db, async (transaction) => {
+    const validadorId = usuarioActual.uid;
+
     if (!candidato) {
       const registroRef = doc(collection(db, "validaciones"));
       transaction.set(registroRef, {
@@ -62,11 +71,14 @@ export async function validarCodigo(token, eventoEsperado) {
       motivo = "Código utilizado";
     } else if (boleto.estado === "cancelado") {
       motivo = "Boleto cancelado";
+    } else if (boleto.estado && boleto.estado !== "vigente") {
+      motivo = "Estado de boleto no válido";
     } else if (boleto.eventoId !== eventoEsperado.id) {
       motivo = "El boleto no pertenece al evento seleccionado.";
     } else {
       const eventoRef = doc(db, "eventos", eventoEsperado.id);
       const eventoSnap = await transaction.get(eventoRef);
+
       if (!eventoSnap.exists()) {
         motivo = "Evento no encontrado";
       } else {
@@ -93,9 +105,9 @@ export async function validarCodigo(token, eventoEsperado) {
     const registroRef = doc(collection(db, "validaciones"));
     transaction.set(registroRef, {
       idBoleto: boletoSnap.id,
-      eventoId: eventoEsperado.id,
-      eventoNombre: eventoEsperado.nombre || null,
-      usuarioId: boleto.usuarioId,
+      eventoId: eventoEsperado.id ?? boleto.eventoId ?? null,
+      eventoNombre: eventoEsperado.nombre ?? boleto.eventoNombre ?? null,
+      usuarioId: boleto.usuarioId ?? null,
       validadorId,
       fechaHora: serverTimestamp(),
       resultado,

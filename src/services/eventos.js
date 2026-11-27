@@ -27,6 +27,16 @@ export async function guardarEvento(evento) {
   return documento.id;
 }
 
+export async function actualizarEvento(id, evento) {
+  if (!db) {
+    throw new Error("Firebase no está configurado. Revisa las variables VITE_FIREBASE_*.");
+  }
+  await updateDoc(doc(db, "eventos", id), {
+    ...evento,
+    actualizadoEn: serverTimestamp(),
+  });
+}
+
 export async function cargarEvento() {
   const snapshot = await getDocs(obtenerEventosRef());
   return snapshot.docs.map((documento) => ({

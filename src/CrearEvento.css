@@ -119,8 +119,33 @@
   font-size: 14px;
 }
 
+.borradores-lista {
+  display: grid;
+  gap: 14px;
+}
+
+.borrador-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.borrador-card h2 {
+  margin: 8px 0;
+}
+
+.borrador-card p {
+  margin-bottom: 6px;
+}
+
 @media (max-width: 480px) {
   .formulario-evento {
     padding: 18px;
+  }
+
+  .borrador-card {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
