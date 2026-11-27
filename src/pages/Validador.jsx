@@ -108,26 +108,28 @@ export default function Validador() {
       </header>
 
       <section className="formulario-evento">
-        <div className="formulario-evento__acciones">
-          {!escaneando ? (
-            <button
-              type="button"
-              onClick={iniciarCamara}
-              disabled={validando}
-              className="formulario-evento__boton formulario-evento__boton--publicar"
-            >
-              Abrir cámara para escanear
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={detenerCamara}
-              className="formulario-evento__boton"
-            >
-              Detener cámara
-            </button>
-          )}
-        </div>
+        {!resultado && (
+          <div className="formulario-evento__acciones">
+            {!escaneando ? (
+              <button
+                type="button"
+                onClick={iniciarCamara}
+                disabled={validando}
+                className="formulario-evento__boton formulario-evento__boton--publicar"
+              >
+                Abrir cámara para escanear
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={detenerCamara}
+                className="formulario-evento__boton"
+              >
+                Detener cámara
+              </button>
+            )}
+          </div>
+        )}
 
         {errorCamara && <p role="alert">{errorCamara}</p>}
 
@@ -141,28 +143,30 @@ export default function Validador() {
           }}
         />
 
-        <form onSubmit={validar} className="formulario-evento__grid">
-          <div className="formulario-evento__campo formulario-evento__campo--completo">
-            <label className="formulario-evento__etiqueta" htmlFor="codigoQr">
-              Código QR
-            </label>
-            <input
-              id="codigoQr"
-              value={codigo}
-              onChange={(event) => setCodigo(event.target.value)}
-              required
-              className="formulario-evento__control"
-            />
-          </div>
-          <div className="formulario-evento__acciones">
-            <button
-              disabled={validando}
-              className="formulario-evento__boton formulario-evento__boton--publicar"
-            >
-              {validando ? "Validando..." : "Validar acceso"}
-            </button>
-          </div>
-        </form>
+        {!resultado && (
+          <form onSubmit={validar} className="formulario-evento__grid">
+            <div className="formulario-evento__campo formulario-evento__campo--completo">
+              <label className="formulario-evento__etiqueta" htmlFor="codigoQr">
+                Código QR
+              </label>
+              <input
+                id="codigoQr"
+                value={codigo}
+                onChange={(event) => setCodigo(event.target.value)}
+                required
+                className="formulario-evento__control"
+              />
+            </div>
+            <div className="formulario-evento__acciones">
+              <button
+                disabled={validando}
+                className="formulario-evento__boton formulario-evento__boton--publicar"
+              >
+                {validando ? "Validando..." : "Validar acceso"}
+              </button>
+            </div>
+          </form>
+        )}
 
         {resultado && (
           <ResultadoValidacion
