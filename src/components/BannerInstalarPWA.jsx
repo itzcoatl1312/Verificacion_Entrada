@@ -24,6 +24,7 @@ export default function BannerInstalarPWA() {
   const [visible, setVisible] = useState(false);
   const [promptInstalacion, setPromptInstalacion] = useState(null);
   const [esIOS, setEsIOS] = useState(false);
+  const [mostrarGuia, setMostrarGuia] = useState(false);
 
   useEffect(() => {
     if (esModoStandalone()) return;
@@ -39,14 +40,16 @@ export default function BannerInstalarPWA() {
       return;
     }
 
+    setVisible(true);
+
     const manejarBeforeInstall = (event) => {
       event.preventDefault();
       setPromptInstalacion(event);
-      setVisible(true);
     };
 
     const manejarAppInstalled = () => {
       setVisible(false);
+      setMostrarGuia(false);
       setPromptInstalacion(null);
     };
 
@@ -61,56 +64,108 @@ export default function BannerInstalarPWA() {
 
   function cerrarBanner() {
     sessionStorage.setItem(STORAGE_KEY, "1");
+    setMostrarGuia(false);
     setVisible(false);
   }
 
-  async function instalarApp() {
-    if (!promptInstalacion) return;
-    await promptInstalacion.prompt();
-    const { outcome } = await promptInstalacion.userChoice;
-    if (outcome === "accepted") {
-      setVisible(false);
+  async function manejarClickInstalar() {
+    if (!esIOS && promptInstalacion) {
+      await promptInstalacion.prompt();
+      const { outcome } = await promptInstalacion.userChoice;
+      if (outcome === "accepted") {
+        setVisible(false);
+        setMostrarGuia(false);
+      }
+      setPromptInstalacion(null);
+      return;
     }
-    setPromptInstalacion(null);
+
+    setMostrarGuia(true);
   }
 
   if (!visible) return null;
 
   return (
-    <div className="mx-4 mt-3 mb-2 flex items-center justify-between gap-3 rounded-xl border border-[#e8e3dc] bg-white px-4 py-3 text-sm shadow-sm">
-      <div className="min-w-0 flex-1">
-        <p className="font-semibold text-[#30283b]">Añadir a inicio</p>
-        {esIOS ? (
-          <p className="text-xs text-[#716b78]">
-            Toca <span className="font-semibold text-[#30283b]">Compartir</span> y luego{" "}
-            <span className="font-semibold text-[#30283b]">Agregar a inicio</span> para abrirla como app.
+    <>
+      <div className="mx-4 mt-3 mb-2 flex items-center justify-between gap-3 rounded-xl border border-[#e8e3dc] bg-white px-4 py-2.5 text-sm shadow-sm">
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold text-[#30283b]">
+            Agrega la app a tu pantalla de inicio
           </p>
-        ) : (
-          <p className="text-xs text-[#716b78]">
-            Instala la app en tu celular para entrar más rápido y sin barra del navegador.
+          <p className="truncate text-xs text-[#716b78]">
+            Acceso rápido sin barra del navegador
           </p>
-        )}
-      </div>
+        </div>
 
-      <div className="flex shrink-0 items-center gap-2">
-        {!esIOS && promptInstalacion && (
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            onClick={instalarApp}
+            onClick={manejarClickInstalar}
             className="rounded-lg bg-[#68468e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#563773]"
           >
-            Añadir a inicio
+            Instalar
           </button>
-        )}
-        <button
-          type="button"
-          onClick={cerrarBanner}
-          aria-label="Cerrar aviso"
-          className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#716b78] hover:bg-[#f1ebf7] hover:text-[#30283b]"
-        >
-          Cerrar
-        </button>
+          <button
+            type="button"
+            onClick={cerrarBanner}
+            aria-label="Cerrar aviso"
+            className="rounded-lg px-2 py-1 text-sm font-medium text-[#716b78] hover:bg-[#f1ebf7] hover:text-[#30283b]"
+          >
+            ✕
+          </button>
+        </div>
       </div>
-    </div>
+
+      {mostrarGuia && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-4 sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titulo-guia-pwa"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-xl">
+            <div className="text-center">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1ebf7] text-sm font-extrabold text-[#68468e]">
+                AI
+              </div>
+              <h2 id="titulo-guia-pwa" className="text-lg font-bold text-[#30283b]">
+                Instala la app en 2 pasos
+              </h2>
+              <p className="mt-1 text-xs text-[#716b78]">
+                Sin descargas ni tienda — directo a tu pantalla de inicio
+              </p>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              <div className="flex items-center gap-3 rounded-xl border border-[#e8e3dc] bg-[#faf8f5] p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#68468e] text-xs font-bold text-white">
+                  1
+                </span>
+                <p className="flex-1 text-xs font-medium text-[#30283b]">
+                  Toca el botón <span className="font-bold">Compartir</span> en la barra del navegador
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl border border-[#e8e3dc] bg-[#faf8f5] p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#68468e] text-xs font-bold text-white">
+                  2
+                </span>
+                <p className="flex-1 text-xs font-medium text-[#30283b]">
+                  Baja y elige <span className="font-bold">Agregar a pantalla de inicio</span>
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMostrarGuia(false)}
+              className="mt-5 w-full rounded-xl bg-[#f1ebf7] py-2.5 text-sm font-semibold text-[#68468e] hover:bg-[#e5d9f2]"
+            >
+              Entendido
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
