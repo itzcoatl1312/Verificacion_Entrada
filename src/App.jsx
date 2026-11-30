@@ -24,6 +24,9 @@ const opcionesPorRol = {
     ["catalogo", "Catálogo"],
     ["crear", "Crear evento"],
     ["borradores", "Borradores"],
+    ["visitante", "Reservar"],
+    ["boletos", "Mis boletos"],
+    ["validador", "Validador"],
   ],
 };
 
@@ -44,41 +47,55 @@ function App() {
 
   return (
     <Login>
-    <div className="uno">
-      <header className="unopuntodos">
-        <div className="app-brand">
-          <button type="button" onClick={() => setVista(vistasPermitidas[0] || "catalogo")} className="dos app-logo">
-            Patito
-          </button>
-          <button type="button" onClick={salir} className="app-logout">
-            Cerrar sesión
-          </button>
-        </div>
-        <BarraNavegacion
-          opciones={opciones}
-          vistaActual={vistaActual}
-          onCambiarVista={setVista}
-        />
-      </header>
+      <div className="uno">
+        <header className="unopuntodos">
+          <div className="app-brand">
+            <button
+              type="button"
+              onClick={() => setVista(vistasPermitidas[0] || "catalogo")}
+              className="dos app-logo"
+            >
+              Patito
+            </button>
+            <button type="button" onClick={salir} className="app-logout">
+              Cerrar sesión
+            </button>
+          </div>
+          <BarraNavegacion
+            opciones={opciones}
+            vistaActual={vistaActual}
+            onCambiarVista={setVista}
+          />
+        </header>
 
-      {vistaActual === "catalogo" && vistasPermitidas.includes("catalogo") && <Catalogo refreshToken={refreshToken} />}
-      {vistaActual === "crear" && vistasPermitidas.includes("crear") && (
-        <CrearEvento
-          onGuardado={(publicado) => {
-            if (publicado) {
-              setRefreshToken((token) => token + 1);
-              setVista("catalogo");
-            } else {
-              alert("Borrador guardado.");
-            }
-          }}
-        />
-      )}
-      {vistaActual === "borradores" && vistasPermitidas.includes("borradores") && <Borradores />}
-      {vistaActual === "visitante" && vistasPermitidas.includes("visitante") && <Visitante />}
-      {vistaActual === "boletos" && vistasPermitidas.includes("boletos") && <MisBoletos />}
-      {vistaActual === "validador" && vistasPermitidas.includes("validador") && <Validador />}
-    </div>
+        {vistaActual === "catalogo" && vistasPermitidas.includes("catalogo") && (
+          <Catalogo refreshToken={refreshToken} />
+        )}
+        {vistaActual === "crear" && vistasPermitidas.includes("crear") && (
+          <CrearEvento
+            onGuardado={(publicado) => {
+              if (publicado) {
+                setRefreshToken((token) => token + 1);
+                setVista("catalogo");
+              } else {
+                alert("Borrador guardado.");
+              }
+            }}
+          />
+        )}
+        {vistaActual === "borradores" && vistasPermitidas.includes("borradores") && (
+          <Borradores />
+        )}
+        {vistaActual === "visitante" && vistasPermitidas.includes("visitante") && (
+          <Visitante />
+        )}
+        {vistaActual === "boletos" && vistasPermitidas.includes("boletos") && (
+          <MisBoletos />
+        )}
+        {vistaActual === "validador" && vistasPermitidas.includes("validador") && (
+          <Validador />
+        )}
+      </div>
     </Login>
   );
 }
