@@ -7,7 +7,7 @@
     <div
       role="status"
       aria-live="polite"
-      className={`mt-4 flex flex-col gap-2 rounded-xl border-2 p-4 ${
+      className={`mt-4 flex flex-col gap-2 rounded-2xl border-2 p-4 ${
         autorizado
           ? "border-emerald-600 bg-emerald-100 text-emerald-950"
           : "border-red-600 bg-red-100 text-red-950"
@@ -15,7 +15,7 @@
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wider uppercase text-white ${
+          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wider text-white uppercase ${
             autorizado ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
@@ -43,7 +43,7 @@
         <button
           type="button"
           onClick={onSiguiente}
-          className={`mt-1 self-start rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer ${
+          className={`mt-1 cursor-pointer self-start rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors ${
             autorizado
               ? "bg-emerald-700 hover:bg-emerald-800"
               : "bg-red-700 hover:bg-red-800"
