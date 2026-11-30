@@ -90,7 +90,7 @@ export default function BannerInstalarPWA() {
       <div className="mx-4 mt-3 mb-2 flex items-center justify-between gap-3 rounded-xl border border-[#e8e3dc] bg-white px-4 py-2.5 text-sm shadow-sm">
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold text-[#30283b]">
-            Agrega la app a tu pantalla de inicio
+            Agrega Escaner QR a tu pantalla de inicio
           </p>
           <p className="truncate text-xs text-[#716b78]">
             Acceso rápido sin barra del navegador
@@ -125,11 +125,13 @@ export default function BannerInstalarPWA() {
         >
           <div className="w-full max-w-md rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-xl">
             <div className="text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1ebf7] text-sm font-extrabold text-[#68468e]">
-                AI
-              </div>
+              <img
+                src="/pwa-192x192.png"
+                alt="Ícono de Escaner QR"
+                className="mx-auto mb-3 h-14 w-14 rounded-2xl object-cover shadow-sm"
+              />
               <h2 id="titulo-guia-pwa" className="text-lg font-bold text-[#30283b]">
-                Instala la app en 2 pasos
+                Instala Escaner QR en 2 pasos
               </h2>
               <p className="mt-1 text-xs text-[#716b78]">
                 Sin descargas ni tienda — directo a tu pantalla de inicio
