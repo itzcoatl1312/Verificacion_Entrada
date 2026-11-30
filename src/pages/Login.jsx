@@ -61,7 +61,7 @@ function Login({ children }) {
         return (
             <main className="login-page">
                 <section className="login-card">
-                    <span className="login-brand">Patito</span>
+                    <span className="login-brand">Escaner QR</span>
                     <p className="login-eyebrow">Recuperación de cuenta</p>
                     <h1>{profileMissing ? "Restaura tu perfil" : "No se puede acceder"}</h1>
                     <p className="login-description">
@@ -100,7 +100,7 @@ function Login({ children }) {
         return (
             <main className="login-page">
                 <section className="login-card">
-                    <span className="login-brand">Patito</span>
+                    <span className="login-brand">Escaner QR</span>
                     <p className="login-eyebrow">Verificación de entrada</p>
                     <h1>{registrando ? "Crear cuenta" : "Iniciar sesión"}</h1>
                     <p className="login-description">

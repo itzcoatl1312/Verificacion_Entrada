@@ -8,6 +8,7 @@ import Validador from "./pages/Validador";
 import Borradores from "./pages/Borradores";
 import Login from "./pages/Login";
 import BarraNavegacion from "./components/BarraNavegacion";
+import BannerInstalarPWA from "./components/BannerInstalarPWA";
 import { useAuth } from "./hooks/useAuth";
 import { cerrarSesion } from "./data/auth";
 
@@ -55,7 +56,7 @@ function App() {
               onClick={() => setVista(vistasPermitidas[0] || "catalogo")}
               className="dos app-logo"
             >
-              Patito
+              Escaner QR
             </button>
             <button type="button" onClick={salir} className="app-logout">
               Cerrar sesión
@@ -67,6 +68,8 @@ function App() {
             onCambiarVista={setVista}
           />
         </header>
+
+        <BannerInstalarPWA />
 
         {vistaActual === "catalogo" && vistasPermitidas.includes("catalogo") && (
           <Catalogo refreshToken={refreshToken} />
