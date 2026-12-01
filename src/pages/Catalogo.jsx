@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import { cancelarEvento, cargarEvento } from "../services/eventos";
 import { useAuth } from "../hooks/useAuth";
-import "../Catalogo.css";
 
 const estadosVisibles = ["activo", "cancelado", "publicado"];
 
@@ -11,7 +10,8 @@ const eventosDeEjemplo = [
     id: "evento-ejemplo-1",
     categoria: "Música",
     nombre: "Concierto de bienvenida",
-    descripcion: "Celebremos el inicio de un nuevo ciclo con música en vivo y toda la comunidad Ibero.",
+    descripcion:
+      "Celebremos el inicio de un nuevo ciclo con música en vivo y toda la comunidad Ibero.",
     fecha: "2026-11-20",
     horaInicio: "18:00",
     horaFin: "21:00",
@@ -22,7 +22,8 @@ const eventosDeEjemplo = [
     id: "evento-ejemplo-2",
     categoria: "Académico",
     nombre: "Feria de Innovación Tecnológica",
-    descripcion: "Exhibición de proyectos de ingeniería, sistemas de gestión y prototipos con códigos QR.",
+    descripcion:
+      "Exhibición de proyectos de ingeniería, sistemas de gestión y prototipos con códigos QR.",
     fecha: "2026-11-25",
     horaInicio: "10:00",
     horaFin: "15:00",
@@ -33,7 +34,8 @@ const eventosDeEjemplo = [
     id: "evento-ejemplo-3",
     categoria: "Cultural",
     nombre: "Exposición de Arte Contemporáneo",
-    descripcion: "Muestra visual organizada por estudiantes del departamento de arte y arquitectura.",
+    descripcion:
+      "Muestra visual organizada por estudiantes del departamento de arte y arquitectura.",
     fecha: "2026-12-02",
     horaInicio: "12:00",
     horaFin: "18:00",
@@ -94,16 +96,16 @@ export default function Catalogo({ refreshToken = 0 }) {
   const eventosMostrados = mostrandoEjemplo ? eventosDeEjemplo : eventos;
 
   return (
-    <main className="catalogo-page">
-      <header className="catalogo-header">
+    <main className="mx-auto max-w-[1040px] px-4 py-6">
+      <header className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="catalogo-eyebrow">
+          <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
             Agenda Ibero
           </span>
-          <h1 className="catalogo-title">
+          <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
             Próximos eventos
           </h1>
-          <p className="catalogo-description">
+          <p className="mt-1 text-sm text-[#716b78]">
             Consulta la oferta de eventos y actividades de nuestra comunidad.
           </p>
         </div>
@@ -116,36 +118,45 @@ export default function Catalogo({ refreshToken = 0 }) {
             setActualizar((valor) => valor + 1);
           }}
           disabled={cargando}
-          className="catalogo-refresh"
+          className="cursor-pointer rounded-lg border border-[#d9d3df] bg-white px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#f1ebf7]/60 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {cargando ? "Actualizando..." : "Actualizar catálogo"}
         </button>
       </header>
 
-      {/* Alerta unificada si Firebase no está conectado o se muestran ejemplos */}
       {mostrandoEjemplo && (
+<<<<<<< HEAD
         <div className="catalogo-demo">
           <span></span>
+=======
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#40384a]">
+          <span aria-hidden="true">💡</span>
+>>>>>>> main
           <div>
-            <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
+            <strong>Modo de demostración visual:</strong> Firebase no está
+            configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo
+            preliminares.
           </div>
         </div>
       )}
 
       {error && !mostrandoEjemplo && (
-        <div role="alert" className="catalogo-error">
+        <div
+          role="alert"
+          className="mb-6 rounded-xl bg-[#fff0ef] p-4 text-sm font-medium text-[#a12e29]"
+        >
           {error}
         </div>
       )}
 
       {cargando && !mostrandoEjemplo ? (
-        <div className="catalogo-loading">
+        <div className="rounded-xl border border-[#e8e3dc] bg-white p-6 text-sm font-medium text-[#68468e]">
           Cargando eventos...
         </div>
       ) : (
-        <div className="catalogo-grid">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {eventosMostrados.map((evento) => (
-            <div key={evento.id} className="catalogo-card">
+            <div key={evento.id} className="min-w-0">
               <EventCard
                 evento={evento}
                 mostrarAcciones={role === "administrador" && !mostrandoEjemplo}

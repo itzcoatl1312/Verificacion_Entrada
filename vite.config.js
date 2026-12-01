@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons.svg'],
       manifest: {
-        name: 'Verificación de Entrada',
-        short_name: 'VerifEntrada',
-        description: 'Aplicación web progresiva de verificación de entrada',
+        name: 'Escaner QR',
+        short_name: 'Escaner QR',
+        description: 'Plataforma de gestión, reserva y validación de boletos para eventos',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',

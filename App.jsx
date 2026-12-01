@@ -1,3 +1,4 @@
+/*
 import { useState } from "react";
 import "./App.css";
 import Catalogo from "./pages/Catalogo";
@@ -66,3 +67,4 @@ function App() {
 }
 
 export default App;
+*/
