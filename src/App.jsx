@@ -6,8 +6,7 @@ import Administrador from "./pages/Administrador";
 import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
-<<<<<<< Updated upstream
-=======
+
 import Borradores from "./pages/Borradores";
 import Login from "./pages/Login";
 import BarraNavegacion from "./components/BarraNavegacion";
@@ -35,16 +34,15 @@ const opcionesPorRol = {
     ["validador", "Validador"],
   ],
 };
->>>>>>> Stashed changes
+nges
 
 function App() {
   const [vista, setVista] = useState("catalogo");
   const [refreshToken, setRefreshToken] = useState(0);
-<<<<<<< Updated upstream
-=======
+
   const [aviso, setAviso] = useState(null);
   const { role } = useAuth();
->>>>>>> Stashed changes
+
 
   const opciones = [
     ["catalogo", "Catálogo"],
@@ -57,7 +55,7 @@ function App() {
 
   return (
     <Login>
-<<<<<<< Updated upstream
+
     <div className="uno">
       <header className="unopuntodos">
         <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
@@ -96,7 +94,7 @@ function App() {
       {vista === "validador" && <Validador />}
       {vista === "admin" && <Administrador />}
     </div>
-=======
+
       <div className="min-h-screen bg-[#d9d0e4] text-left">
         <header
           style={{
@@ -162,7 +160,7 @@ function App() {
         </div>
       </div>
       <Aviso aviso={aviso} onCerrar={() => setAviso(null)} />
->>>>>>> Stashed changes
+
     </Login>
   );
 }
