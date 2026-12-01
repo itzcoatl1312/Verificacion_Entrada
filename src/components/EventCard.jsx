@@ -51,19 +51,6 @@ export default function EventCard({
             <span className="font-semibold text-[#30283b]">Fecha: </span>
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
-<<<<<<< HEAD
-          <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">⏰ Horario:</span>
-            <span>{evento.horaInicio || "—"} – {evento.horaFin || "—"}</span>
-          </div>
-          <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">📍 Ubicación:</span>
-            <span>{evento.ubicacion || "Por confirmar"}</span>
-          </div>
-          {evento.capacidadLimitada && (
-            <div className="evento-card__detalle">
-              <span className="evento-card__detalle-etiqueta">👥 Capacidad:</span>
-=======
           <div>
             <span className="font-semibold text-[#30283b]">Horario: </span>
             <span>
@@ -77,7 +64,6 @@ export default function EventCard({
           {evento.capacidadLimitada && (
             <div>
               <span className="font-semibold text-[#30283b]">Capacidad: </span>
->>>>>>> main
               <span>{evento.capacidad} asistentes</span>
             </div>
           )}

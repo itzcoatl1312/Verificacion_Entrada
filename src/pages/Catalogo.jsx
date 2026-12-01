@@ -125,13 +125,8 @@ export default function Catalogo({ refreshToken = 0 }) {
       </header>
 
       {mostrandoEjemplo && (
-<<<<<<< HEAD
-        <div className="catalogo-demo">
-          <span></span>
-=======
         <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#40384a]">
           <span aria-hidden="true">💡</span>
->>>>>>> main
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está
             configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo
