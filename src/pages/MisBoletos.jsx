@@ -13,6 +13,7 @@ export default function MisBoletos() {
   }, [nombre]);
 
   return (
+<<<<<<< Updated upstream
     <main className="catalogo-page">
       <header className="catalogo-header">
         <div><span className="catalogo-eyebrow">Visitante</span><h1 className="catalogo-title">Mis boletos</h1></div>
@@ -34,6 +35,186 @@ export default function MisBoletos() {
         ))}
       </div>
       {nombre && boletos.length === 0 && <p className="catalogo-loading">No tienes boletos registrados.</p>}
+=======
+    <main className="mx-auto max-w-[1040px] px-4 py-6">
+      <header className="mb-6">
+        <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+          Visitante
+        </span>
+        <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
+          Mis boletos
+        </h1>
+      </header>
+
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 rounded-xl bg-[#fff0ef] px-4 py-3 text-sm font-medium text-[#a12e29]"
+        >
+          {error}
+        </div>
+      )}
+
+      {!user?.uid && (
+        <p className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
+          Inicia sesión para consultar tus boletos.
+        </p>
+      )}
+
+      {user?.uid && cargando && (
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-sm font-medium text-[#68468e]">
+          Cargando boletos...
+        </p>
+      )}
+
+      {user?.uid && !cargando && boletosVisibles.length > 0 && (
+        <section aria-label="Boletos vigentes">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {boletosVisibles.map((boleto) => (
+              <article
+                key={boleto.id}
+                onClick={() => setBoletoSeleccionadoId(boleto.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setBoletoSeleccionadoId(boleto.id);
+                  }
+                }}
+                aria-label={`Ampliar código QR para ${boleto.eventoNombre}`}
+                className="cursor-pointer rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm transition hover:border-[#68468e]/40 hover:shadow-md focus:ring-2 focus:ring-[#68468e] focus:outline-none"
+              >
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <span className="inline-block rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
+                    {boleto.estado}
+                  </span>
+
+                  <h2 className="text-lg font-bold text-[#30283b]">
+                    {boleto.eventoNombre}
+                  </h2>
+
+                  <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-3">
+                    <QRCodeSVG value={boleto.token} size={180} />
+                  </div>
+
+                  <p className="text-xs text-[#716b78]">
+                    Toca el boleto para ampliar el código en el punto de acceso.
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {user?.uid && !cargando && boletosVisibles.length === 0 && boletosAnteriores.length > 0 && (
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
+          No tienes boletos vigentes por ahora.
+        </p>
+      )}
+
+      {user?.uid && !cargando && boletos.length === 0 && !error && (
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
+          No tienes boletos registrados.
+        </p>
+      )}
+
+      {boletosAnteriores.length > 0 && (
+        <section
+          aria-label="Pases anteriores"
+          className="mt-8 border-t border-[#cfc4dc] pt-5"
+        >
+          <button
+            type="button"
+            onClick={() => setVerAnteriores((prev) => !prev)}
+            aria-expanded={verAnteriores}
+            className="flex w-full max-w-sm cursor-pointer items-center justify-between rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#e4d9f0]/60"
+          >
+            <span>Ver pases anteriores ({boletosAnteriores.length})</span>
+            <span className="text-xs font-medium text-[#716b78]">
+              {verAnteriores ? "Ocultar" : "Mostrar"}
+            </span>
+          </button>
+
+          {verAnteriores && (
+            <div className="mt-4 grid grid-cols-1 gap-5 opacity-75 sm:grid-cols-2 lg:grid-cols-3">
+              {boletosAnteriores.map((boleto) => (
+                <article
+                  key={boleto.id}
+                  className="anim-card rounded-2xl border border-[#cfc4dc] bg-[#e9e2f1] p-5"
+                >
+                  <div className="flex flex-col items-center gap-3 text-center">
+                    <span className="inline-block rounded-full bg-[#fff0ef] px-3 py-0.5 text-xs font-semibold text-[#a12e29]">
+                      {boleto.estado}
+                    </span>
+
+                    <h2 className="text-lg font-bold text-[#30283b]">
+                      {boleto.eventoNombre}
+                    </h2>
+
+                    <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-2.5">
+                      <QRCodeSVG value={boleto.token} size={140} />
+                    </div>
+
+                    <p className="text-xs text-[#716b78]">
+                      Este pase ya no es válido para ingreso.
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {boletoAmpliado && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Código QR de ${boletoAmpliado.eventoNombre}`}
+          onClick={() => setBoletoSeleccionadoId(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-5"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-center text-[#30283b] shadow-2xl"
+          >
+            <span
+              className={`inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${
+                boletoAmpliado.estado === "vigente"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-[#fff0ef] text-[#a12e29]"
+              }`}
+            >
+              {boletoAmpliado.estado}
+            </span>
+
+            <h2 className="text-xl font-bold text-[#30283b]">
+              {boletoAmpliado.eventoNombre}
+            </h2>
+
+            <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4">
+              <QRCodeSVG value={boletoAmpliado.token} size={260} />
+            </div>
+
+            <p className="text-sm text-[#716b78]">
+              {boletoAmpliado.estado === "vigente"
+                ? "Muestra este código al personal de acceso."
+                : "Este boleto ya fue utilizado."}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setBoletoSeleccionadoId(null)}
+              className="mt-1 w-full cursor-pointer rounded-lg bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54]"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
+>>>>>>> Stashed changes
     </main>
   );
 }

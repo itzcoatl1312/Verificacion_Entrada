@@ -21,8 +21,32 @@ function fechaLocalActual() {
   return fecha.toISOString().slice(0, 10);
 }
 
+<<<<<<< Updated upstream
 export default function FormularioEvento({ creadoPor, onGuardado }) {
   const [evento, setEvento] = useState(eventoInicial);
+=======
+function crearValoresIniciales(eventoExistente) {
+  if (!eventoExistente) return eventoInicial;
+  return {
+    nombre: eventoExistente.nombre || "",
+    descripcion: eventoExistente.descripcion || "",
+    categoria: eventoExistente.categoria || "",
+    imagen: eventoExistente.imagen || "",
+    fecha: eventoExistente.fecha || "",
+    horaInicio: eventoExistente.horaInicio || "",
+    horaFin: eventoExistente.horaFin || "",
+    ubicacion: eventoExistente.ubicacion || "",
+    capacidadLimitada: eventoExistente.capacidadLimitada === true,
+    capacidad: eventoExistente.capacidad ?? "",
+  };
+}
+
+const claseControl =
+  "w-full rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-3 py-2.5 text-sm text-[#30283b] placeholder:text-[#9a93a3] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15";
+
+export default function FormularioEvento({ creadoPor, eventoExistente, onGuardado }) {
+  const [evento, setEvento] = useState(() => crearValoresIniciales(eventoExistente));
+>>>>>>> Stashed changes
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
 
@@ -56,7 +80,11 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
   }
 
   return (
+<<<<<<< Updated upstream
     <section className="formulario-evento">
+=======
+    <section className="rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm sm:p-6">
+>>>>>>> Stashed changes
       <form
         onSubmit={(event) => event.preventDefault()}
         className="formulario-evento__grid"
@@ -227,15 +255,27 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             type="button"
             onClick={() => guardar(false)}
             disabled={guardando}
+<<<<<<< Updated upstream
             className="formulario-evento__boton formulario-evento__boton--borrador"
           >Guardar borrador
+=======
+            className="cursor-pointer rounded-lg border border-[#68468e] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#e4d9f0] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Guardar borrador
+>>>>>>> Stashed changes
           </button>
           <button
             type="button"
             onClick={() => guardar(true)}
             disabled={guardando}
+<<<<<<< Updated upstream
             className="formulario-evento__boton formulario-evento__boton--publicar"
           >Publicar evento
+=======
+            className="cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Publicar evento
+>>>>>>> Stashed changes
           </button>
         </div>
       </form>

@@ -3,5 +3,38 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+<<<<<<< Updated upstream
   plugins: [react()],
 })
+=======
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'icons.svg'],
+      manifest: {
+        name: 'Qubi',
+        short_name: 'Qubi',
+        description: 'Plataforma de gestión, reserva y validación de boletos para eventos',
+        theme_color: '#1f1a2b',
+        background_color: '#1f1a2b',
+        display: 'standalone',
+        start_url: '/',
+        icons: [
+          {
+            src: 'pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+        ],
+      },
+    }),
+  ],
+})
+>>>>>>> Stashed changes
