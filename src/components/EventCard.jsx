@@ -1,3 +1,4 @@
+
 function fechaLegible(fecha) {
   if (!fecha) return "Fecha por confirmar";
 
@@ -18,8 +19,28 @@ export default function EventCard({
 
   return (
     <article className="anim-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] shadow-sm">
-      <div className="flex h-36 w-full items-center justify-center bg-[#ddd0ec] px-4 text-center text-sm font-bold text-[#68468e]">
-        {evento.categoria || "Evento Comunitario"}
+
+      {/* Imagen del evento */}
+      <div className="relative h-44 w-full overflow-hidden bg-[#ddd0ec]">
+        {evento.imagen ? (
+          <img
+            src={evento.imagen}
+            alt={`Imagen de ${evento.nombre}`}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+              e.currentTarget.nextElementSibling.style.display = "flex";
+            }}
+          />
+        ) : null}
+
+        <div
+          className="h-full w-full items-center justify-center text-center text-sm font-bold text-[#68468e]"
+          style={{ display: evento.imagen ? "none" : "flex" }}
+        >
+          {evento.categoria || "Evento Comunitario"}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -27,6 +48,7 @@ export default function EventCard({
           <span className="rounded-md bg-[#e4d9f0] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
             {evento.categoria || "General"}
           </span>
+
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
               cancelado
@@ -51,16 +73,19 @@ export default function EventCard({
             <span className="font-semibold text-[#30283b]">Fecha: </span>
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
+
           <div>
             <span className="font-semibold text-[#30283b]">Horario: </span>
             <span>
               {evento.horaInicio || "—"} – {evento.horaFin || "—"}
             </span>
           </div>
+
           <div>
             <span className="font-semibold text-[#30283b]">Ubicación: </span>
             <span>{evento.ubicacion || "Por confirmar"}</span>
           </div>
+
           {evento.capacidadLimitada && (
             <div>
               <span className="font-semibold text-[#30283b]">Capacidad: </span>
