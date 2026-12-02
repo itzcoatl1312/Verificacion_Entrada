@@ -73,6 +73,7 @@ export function AuthProvider({ children }) {
             } else {
               setProfile({ ...datosPerfil, uid: currentUser.uid });
               setAuthError("");
+              setLoading(false);
             }
           }
         },

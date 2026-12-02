@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./App.css";
 import { cerrarSesion } from "./services/auth";
 import { useAuth } from "./hooks/useAuth";
 import BarraNavegacion from "./components/BarraNavegacion";
@@ -50,15 +49,19 @@ function App() {
 
   return (
     <Login>
-      <div className="uno">
-        <header className="unopuntodos">
-          <div className="app-brand">
+      <div className="min-h-screen bg-paper text-left text-ink">
+        <header className="mx-auto flex w-full max-w-[1072px] flex-col items-start justify-between gap-4 border-b border-line bg-white px-4 py-4 sm:flex-row sm:items-center">
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => setVista("catalogo")}
-              className="dos app-logo"
+              className="inline-flex border-0 bg-transparent p-0 text-ink"
             >
-              <img className="app-logo-image" src={logo} alt="Warriors, boletos para conciertos" />
+              <img
+                className="block h-[72px] w-[184px] object-cover object-[center_38%]"
+                src={logo}
+                alt="Warriors, boletos para conciertos"
+              />
             </button>
           </div>
           <BarraNavegacion
@@ -70,7 +73,11 @@ function App() {
           />
         </header>
 
-        {errorSesion && <p role="alert" className="app-session-error">{errorSesion}</p>}
+        {errorSesion && (
+          <p role="alert" className="mx-auto my-4 w-[calc(100%-2rem)] max-w-[1040px] text-red-800">
+            {errorSesion}
+          </p>
+        )}
 
         {vistaActual === "catalogo" && (
           <Catalogo

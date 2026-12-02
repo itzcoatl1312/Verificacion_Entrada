@@ -3,7 +3,6 @@ import ResultadoValidacion from "../components/ResultadoValidacion";
 import { useAuth } from "../hooks/useAuth";
 import { useEventos } from "../hooks/useEventos";
 import { validarCodigo } from "../services/validaciones";
-import "../Validador.css";
 
 export default function Validador() {
   const { user } = useAuth();
@@ -109,23 +108,23 @@ export default function Validador() {
   }
 
   return (
-    <main className="crear-evento-page">
-      <header className="crear-evento-header">
-        <span className="crear-evento-eyebrow">Control de acceso</span>
-        <h1 className="crear-evento-title">Validar código QR</h1>
-        <p className="crear-evento-description">
+    <main className="mx-auto w-full max-w-[852px] px-4 py-8">
+      <header className="mb-7 border-b border-line pb-4">
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Control de acceso</span>
+        <h1 className="my-2 text-[26px] text-ink">Validar código QR</h1>
+        <p className="m-0 text-sm text-muted">
           Abre la cámara para escanear el boleto o ingresa el código manualmente.
         </p>
       </header>
-      <section className="formulario-evento">
-        <div className="formulario-evento__campo formulario-evento__campo--completo">
-          <label className="formulario-evento__etiqueta" htmlFor="eventoValidacion">Evento a validar</label>
+      <section className="grid gap-4 rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+        <div className="grid gap-1.5">
+          <label className="mb-1.5 block text-[13px] font-semibold text-ink" htmlFor="eventoValidacion">Evento a validar</label>
           <select
             id="eventoValidacion"
             value={eventoIdSeleccionado}
             onChange={(event) => setEventoId(event.target.value)}
             disabled={cargandoEventos || eventosActivos.length === 0}
-            className="formulario-evento__control"
+            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
             required
           >
             <option value="">
@@ -136,46 +135,48 @@ export default function Validador() {
             ))}
           </select>
         </div>
-        {errorEventos && <div role="alert" className="catalogo-error">{errorEventos}</div>}
+        {errorEventos && <div role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-red-800">{errorEventos}</div>}
         {!cargandoEventos && eventosActivos.length === 0 && (
-          <p className="catalogo-loading">No hay eventos activos para validar.</p>
+          <p className="p-10 text-center text-muted">No hay eventos activos para validar.</p>
         )}
-        <div className="qr-scanner__acciones">
+        <div className="mb-5 grid justify-items-start gap-3">
           <button
             type="button"
             onClick={escaneando ? detenerEscaneo : iniciarEscaneo}
             disabled={validando || !eventoIdSeleccionado}
-            className="formulario-evento__boton formulario-evento__boton--publicar"
+            className="rounded border border-ink bg-ink px-4 py-2.5 font-bold tracking-wide text-white uppercase transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             {escaneando ? "Detener cámara" : "Validar con cámara"}
           </button>
-          {escaneando && <p className="qr-scanner__ayuda">Apunta la cámara al código QR del boleto.</p>}
+          {escaneando && <p className="text-sm text-muted">Apunta la cámara al código QR del boleto.</p>}
         </div>
 
-        <div className={`qr-scanner__marco${escaneando ? " qr-scanner__marco--activo" : ""}`}>
-          <video ref={videoRef} className="qr-scanner__video" muted playsInline />
-          {!escaneando && <p className="qr-scanner__placeholder">La vista de cámara aparecerá aquí.</p>}
+        <div className={`relative grid min-h-[220px] place-items-center overflow-hidden rounded-xl border border-dashed bg-paper ${
+          escaneando ? "border-solid border-accent-dark" : "border-line"
+        }`}>
+          <video ref={videoRef} className="block max-h-[65vh] w-full object-cover" muted playsInline />
+          {!escaneando && <p className="absolute m-0 p-5 text-center text-muted">La vista de cámara aparecerá aquí.</p>}
         </div>
 
-        {errorCamara && <div role="alert" className="catalogo-error">{errorCamara}</div>}
+        {errorCamara && <div role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-red-800">{errorCamara}</div>}
 
-        <form onSubmit={validarManual} className="formulario-evento__grid qr-scanner__manual">
-          <div className="formulario-evento__campo formulario-evento__campo--completo">
-            <label className="formulario-evento__etiqueta" htmlFor="codigoQr">Código QR manual</label>
+        <form onSubmit={validarManual} className="mt-2 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div className="grid gap-1.5 sm:col-span-2">
+            <label className="mb-1.5 block text-[13px] font-semibold text-ink" htmlFor="codigoQr">Código QR manual</label>
             <input
               id="codigoQr"
               value={codigo}
               onChange={(event) => setCodigo(event.target.value)}
               required
               disabled={!eventoIdSeleccionado}
-              className="formulario-evento__control"
+              className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
             />
           </div>
-          <div className="formulario-evento__acciones">
+          <div className="flex flex-wrap gap-2.5 sm:col-span-2">
             <button
               type="submit"
               disabled={validando || escaneando || !eventoIdSeleccionado}
-              className="formulario-evento__boton formulario-evento__boton--borrador"
+              className="rounded border border-ink bg-white px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
             >
               {validando ? "Validando..." : "Validar código manual"}
             </button>

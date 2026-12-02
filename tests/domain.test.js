@@ -5,6 +5,7 @@ import {
   puedeTransicionarEvento,
   validarEvento,
 } from "../src/logic/evento.js";
+import { validarArchivoImagen } from "../src/logic/imagen.js";
 import { evaluarValidacion } from "../src/logic/validacion.js";
 
 function fechaRelativa(dias) {
@@ -39,6 +40,18 @@ test("event validation accepts a finish time on the following date", () => {
   };
 
   assert.deepEqual(validarEvento(evento), { valido: true, errores: [] });
+});
+
+test("image validation accepts supported files up to 10 MB", () => {
+  assert.doesNotThrow(() => validarArchivoImagen({ type: "image/jpeg", size: 10 * 1024 * 1024 }));
+  assert.throws(
+    () => validarArchivoImagen({ type: "application/pdf", size: 1024 }),
+    /JPG, PNG o WebP/,
+  );
+  assert.throws(
+    () => validarArchivoImagen({ type: "image/png", size: 10 * 1024 * 1024 + 1 }),
+    /10 MB/,
+  );
 });
 
 test("validation preserves the first rejection reason and checks selected event", () => {

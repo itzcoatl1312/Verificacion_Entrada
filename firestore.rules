@@ -69,6 +69,7 @@ service cloud.firestore {
         && request.resource.data.descripcion is string
         && request.resource.data.categoria is string
         && request.resource.data.imagen is string
+        && request.resource.data.imagen.size() <= 700000
         && request.resource.data.fecha is string
         && request.resource.data.fechaFin is string
         && request.resource.data.horaInicio is string

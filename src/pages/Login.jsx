@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { cerrarSesion, iniciarSesion, registrarVisitante } from "../services/auth";
 import { useAuth } from "../hooks/useAuth";
-import "../Login.css";
 import logo from "../assets/Guerreros_ Música, Boletos y Ritmo.png";
 
 const mensajesError = {
@@ -64,10 +63,10 @@ function Login({ children }) {
 
   if (loading) {
     return (
-      <main className="login-page">
-        <section className="login-card" aria-live="polite">
-          <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
-          <p className="login-description">Cargando...</p>
+      <main className="grid min-h-screen place-items-center bg-gradient-to-br from-accent/10 via-paper to-paper p-6 max-[720px]:items-start">
+        <section className="w-full max-w-[440px] rounded-lg border border-line bg-white p-9 shadow-xl max-[480px]:px-[22px] max-[480px]:py-7" aria-live="polite">
+          <img className="mx-auto mb-4 block h-[140px] w-full max-w-[360px] object-cover object-[center_38%]" src={logo} alt="Warriors, boletos para conciertos" />
+          <p className="mb-6 leading-relaxed text-muted">Cargando...</p>
         </section>
       </main>
     );
@@ -77,15 +76,15 @@ function Login({ children }) {
 
   if (user) {
     return (
-      <main className="login-page">
-        <section className="login-card">
-          <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
-          <span className="catalogo-eyebrow">Acceso a eventos</span>
-          <h1 className="login-title">Perfil sin permisos</h1>
-          <p className="login-description">
+      <main className="grid min-h-screen place-items-center bg-gradient-to-br from-accent/10 via-paper to-paper p-6 max-[720px]:items-start">
+        <section className="w-full max-w-[440px] rounded-lg border border-line bg-white p-9 shadow-xl max-[480px]:px-[22px] max-[480px]:py-7">
+          <img className="mx-auto mb-4 block h-[140px] w-full max-w-[360px] object-cover object-[center_38%]" src={logo} alt="Warriors, boletos para conciertos" />
+          <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Acceso a eventos</span>
+          <h1 className="my-2 text-3xl">Perfil sin permisos</h1>
+          <p className="mb-6 leading-relaxed text-muted">
             {error || authError || "Configura un rol válido en Firebase para continuar."}
           </p>
-          <button type="button" onClick={salir} className="login-button">
+          <button type="button" onClick={salir} className="min-h-[42px] rounded border border-ink bg-ink px-4 py-2 font-bold tracking-wide text-white uppercase transition-colors hover:border-accent-dark hover:bg-accent-dark">
             Cerrar sesión
           </button>
         </section>
@@ -94,21 +93,21 @@ function Login({ children }) {
   }
 
   return (
-    <main className="login-page">
-      <section className="login-card">
-        <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
-        <span className="catalogo-eyebrow">Acceso a eventos</span>
-        <h1 className="login-title">{modoRegistro ? "Crear cuenta" : "Iniciar sesión"}</h1>
-        <p className="login-description">
+    <main className="grid min-h-screen place-items-center bg-gradient-to-br from-accent/10 via-paper to-paper p-6 max-[720px]:items-start">
+      <section className="w-full max-w-[440px] rounded-lg border border-line bg-white p-9 shadow-xl max-[480px]:px-[22px] max-[480px]:py-7">
+        <img className="mx-auto mb-4 block h-[140px] w-full max-w-[360px] object-cover object-[center_38%]" src={logo} alt="Warriors, boletos para conciertos" />
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Acceso a eventos</span>
+        <h1 className="my-2 text-3xl">{modoRegistro ? "Crear cuenta" : "Iniciar sesión"}</h1>
+        <p className="mb-6 leading-relaxed text-muted">
           {modoRegistro ? "Regístrate para reservar boletos como visitante." : "Inicia sesión para continuar."}
         </p>
         {(error || authError) && (
-          <p role="alert" className="login-error">{error || authError}</p>
+          <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-800">{error || authError}</p>
         )}
-        <form onSubmit={entrar} className="login-form">
+        <form onSubmit={entrar} className="grid gap-2.5">
           {modoRegistro && (
             <>
-              <label className="login-label" htmlFor="nombre">Nombre</label>
+              <label className="mt-1.5 text-sm font-semibold text-ink" htmlFor="nombre">Nombre</label>
               <input
                 type="text"
                 name="nombre"
@@ -117,11 +116,11 @@ function Login({ children }) {
                 onChange={(event) => setNombre(event.target.value)}
                 autoComplete="name"
                 required
-                className="login-input"
+                className="min-h-11 w-full rounded border border-line bg-white px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
               />
             </>
           )}
-          <label className="login-label" htmlFor="email">Correo</label>
+          <label className="mt-1.5 text-sm font-semibold text-ink" htmlFor="email">Correo</label>
           <input
             type="email"
             name="email"
@@ -131,9 +130,9 @@ function Login({ children }) {
             placeholder="Correo"
             autoComplete="email"
             required
-            className="login-input"
+            className="min-h-11 w-full rounded border border-line bg-white px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
-          <label className="login-label" htmlFor="password">Contraseña</label>
+          <label className="mt-1.5 text-sm font-semibold text-ink" htmlFor="password">Contraseña</label>
           <input
             type="password"
             name="password"
@@ -144,10 +143,10 @@ function Login({ children }) {
             autoComplete={modoRegistro ? "new-password" : "current-password"}
             minLength={modoRegistro ? 6 : undefined}
             required
-            className="login-input"
+            className="min-h-11 w-full rounded border border-line bg-white px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
-          <div className="login-actions">
-            <button type="submit" disabled={enviando} className="login-button">
+          <div className="mt-3 flex flex-wrap gap-2.5 max-[480px]:flex-col">
+            <button type="submit" disabled={enviando} className="min-h-[42px] rounded border border-ink bg-ink px-4 py-2 font-bold tracking-wide text-white uppercase transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60">
               {enviando ? "Un momento..." : modoRegistro ? "Crear cuenta de visitante" : "Entrar"}
             </button>
             <button
@@ -157,7 +156,7 @@ function Login({ children }) {
                 setModoRegistro((actual) => !actual);
                 setError("");
               }}
-              className="login-button login-button--secondary"
+              className="min-h-[42px] rounded border border-line bg-white px-4 py-2 font-bold tracking-wide text-ink uppercase transition-colors hover:border-accent hover:bg-paper disabled:cursor-not-allowed disabled:opacity-60"
             >
               {modoRegistro ? "Ya tengo cuenta" : "Crear cuenta"}
             </button>

@@ -26,62 +26,75 @@ export default function EventCard({
   const cancelado = evento.estado === "cancelado";
 
   return (
-    <article className="evento-card">
-      <div className="evento-card__imagen">
-        {evento.categoria || "Evento Comunitario"}
+    <article className="flex h-full flex-col bg-white text-left text-ink">
+      <div className="flex h-[130px] items-center justify-center overflow-hidden border-b border-line bg-gradient-to-br from-accent/20 to-paper text-sm font-semibold tracking-wide text-ink">
+        {evento.imagen ? (
+          <img
+            src={evento.imagen}
+            alt={`Imagen de ${evento.nombre}`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          evento.categoria || "Evento Comunitario"
+        )}
       </div>
 
-      <div className="evento-card__contenido">
-        <div className="evento-card__encabezado">
-          <span className="evento-card__categoria">
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold text-ink uppercase">
             {evento.categoria || "General"}
           </span>
-          <span className={`evento-card__estado${cancelado ? " evento-card__estado--cancelado" : ""}`}>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+            cancelado ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"
+          }`}>
             {estados[evento.estado] || evento.estado}
           </span>
         </div>
 
-        <h2 className="evento-card__titulo">
+        <h2 className="my-2.5 text-lg leading-tight text-ink">
           {evento.nombre}
         </h2>
         
-        <p className="evento-card__descripcion">
+        <p className="mb-4 flex-1 text-[13px] leading-relaxed text-muted">
           {evento.descripcion}
         </p>
 
-        <div className="evento-card__detalles">
-          <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">📅 Fecha:</span>
+        <div className="grid gap-2 border-t border-line pt-3.5 text-[13px] text-muted">
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold text-ink">📅 Fecha:</span>
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
-          <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">⏰ Horario:</span>
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold text-ink">⏰ Horario:</span>
             <span>
               {evento.horaInicio || "—"} – {evento.horaFin || "—"}
               {evento.fechaFin && evento.fechaFin !== evento.fecha ? ` (${fechaLegible(evento.fechaFin)})` : ""}
             </span>
           </div>
-          <div className="evento-card__detalle">
-            <span className="evento-card__detalle-etiqueta">📍 Ubicación:</span>
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold text-ink">📍 Ubicación:</span>
             <span>{evento.ubicacion || "Por confirmar"}</span>
           </div>
           {evento.capacidadLimitada && (
-            <div className="evento-card__detalle">
-              <span className="evento-card__detalle-etiqueta">👥 Capacidad:</span>
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-ink">👥 Capacidad:</span>
               <span>{evento.capacidad} asistentes</span>
             </div>
           )}
         </div>
 
         {mostrarAcciones && obtenerAccionesEvento(evento.estado).length > 0 && (
-          <div className="admin-acciones">
+          <div className="mt-4 flex flex-wrap gap-2">
             {obtenerAccionesEvento(evento.estado).map((accion) => (
               <button
                 key={accion.estado}
                 type="button"
                 onClick={() => onCambiarEstado?.(evento, accion.estado)}
                 disabled={estadoCambiando}
-                className={accion.estado === "cancelado" ? "evento-card__cancelar" : "formulario-evento__boton formulario-evento__boton--borrador"}
+                className={accion.estado === "cancelado"
+                  ? "w-full rounded border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-wait"
+                  : "rounded border border-ink bg-white px-4 py-2 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper"}
               >
                 {estadoCambiando ? "Actualizando..." : accion.etiqueta}
               </button>

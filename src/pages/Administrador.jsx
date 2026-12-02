@@ -54,31 +54,34 @@ export default function Administrador() {
   const errorVisible = error || errorEventos;
 
   return (
-    <main className="crear-evento-page">
-      <header className="crear-evento-header">
-        <span className="crear-evento-eyebrow">Administración</span>
-        <h1 className="crear-evento-title">Panel administrativo</h1>
-        <p className="crear-evento-description">
+    <main className="mx-auto w-full max-w-[852px] px-4 py-8">
+      <header className="mb-7 border-b border-line pb-4">
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Administración</span>
+        <h1 className="my-2 text-[26px] text-ink">Panel administrativo</h1>
+        <p className="m-0 text-sm text-muted">
           La administración de cuentas y roles se realiza directamente en Firebase.
         </p>
       </header>
 
-      {errorVisible && <div role="alert" className="formulario-evento__error">{errorVisible}</div>}
+      {errorVisible && <div role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{errorVisible}</div>}
 
-      <section className="formulario-evento pagina-seccion">
-        <h2 className="evento-card__titulo">Eventos</h2>
-        {cargando && <p className="catalogo-loading">Cargando eventos...</p>}
+      <section className="mb-5 rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+        <h2 className="mb-4 text-lg text-ink">Eventos</h2>
+        {cargando && <p className="p-10 text-center text-muted">Cargando eventos...</p>}
         {eventos.map((item) => (
-          <div key={item.id} className="evento-card__detalle admin-fila admin-fila-evento">
+          <div key={item.id} className="flex flex-col justify-between gap-3 border-b border-line py-2.5 sm:flex-row sm:items-center">
             <span>{item.nombre} — {item.estado}</span>
-            <span className="admin-acciones">
+            <span className="flex flex-wrap gap-2">
               {obtenerAccionesEvento(item.estado).map((accion) => (
                 <button
                   key={accion.estado}
                   type="button"
                   onClick={() => cambiarEstadoEvento(item, accion.estado)}
                   disabled={actualizandoEvento === item.id}
-                  className={accion.estado === "cancelado" ? "evento-card__cancelar admin-boton" : "formulario-evento__boton formulario-evento__boton--borrador"}
+                  className={accion.estado === "cancelado"
+                    ? "rounded border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-wait"
+                    : "rounded border border-ink bg-white px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-wait"
+                  }
                 >
                   {accion.etiqueta}
                 </button>
@@ -86,18 +89,18 @@ export default function Administrador() {
             </span>
           </div>
         ))}
-        {!cargando && eventos.length === 0 && <p className="catalogo-description">Todavía no hay eventos registrados.</p>}
+        {!cargando && eventos.length === 0 && <p className="text-sm text-muted">Todavía no hay eventos registrados.</p>}
       </section>
 
-      <section className="formulario-evento">
-        <h2 className="evento-card__titulo">Historial de accesos</h2>
+      <section className="rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+        <h2 className="mb-4 text-lg text-ink">Historial de accesos</h2>
         {historial.map((item) => (
-          <div key={item.id} className="evento-card__detalle admin-fila admin-fila-historial">
+          <div key={item.id} className="flex flex-col gap-1 border-b border-line py-2 text-sm text-muted">
             <strong>{item.resultado === "autorizado" ? "Acceso autorizado" : "Acceso rechazado"}</strong>
             <span>{item.eventoNombre || "Código desconocido"} — {item.motivo || "Sin rechazo"}</span>
           </div>
         ))}
-        {historial.length === 0 && <p className="catalogo-description">Todavía no hay intentos registrados.</p>}
+        {historial.length === 0 && <p className="text-sm text-muted">Todavía no hay intentos registrados.</p>}
       </section>
     </main>
   );
