@@ -141,7 +141,7 @@ export default function Validador() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-6">
       <header className="mb-6">
-        <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+        <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
           Control de acceso
         </span>
         <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
@@ -152,7 +152,7 @@ export default function Validador() {
         </p>
       </header>
 
-      <section className="rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm sm:p-6">
         <div className="mb-4">
           <label
             className="mb-1.5 block text-sm font-semibold text-[#40384a]"
@@ -166,7 +166,7 @@ export default function Validador() {
             onChange={cambiarEvento}
             disabled={escaneando || validando || cargandoEventos}
             required
-            className="w-full rounded-lg border border-[#d9d3df] bg-white px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15 disabled:cursor-not-allowed disabled:bg-[#faf8f5]"
+            className="w-full rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15 disabled:cursor-not-allowed disabled:bg-[#e9e2f1]"
           >
             <option value="">
               {cargandoEventos ? "Cargando eventos..." : "Selecciona un evento"}
@@ -195,7 +195,7 @@ export default function Validador() {
                 type="button"
                 onClick={iniciarCamara}
                 disabled={validando || cargandoEventos || !eventoSeleccionado}
-                className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Abrir cámara para escanear
               </button>
@@ -203,7 +203,7 @@ export default function Validador() {
               <button
                 type="button"
                 onClick={detenerCamara}
-                className="cursor-pointer rounded-lg border border-[#d9d3df] bg-white px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#f1ebf7]/60"
+                className="cursor-pointer rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#e4d9f0]/60"
               >
                 Detener cámara
               </button>
@@ -221,11 +221,13 @@ export default function Validador() {
         )}
 
         <div
-          id={lectorId}
-          className={`mx-auto my-4 w-full max-w-sm overflow-hidden rounded-xl ${
+          className={`relative mx-auto my-4 w-full max-w-sm overflow-hidden rounded-xl ${
             escaneando ? "block" : "hidden"
           }`}
-        />
+        >
+          <div id={lectorId} className="w-full" />
+          {escaneando && <div className="scan-line" aria-hidden="true" />}
+        </div>
 
         {!resultado && (
           <form onSubmit={validar} className="space-y-4">
@@ -241,7 +243,7 @@ export default function Validador() {
                 value={codigo}
                 onChange={(event) => setCodigo(event.target.value)}
                 required
-                className="w-full rounded-lg border border-[#d9d3df] bg-white px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                className="w-full rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
               />
             </div>
 
@@ -249,7 +251,7 @@ export default function Validador() {
               <button
                 type="submit"
                 disabled={validando || cargandoEventos || !eventoSeleccionado}
-                className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {validando ? "Validando..." : "Validar acceso"}
               </button>

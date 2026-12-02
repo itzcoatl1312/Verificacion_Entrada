@@ -1,13 +1,20 @@
-﻿export default function ResultadoValidacion({ resultado, onSiguiente }) {
-  if (!resultado) return null;
+﻿import { useEffect } from "react";
 
-  const autorizado = Boolean(resultado.autorizado);
+export default function ResultadoValidacion({ resultado, onSiguiente }) {
+  const autorizado = Boolean(resultado?.autorizado);
+
+  useEffect(() => {
+    if (!resultado || typeof navigator === "undefined" || !navigator.vibrate) return;
+    navigator.vibrate(autorizado ? 120 : [100, 60, 100, 60, 100]);
+  }, [resultado, autorizado]);
+
+  if (!resultado) return null;
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className={`mt-4 flex flex-col gap-2 rounded-2xl border-2 p-4 ${
+      className={`${autorizado ? "anim-pop" : "anim-shake"} mt-4 flex flex-col gap-2 rounded-2xl border-2 p-4 ${
         autorizado
           ? "border-emerald-600 bg-emerald-100 text-emerald-950"
           : "border-red-600 bg-red-100 text-red-950"
@@ -29,9 +36,33 @@
         )}
       </div>
 
-      <strong className="text-xl leading-tight font-bold">
-        {autorizado ? "Puede pasar" : "No puede pasar"}
-      </strong>
+      <div className="flex items-center gap-3">
+        <svg
+          viewBox="0 0 52 52"
+          className="h-12 w-12 shrink-0"
+          fill="none"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle
+            pathLength="100"
+            cx="26"
+            cy="26"
+            r="23"
+            className={`anim-trazo ${autorizado ? "stroke-emerald-600" : "stroke-red-600"}`}
+          />
+          {autorizado ? (
+            <path pathLength="100" d="M15 27l8 8 14-16" className="anim-trazo stroke-emerald-600" style={{ animationDelay: "0.3s" }} />
+          ) : (
+            <path pathLength="100" d="M18 18l16 16M34 18L18 34" className="anim-trazo stroke-red-600" style={{ animationDelay: "0.3s" }} />
+          )}
+        </svg>
+        <strong className="font-display text-xl leading-tight font-bold">
+          {autorizado ? "Puede pasar" : "No puede pasar"}
+        </strong>
+      </div>
 
       {!autorizado && resultado.motivo && (
         <p className="text-sm font-medium">

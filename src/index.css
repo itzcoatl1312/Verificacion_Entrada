@@ -3,7 +3,7 @@
 :root {
   font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
   color: #30283b;
-  background: #f7f5f2;
+  background: #d9d0e4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -43,4 +43,187 @@ h1,
 h2,
 p {
   margin-top: 0;
+}
+
+
+/* ---------- Animaciones ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Cambio de vista */
+.anim-vista {
+  animation: fade-up 0.4s ease backwards;
+}
+
+/* Tarjetas: aparecen en cascada y se elevan al pasar el cursor */
+.anim-card {
+  animation: fade-up 0.5s ease backwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.anim-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgb(31 26 43 / 22%);
+}
+
+.anim-card:nth-child(2) { animation-delay: 0.07s; }
+.anim-card:nth-child(3) { animation-delay: 0.14s; }
+.anim-card:nth-child(4) { animation-delay: 0.21s; }
+.anim-card:nth-child(5) { animation-delay: 0.28s; }
+.anim-card:nth-child(n + 6) { animation-delay: 0.35s; }
+
+/* Login y resultados de validación */
+.anim-pop {
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Botones */
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+button[class*="bg-[#1f1a2b]"]:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(31 26 43 / 35%);
+}
+
+button[class*="bg-[#1f1a2b]"]:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* Campos de formulario */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: #faf7fd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 4px rgb(104 70 142 / 20%);
+}
+
+/* Casillas y opciones: pequeño "salto" al marcarlas */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  animation: check-pop 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Tipografía ---------- */
+.font-display,
+h1,
+h2 {
+  font-family: "Space Grotesk", Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Logo animado ---------- */
+@keyframes parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@keyframes modulo-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.logo-ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeo 6s ease-in-out 2s infinite;
+}
+
+.logo-modulo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: modulo-in 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 45ms);
+}
+
+/* ---------- Resultado de validación ---------- */
+@keyframes trazo {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.anim-trazo {
+  stroke-dasharray: 100;
+  animation: trazo 0.55s ease-out backwards;
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  35% { transform: translateX(8px); }
+  55% { transform: translateX(-6px); }
+  75% { transform: translateX(4px); }
+}
+
+.anim-shake {
+  animation: pop-in 0.3s ease backwards, temblor 0.5s ease 0.3s;
+}
+
+/* ---------- Línea de escaneo ---------- */
+@keyframes escaneo {
+  from { top: 6%; }
+  to { top: 94%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #b79ae0, transparent);
+  box-shadow: 0 0 14px 3px rgb(183 154 224 / 70%);
+  pointer-events: none;
+  animation: escaneo 2.2s ease-in-out infinite alternate;
+}
+
+/* ---------- Avisos ---------- */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-toast {
+  animation: toast-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

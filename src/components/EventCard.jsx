@@ -1,3 +1,4 @@
+
 function fechaLegible(fecha) {
   if (!fecha) return "Fecha por confirmar";
 
@@ -17,16 +18,37 @@ export default function EventCard({
   const cancelado = evento.estado === "cancelado";
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8e3dc] bg-white shadow-sm">
-      <div className="flex h-36 w-full items-center justify-center bg-[#eee6f5] px-4 text-center text-sm font-bold text-[#68468e]">
-        {evento.categoria || "Evento Comunitario"}
+    <article className="anim-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] shadow-sm">
+
+      {/* Imagen del evento */}
+      <div className="relative h-44 w-full overflow-hidden bg-[#ddd0ec]">
+        {evento.imagen ? (
+          <img
+            src={evento.imagen}
+            alt={`Imagen de ${evento.nombre}`}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+              e.currentTarget.nextElementSibling.style.display = "flex";
+            }}
+          />
+        ) : null}
+
+        <div
+          className="h-full w-full items-center justify-center text-center text-sm font-bold text-[#68468e]"
+          style={{ display: evento.imagen ? "none" : "flex" }}
+        >
+          {evento.categoria || "Evento Comunitario"}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-md bg-[#f1ebf7] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
+          <span className="rounded-md bg-[#e4d9f0] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
             {evento.categoria || "General"}
           </span>
+
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
               cancelado
@@ -46,21 +68,24 @@ export default function EventCard({
           {evento.descripcion}
         </p>
 
-        <div className="mt-4 space-y-1.5 border-t border-[#f0ece6] pt-3.5 text-xs text-[#40384a]">
+        <div className="mt-4 space-y-1.5 border-t border-[#ddd3e8] pt-3.5 text-xs text-[#40384a]">
           <div>
             <span className="font-semibold text-[#30283b]">Fecha: </span>
             <span>{fechaLegible(evento.fecha)}</span>
           </div>
+
           <div>
             <span className="font-semibold text-[#30283b]">Horario: </span>
             <span>
               {evento.horaInicio || "—"} – {evento.horaFin || "—"}
             </span>
           </div>
+
           <div>
             <span className="font-semibold text-[#30283b]">Ubicación: </span>
             <span>{evento.ubicacion || "Por confirmar"}</span>
           </div>
+
           {evento.capacidadLimitada && (
             <div>
               <span className="font-semibold text-[#30283b]">Capacidad: </span>

@@ -91,7 +91,7 @@ export default function MisBoletos() {
   return (
     <main className="mx-auto max-w-[1040px] px-4 py-6">
       <header className="mb-6">
-        <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+        <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
           Visitante
         </span>
         <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
@@ -109,13 +109,13 @@ export default function MisBoletos() {
       )}
 
       {!user?.uid && (
-        <p className="rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#716b78]">
+        <p className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
           Inicia sesión para consultar tus boletos.
         </p>
       )}
 
       {user?.uid && cargando && (
-        <p className="mt-4 rounded-xl border border-[#e8e3dc] bg-white p-6 text-sm font-medium text-[#68468e]">
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-sm font-medium text-[#68468e]">
           Cargando boletos...
         </p>
       )}
@@ -136,7 +136,7 @@ export default function MisBoletos() {
                   }
                 }}
                 aria-label={`Ampliar código QR para ${boleto.eventoNombre}`}
-                className="cursor-pointer rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm transition hover:border-[#68468e]/40 hover:shadow-md focus:ring-2 focus:ring-[#68468e] focus:outline-none"
+                className="cursor-pointer rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm transition hover:border-[#68468e]/40 hover:shadow-md focus:ring-2 focus:ring-[#68468e] focus:outline-none"
               >
                 <div className="flex flex-col items-center gap-3 text-center">
                   <span className="inline-block rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
@@ -147,7 +147,7 @@ export default function MisBoletos() {
                     {boleto.eventoNombre}
                   </h2>
 
-                  <div className="rounded-xl border border-[#e8e3dc] bg-white p-3">
+                  <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-3">
                     <QRCodeSVG value={boleto.token} size={180} />
                   </div>
 
@@ -162,13 +162,13 @@ export default function MisBoletos() {
       )}
 
       {user?.uid && !cargando && boletosVisibles.length === 0 && boletosAnteriores.length > 0 && (
-        <p className="mt-4 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#716b78]">
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
           No tienes boletos vigentes por ahora.
         </p>
       )}
 
       {user?.uid && !cargando && boletos.length === 0 && !error && (
-        <p className="mt-4 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#716b78]">
+        <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
           No tienes boletos registrados.
         </p>
       )}
@@ -176,13 +176,13 @@ export default function MisBoletos() {
       {boletosAnteriores.length > 0 && (
         <section
           aria-label="Pases anteriores"
-          className="mt-8 border-t border-[#e8e3dc] pt-5"
+          className="mt-8 border-t border-[#cfc4dc] pt-5"
         >
           <button
             type="button"
             onClick={() => setVerAnteriores((prev) => !prev)}
             aria-expanded={verAnteriores}
-            className="flex w-full max-w-sm cursor-pointer items-center justify-between rounded-lg border border-[#d9d3df] bg-white px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#f1ebf7]/60"
+            className="flex w-full max-w-sm cursor-pointer items-center justify-between rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#e4d9f0]/60"
           >
             <span>Ver pases anteriores ({boletosAnteriores.length})</span>
             <span className="text-xs font-medium text-[#716b78]">
@@ -195,7 +195,7 @@ export default function MisBoletos() {
               {boletosAnteriores.map((boleto) => (
                 <article
                   key={boleto.id}
-                  className="rounded-2xl border border-[#e8e3dc] bg-[#faf8f5] p-5"
+                  className="anim-card rounded-2xl border border-[#cfc4dc] bg-[#e9e2f1] p-5"
                 >
                   <div className="flex flex-col items-center gap-3 text-center">
                     <span className="inline-block rounded-full bg-[#fff0ef] px-3 py-0.5 text-xs font-semibold text-[#a12e29]">
@@ -206,7 +206,7 @@ export default function MisBoletos() {
                       {boleto.eventoNombre}
                     </h2>
 
-                    <div className="rounded-xl border border-[#e8e3dc] bg-white p-2.5">
+                    <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-2.5">
                       <QRCodeSVG value={boleto.token} size={140} />
                     </div>
 
@@ -231,7 +231,7 @@ export default function MisBoletos() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border border-[#e8e3dc] bg-white p-6 text-center text-[#30283b] shadow-2xl"
+            className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-center text-[#30283b] shadow-2xl"
           >
             <span
               className={`inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${
@@ -247,7 +247,7 @@ export default function MisBoletos() {
               {boletoAmpliado.eventoNombre}
             </h2>
 
-            <div className="rounded-xl border border-[#e8e3dc] bg-white p-4">
+            <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4">
               <QRCodeSVG value={boletoAmpliado.token} size={260} />
             </div>
 
@@ -260,7 +260,7 @@ export default function MisBoletos() {
             <button
               type="button"
               onClick={() => setBoletoSeleccionadoId(null)}
-              className="mt-1 w-full cursor-pointer rounded-lg bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773]"
+              className="mt-1 w-full cursor-pointer rounded-lg bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54]"
             >
               Cerrar
             </button>

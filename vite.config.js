@@ -14,8 +14,8 @@ export default defineConfig({
         name: 'Escaner QR',
         short_name: 'Escaner QR',
         description: 'Plataforma de gestión, reserva y validación de boletos para eventos',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: '#1f1a2b',
+        background_color: '#1f1a2b',
         display: 'standalone',
         start_url: '/',
         icons: [

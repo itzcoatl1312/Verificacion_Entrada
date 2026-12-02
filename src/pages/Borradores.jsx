@@ -45,12 +45,12 @@ export default function Borradores() {
           <button
             type="button"
             onClick={() => setSeleccionado(null)}
-            className="mb-3 cursor-pointer rounded-lg border border-[#68468e] bg-white px-3.5 py-2 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#f1ebf7]"
+            className="mb-3 cursor-pointer rounded-lg border border-[#68468e] bg-[#f3eef8] px-3.5 py-2 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#e4d9f0]"
           >
             Volver a borradores
           </button>
           <div>
-            <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+            <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
               Edición de borrador
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function Borradores() {
   return (
     <main className="mx-auto max-w-[1040px] px-4 py-6">
       <header className="mb-6">
-        <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+        <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
           Administración
         </span>
         <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
@@ -99,13 +99,13 @@ export default function Borradores() {
       )}
 
       {cargando && (
-        <p className="rounded-xl border border-[#e8e3dc] bg-white p-6 text-sm font-medium text-[#68468e]">
+        <p className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-sm font-medium text-[#68468e]">
           Cargando borradores...
         </p>
       )}
 
       {!cargando && !error && eventos.length === 0 && (
-        <section className="rounded-2xl border border-[#e8e3dc] bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-6 shadow-sm">
           <p className="text-sm text-[#716b78]">
             No hay borradores. Usa “Guardar borrador” al crear un evento para encontrarlo aquí.
           </p>
@@ -116,10 +116,10 @@ export default function Borradores() {
         {eventos.map((evento) => (
           <article
             key={evento.id}
-            className="flex flex-col justify-between gap-4 rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+            className="flex flex-col justify-between gap-4 rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm sm:flex-row sm:items-center"
           >
             <div className="min-w-0 flex-1">
-              <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
+              <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
                 Borrador
               </span>
               <h2 className="mt-2 text-lg font-bold text-[#30283b]">
@@ -135,7 +135,7 @@ export default function Borradores() {
             <button
               type="button"
               onClick={() => setSeleccionado(evento)}
-              className="shrink-0 cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773]"
+              className="shrink-0 cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54]"
             >
               Editar borrador
             </button>

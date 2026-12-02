@@ -38,7 +38,7 @@ function crearValoresIniciales(eventoExistente) {
 }
 
 const claseControl =
-  "w-full rounded-lg border border-[#d9d3df] bg-white px-3 py-2.5 text-sm text-[#30283b] placeholder:text-[#9a93a3] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15";
+  "w-full rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-3 py-2.5 text-sm text-[#30283b] placeholder:text-[#9a93a3] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15";
 
 export default function FormularioEvento({ creadoPor, eventoExistente, onGuardado }) {
   const [evento, setEvento] = useState(() => crearValoresIniciales(eventoExistente));
@@ -84,7 +84,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
   }
 
   return (
-    <section className="rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] p-5 shadow-sm sm:p-6">
       <form
         onSubmit={(event) => event.preventDefault()}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
@@ -135,7 +135,19 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             className={claseControl}
           />
         </div>
-
+{evento.imagen && (
+  <div className="sm:col-span-2">
+    <p className="mb-2 text-sm font-medium">Vista previa:</p>
+    <img
+      src={evento.imagen}
+      alt="Vista previa del evento"
+      className="h-48 w-full rounded-xl object-cover"
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+      }}
+    />
+  </div>
+)}
         <div className="grid gap-1.5">
           <label htmlFor="categoria" className="text-sm font-semibold text-[#40384a]">
             Categoría
@@ -256,7 +268,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             type="button"
             onClick={() => guardar(false)}
             disabled={guardando}
-            className="cursor-pointer rounded-lg border border-[#68468e] bg-white px-4 py-2.5 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#f1ebf7] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-lg border border-[#68468e] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#e4d9f0] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Guardar borrador
           </button>
@@ -264,7 +276,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             type="button"
             onClick={() => guardar(true)}
             disabled={guardando}
-            className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Publicar evento
           </button>
