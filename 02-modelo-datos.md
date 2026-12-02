@@ -60,6 +60,7 @@ La Callable Function `reservarBoleto` crea un solo boleto por visitante y evento
 
 ## Relaciones
 
+<<<<<<< Updated upstream
 - Un visitante puede tener boletos para distintos eventos, pero solo uno por evento.
 - Cada boleto pertenece a un evento y a un visitante.
 - Un boleto puede tener varios intentos de validación.
@@ -75,12 +76,46 @@ erDiagram
 
     USUARIO {
         string uid PK
+=======
+## 2. Relaciones
+
+- Un **Usuario** puede realizar **Reservaciones** para diferentes eventos.
+- Un **Evento** puede tener muchas **Reservaciones**.                             
+- Una **Reservacion** relaciona a un **Usuario** con un **Evento** y con el **Boleto** generado.
+- Una **Autorización** pertenece a un solo **Usuario**.
+- Una **Autorización** tiene asociado un **Código QR**.
+- Un **Código QR** puede aparecer en varios **Registros de acceso** si se permiten múltiples usos o intentos.
+- Un integrante del **Personal de seguridad** puede generar muchos **Registros de acceso**.
+
+- Cada boleto pertenece a un usuario y está asociado a un evento.
+- Un boleto puede aparecer en diferentes intentos de validación.
+- Un Validador puede generar múltiples registros de validación.
+- Cada registro de validación conserva el resultado del intento realizado.
+
+
+## 3. Diagrama entidad-relación
+
+```mermaid
+erDiagram
+    USUARIOS ||--o{ RESERVAS : realiza
+    EVENTOS ||--o{ RESERVAS : recibe
+    RESERVAS ||--|| BOLETOS : genera
+    USUARIOS ||--o{ BOLETOS : posee
+    EVENTOS ||--o{ BOLETOS : contiene
+    BOLETOS ||--o{ VALIDACIONES : registra
+    USUARIOS ||--o{ VALIDACIONES : realiza
+
+    USUARIOS {
+        string id
+>>>>>>> Stashed changes
         string nombre
         string correo
         string rol
         boolean estado
+        timestamp creadoEn
     }
 
+<<<<<<< Updated upstream
     EVENTO {
         string eventoId PK
         string nombre
@@ -93,16 +128,75 @@ erDiagram
         string boletoId PK
         string eventoId FK
         string usuarioId FK
-        string token
+=======
+    EVENTOS {
+        string id
+        string nombre
+        string descripcion
+        string categoria
+        string fecha
+        string horaInicio
+        string horaFin
+        string ubicacion
+        boolean capacidadLimitada
+        number capacidad
+        number boletosEmitidos
         string estado
     }
 
+    RESERVAS {
+        string id
+        string eventoId
+        string usuarioId
+        string boletoId
+        timestamp creadoEn
+    }
+
+    BOLETOS {
+        string id
+        string eventoId
+        string eventoNombre
+        string usuarioId
+>>>>>>> Stashed changes
+        string token
+        string estado
+        string tipoUso
+        timestamp creadoEn
+        timestamp utilizadoEn
+    }
+
+<<<<<<< Updated upstream
     VALIDACION {
         string validacionId PK
         string idBoleto FK
         string validadorId FK
         datetime fechaHora
+=======
+    VALIDACIONES {
+        string id
+        string idBoleto
+        string eventoId
+        string eventoNombre
+        string usuarioId
+        string validadorId
+        timestamp fechaHora
+>>>>>>> Stashed changes
         string resultado
         string motivo
     }
 ```
+<<<<<<< Updated upstream
+=======
+
+## 4. Consideraciones de integridad y seguridad
+
+- Cada documento cuenta con un identificador único generado por Firestore o definido por el sistema.
+- Los usuarios deben autenticarse antes de realizar operaciones que requieran una cuenta.
+- Los roles permiten establecer restricciones de acceso a las colecciones y sus documentos.
+- El token del boleto debe ser único y no debe contener información personal directamente.
+- Una reservación se identifica mediante el evento y el usuario para evitar que una misma cuenta reserve nuevamente para el mismo evento.
+- La capacidad del evento se comprueba antes de generar un nuevo boleto cuando existe un límite establecido.
+- La validación verifica que el boleto corresponda al evento seleccionado y que no haya sido utilizado o cancelado.
+- Cuando un boleto es autorizado, su estado cambia a utilizado para impedir su reutilización.
+- Los intentos de validación se almacenan para conservar la trazabilidad de los resultados.
+>>>>>>> Stashed changes

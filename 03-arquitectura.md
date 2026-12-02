@@ -78,4 +78,4 @@ flowchart TD
 - El backend debe verificar los permisos de cada operación; no basta con ocultar botones en el frontend.
 - Las reglas de Firestore están definidas en `firestore.rules`; las reservas se crean desde Cloud Functions y no mediante escrituras directas del cliente.
 - La validación y el registro de un acceso de un solo uso deben ejecutarse como una operación atómica para evitar que dos escaneos simultáneos acepten el mismo código.
-- La tecnología específica de frontend, backend y base de datos se definirá de acuerdo con las herramientas disponibles para el equipo.
+- La tecnología específica de frontend, backend y base de datos se definirá de acuerdo con las herramientas disponibles.

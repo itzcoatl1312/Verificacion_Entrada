@@ -10,6 +10,13 @@ import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
 import Login from "./pages/Login";
+<<<<<<< Updated upstream
+=======
+import BarraNavegacion from "./components/BarraNavegacion";
+import { useAuth } from "./hooks/useAuth";
+import { cerrarSesion } from "./data/auth";
+import logo from "./assets/Guerreros_ Música, Boletos y Ritmo.png";
+>>>>>>> Stashed changes
 
 const opcionesPorRol = {
   administrador: [
@@ -49,10 +56,22 @@ function App() {
 
   return (
     <Login>
+<<<<<<< Updated upstream
       <div className="uno">
         <header className="unopuntodos">
           <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
             Patito
+=======
+    <div className="uno">
+      <header className="unopuntodos">
+        <div className="app-brand">
+          <button
+            type="button"
+            onClick={() => setVista(vistasPermitidas[0] || "catalogo")}
+            className="dos app-logo"
+          >
+            <img className="app-logo-image" src={logo} alt="Warriors, boletos para conciertos" />
+>>>>>>> Stashed changes
           </button>
           <BarraNavegacion
             opciones={opciones}
