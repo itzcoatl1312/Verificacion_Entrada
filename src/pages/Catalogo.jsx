@@ -100,7 +100,7 @@ export default function Catalogo({ refreshToken = 0 }) {
       <header className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
-            Agenda Ibero
+            Qubi — Acceso a conciertos y eventos
           </span>
           <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
             Próximos eventos

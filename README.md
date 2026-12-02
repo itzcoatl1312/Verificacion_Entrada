@@ -1,4 +1,4 @@
-# Patito
+# Qubi - Acceso a conciertos y eventos
 
 Aplicación React y Firebase para publicar eventos, reservar boletos con códigos QR y validar accesos.
 
