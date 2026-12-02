@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { cerrarSesion, iniciarSesion, registrarVisitante } from "../services/auth";
 import { useAuth } from "../hooks/useAuth";
-<<<<<<< Updated upstream
 import "../Login.css";
+import logo from "../assets/Guerreros_ Música, Boletos y Ritmo.png";
 
 const mensajesError = {
   "auth/email-already-in-use": "Ya existe una cuenta con ese correo.",
@@ -26,9 +26,6 @@ function traducirError(error) {
   }
   return "No fue posible completar la solicitud. Revisa tus datos e inténtalo de nuevo.";
 }
-=======
-import logo from "../assets/Guerreros_ Música, Boletos y Ritmo.png";
->>>>>>> Stashed changes
 
 function Login({ children }) {
   const { user, profile, loading, authError } = useAuth();
@@ -69,7 +66,7 @@ function Login({ children }) {
     return (
       <main className="login-page">
         <section className="login-card" aria-live="polite">
-          <span className="catalogo-eyebrow">Patito</span>
+          <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
           <p className="login-description">Cargando...</p>
         </section>
       </main>
@@ -82,6 +79,7 @@ function Login({ children }) {
     return (
       <main className="login-page">
         <section className="login-card">
+          <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
           <span className="catalogo-eyebrow">Acceso a eventos</span>
           <h1 className="login-title">Perfil sin permisos</h1>
           <p className="login-description">
@@ -95,12 +93,12 @@ function Login({ children }) {
     );
   }
 
-<<<<<<< Updated upstream
   return (
     <main className="login-page">
       <section className="login-card">
+        <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
         <span className="catalogo-eyebrow">Acceso a eventos</span>
-        <h1 className="login-title">{modoRegistro ? "Crear cuenta" : "Patito"}</h1>
+        <h1 className="login-title">{modoRegistro ? "Crear cuenta" : "Iniciar sesión"}</h1>
         <p className="login-description">
           {modoRegistro ? "Regístrate para reservar boletos como visitante." : "Inicia sesión para continuar."}
         </p>
@@ -168,118 +166,6 @@ function Login({ children }) {
       </section>
     </main>
   );
-=======
-    if (user && (profileMissing || authError)) {
-        return (
-            <main className="login-page">
-                <section className="login-card">
-                    <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
-                    <p className="login-eyebrow">Recuperación de cuenta</p>
-                    <h1>{profileMissing ? "Restaura tu perfil" : "No se puede acceder"}</h1>
-                    <p className="login-description">
-                        {profileMissing
-                            ? "Tu cuenta de acceso existe, pero falta su perfil. Puedes crear uno nuevo como visitante."
-                            : authError}
-                    </p>
-                    {profileMissing && (
-                        <form onSubmit={recuperarPerfil}>
-                            <label className="login-field">
-                                Nombre
-                                <input
-                                    type="text"
-                                    name="nombre"
-                                    value={nombre}
-                                    onChange={(event) => setNombre(event.target.value)}
-                                    autoComplete="name"
-                                    required
-                                />
-                            </label>
-                            <button type="submit" className="login-submit" disabled={guardandoPerfil}>
-                                {guardandoPerfil ? "Restaurando..." : "Crear perfil de visitante"}
-                            </button>
-                        </form>
-                    )}
-                    {error && <p role="alert" className="login-error">{error}</p>}
-                    <button type="button" className="login-toggle" onClick={salir}>
-                        Cerrar sesión y usar otra cuenta
-                    </button>
-                </section>
-            </main>
-        );
-    }
-
-    if (!user) {
-        return (
-            <main className="login-page">
-                <section className="login-card">
-                    <img className="login-brand" src={logo} alt="Warriors, boletos para conciertos" />
-                    <p className="login-eyebrow">Verificación de entrada</p>
-                    <h1>{registrando ? "Crear cuenta" : "Iniciar sesión"}</h1>
-                    <p className="login-description">
-                        {registrando
-                            ? "Regístrate como visitante para reservar tus eventos."
-                            : "Ingresa con tu cuenta para continuar."}
-                    </p>
-                    <form onSubmit={registrando ? (event) => { event.preventDefault(); crearCuenta(); } : entrar}>
-                        {registrando && (
-                            <label className="login-field">
-                                Nombre
-                                <input
-                                    type="text"
-                                    name="nombre"
-                                    value={nombre}
-                                    onChange={(event) => setNombre(event.target.value)}
-                                    autoComplete="name"
-                                    required
-                                />
-                            </label>
-                        )}
-                        <label className="login-field">
-                            Correo electrónico
-                            <input
-                                type="email"
-                                name="email"
-                                value={email}
-                                onChange={(event) => setEmail(event.target.value)}
-                                autoComplete="email"
-                                required
-                            />
-                        </label>
-                        <label className="login-field">
-                            Contraseña
-                            <input
-                                type="password"
-                                name="password"
-                                value={password}
-                                onChange={(event) => setPassword(event.target.value)}
-                                autoComplete={registrando ? "new-password" : "current-password"}
-                                minLength="6"
-                                required
-                            />
-                        </label>
-                        <button type="submit" className="login-submit">
-                            {registrando ? "Crear cuenta" : "Entrar"}
-                        </button>
-                    </form>
-                    {error && <p role="alert" className="login-error">{error}</p>}
-                    {authError && <p role="alert" className="login-error">{authError}</p>}
-                    <button
-                        type="button"
-                        className="login-toggle"
-                        onClick={() => {
-                            setRegistrando((actual) => !actual);
-                            setError("");
-                        }}
-                    >
-                        {registrando ? "Ya tengo una cuenta" : "Crear cuenta de visitante"}
-                    </button>
-                </section>
-            </main>
-        );
-    }
-
-    return children;
->>>>>>> Stashed changes
 }
 
 export default Login

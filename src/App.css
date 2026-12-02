@@ -78,164 +78,33 @@
   object-fit: cover;
 }
 
-<<<<<<< Updated upstream
-.app-logout {
-  padding: 9px 12px;
-  border: 1px solid #dcd6d0;
-  border-radius: 8px;
-=======
 .app-brand {
   display: flex;
   align-items: center;
-  gap: 20px;
 }
 
 .app-logout {
   padding: 9px 12px;
   border: 1px solid var(--color-ink);
   border-radius: 4px;
->>>>>>> Stashed changes
   background: #fff;
   color: var(--color-ink);
   cursor: pointer;
-<<<<<<< Updated upstream
-=======
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
->>>>>>> Stashed changes
 }
 
 .app-logout:hover {
   background: var(--color-accent);
 }
 
-<<<<<<< Updated upstream
 .app-session-error {
   width: min(100% - 32px, 1040px);
   margin: 16px auto;
   color: #9b1c1c;
-=======
-.login-page {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(ellipse at top left, rgb(217 165 31 / 14%) 0, transparent 48%),
-    var(--color-paper);
-}
-
-.login-card {
-  width: min(100%, 440px);
-  padding: 36px;
-  border: 1px solid var(--color-line);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 18px 48px rgb(23 23 23 / 10%);
-}
-
-.login-brand {
-  display: block;
-  width: min(100%, 360px);
-  height: 140px;
-  margin: -4px auto 16px;
-  object-fit: cover;
-}
-
-.login-eyebrow {
-  margin-bottom: 8px;
-  color: var(--color-accent-dark);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.login-card h1 {
-  margin-bottom: 8px;
-  color: var(--color-ink);
-  font-size: 1.8rem;
-}
-
-.login-description {
-  margin-bottom: 24px;
-  color: var(--color-muted);
-  line-height: 1.5;
-}
-
-.login-card form {
-  display: grid;
-  gap: 16px;
-}
-
-.login-field {
-  display: grid;
-  gap: 7px;
-  color: var(--color-ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.login-field input {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-line);
-  border-radius: 4px;
-  color: var(--color-ink);
-}
-
-.login-field input:focus {
-  border-color: var(--color-accent-dark);
-  outline: 2px solid var(--color-accent-dark);
-}
-
-.login-submit {
-  min-height: 46px;
-  margin-top: 4px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--color-ink);
-  color: #fff;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.login-submit:hover {
-  background: var(--color-accent-dark);
-}
-
-.login-toggle {
-  width: 100%;
-  margin-top: 20px;
-  padding: 8px;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-}
-
-.login-error {
-  margin: 16px 0 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: #fff0ef;
-  color: #a12e29;
-  line-height: 1.4;
-}
-
-.login-loading {
-  padding: 16px 20px;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--color-ink);
->>>>>>> Stashed changes
 }
 
 @media (max-width: 760px) {
@@ -248,17 +117,4 @@
     width: 100%;
     justify-content: flex-start;
   }
-<<<<<<< Updated upstream
-=======
-
-  .login-card {
-    padding: 28px 22px;
-  }
-}
-
-@media (max-height: 720px) {
-  .login-page {
-    align-items: start;
-  }
->>>>>>> Stashed changes
 }
