@@ -95,11 +95,7 @@ export default function Catalogo({ refreshToken = 0 }) {
     <main className="catalogo-page">
       <header className="catalogo-header">
         <div>
-<<<<<<< Updated upstream
           <span className="catalogo-eyebrow">
-=======
-          <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
->>>>>>> Stashed changes
             Agenda Ibero
           </span>
           <h1 className="catalogo-title">
@@ -118,11 +114,7 @@ export default function Catalogo({ refreshToken = 0 }) {
             setActualizar((valor) => valor + 1);
           }}
           disabled={cargando}
-<<<<<<< Updated upstream
           className="catalogo-refresh"
-=======
-          className="cursor-pointer rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#e4d9f0]/60 disabled:cursor-not-allowed disabled:opacity-60"
->>>>>>> Stashed changes
         >
           {cargando ? "Actualizando..." : "Actualizar catálogo"}
         </button>
@@ -130,13 +122,8 @@ export default function Catalogo({ refreshToken = 0 }) {
 
       {/* Alerta unificada si Firebase no está conectado o se muestran ejemplos */}
       {mostrandoEjemplo && (
-<<<<<<< Updated upstream
         <div className="catalogo-demo">
           <span>💡</span>
-=======
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#40384a]">
-          <span aria-hidden="true">💡</span>
->>>>>>> Stashed changes
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está configurado o el catálogo está vacío. Mostrando tarjetas de ejemplo preliminares.
           </div>
@@ -150,11 +137,7 @@ export default function Catalogo({ refreshToken = 0 }) {
       )}
 
       {cargando && !mostrandoEjemplo ? (
-<<<<<<< Updated upstream
         <div className="catalogo-loading">
-=======
-        <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-sm font-medium text-[#68468e]">
->>>>>>> Stashed changes
           Cargando eventos...
         </div>
       ) : (

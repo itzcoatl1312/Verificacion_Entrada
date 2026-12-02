@@ -34,7 +34,7 @@ const opcionesPorRol = {
     ["validador", "Validador"],
   ],
 };
-nges
+
 
 function App() {
   const [vista, setVista] = useState("catalogo");

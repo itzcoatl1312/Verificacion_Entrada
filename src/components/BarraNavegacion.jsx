@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 export default function BarraNavegacion({
   opciones,
   vistaActual,
@@ -31,4 +29,3 @@ export default function BarraNavegacion({
     </nav>
   );
 }
->>>>>>> Stashed changes
