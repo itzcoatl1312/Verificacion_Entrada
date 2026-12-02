@@ -48,25 +48,30 @@ function App() {
 
   return (
     <Login>
-      <div className="min-h-screen bg-[#f7f5f2] text-left">
+      <div className="min-h-screen bg-[#d9d0e4] text-left">
         <header
           style={{
             paddingTop: "calc(1rem + env(safe-area-inset-top, 0px))",
           }}
-          className="flex flex-col items-start justify-between gap-4 border-b border-[#e8e3dc] bg-white px-4 pb-4 md:flex-row md:items-center md:px-[max(1rem,calc((100%-1040px)/2))]"
+          className="flex flex-col items-start justify-between gap-4 border-b border-[#33284a] bg-[#1f1a2b] px-4 pb-4 md:flex-row md:items-center md:px-[max(1rem,calc((100%-1040px)/2))]"
         >
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setVista(vistasPermitidas[0] || "catalogo")}
-              className="cursor-pointer border-0 bg-transparent p-0 text-base font-bold text-[#30283b] no-underline"
+              className="group flex cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-base font-bold tracking-wide text-white no-underline"
             >
+              <img
+                src="/logo-qr.svg"
+                alt=""
+                className="h-9 w-9 rounded-[10px] ring-1 ring-white/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+              />
               Escaner QR
             </button>
             <button
               type="button"
               onClick={salir}
-              className="cursor-pointer rounded-lg border border-[#68468e] bg-white px-3 py-2 text-sm font-medium text-[#68468e] transition-colors hover:bg-[#f1ebf7]"
+              className="cursor-pointer rounded-lg border border-white/25 bg-transparent px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
               Cerrar sesión
             </button>
@@ -79,6 +84,8 @@ function App() {
         </header>
 
         <BannerInstalarPWA />
+
+        <div key={vistaActual} className="anim-vista">
 
         {vistaActual === "catalogo" && vistasPermitidas.includes("catalogo") && (
           <Catalogo refreshToken={refreshToken} />
@@ -107,6 +114,7 @@ function App() {
         {vistaActual === "validador" && vistasPermitidas.includes("validador") && (
           <Validador />
         )}
+        </div>
       </div>
     </Login>
   );

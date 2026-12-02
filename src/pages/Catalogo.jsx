@@ -99,7 +99,7 @@ export default function Catalogo({ refreshToken = 0 }) {
     <main className="mx-auto max-w-[1040px] px-4 py-6">
       <header className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+          <span className="inline-block rounded-md bg-[#e4d9f0] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
             Agenda Ibero
           </span>
           <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
@@ -118,14 +118,14 @@ export default function Catalogo({ refreshToken = 0 }) {
             setActualizar((valor) => valor + 1);
           }}
           disabled={cargando}
-          className="cursor-pointer rounded-lg border border-[#d9d3df] bg-white px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#f1ebf7]/60 disabled:cursor-not-allowed disabled:opacity-60"
+          className="cursor-pointer rounded-lg border border-[#d9d3df] bg-[#f3eef8] px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#e4d9f0]/60 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {cargando ? "Actualizando..." : "Actualizar catálogo"}
         </button>
       </header>
 
       {mostrandoEjemplo && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm text-[#40384a]">
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#40384a]">
           <span aria-hidden="true">💡</span>
           <div>
             <strong>Modo de demostración visual:</strong> Firebase no está
@@ -145,7 +145,7 @@ export default function Catalogo({ refreshToken = 0 }) {
       )}
 
       {cargando && !mostrandoEjemplo ? (
-        <div className="rounded-xl border border-[#e8e3dc] bg-white p-6 text-sm font-medium text-[#68468e]">
+        <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-6 text-sm font-medium text-[#68468e]">
           Cargando eventos...
         </div>
       ) : (

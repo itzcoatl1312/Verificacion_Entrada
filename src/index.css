@@ -3,7 +3,7 @@
 :root {
   font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
   color: #30283b;
-  background: #f7f5f2;
+  background: #d9d0e4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -43,4 +43,103 @@ h1,
 h2,
 p {
   margin-top: 0;
+}
+
+
+/* ---------- Animaciones ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Cambio de vista */
+.anim-vista {
+  animation: fade-up 0.4s ease backwards;
+}
+
+/* Tarjetas: aparecen en cascada y se elevan al pasar el cursor */
+.anim-card {
+  animation: fade-up 0.5s ease backwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.anim-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgb(31 26 43 / 22%);
+}
+
+.anim-card:nth-child(2) { animation-delay: 0.07s; }
+.anim-card:nth-child(3) { animation-delay: 0.14s; }
+.anim-card:nth-child(4) { animation-delay: 0.21s; }
+.anim-card:nth-child(5) { animation-delay: 0.28s; }
+.anim-card:nth-child(n + 6) { animation-delay: 0.35s; }
+
+/* Login y resultados de validación */
+.anim-pop {
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Botones */
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+button[class*="bg-[#1f1a2b]"]:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(31 26 43 / 35%);
+}
+
+button[class*="bg-[#1f1a2b]"]:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* Campos de formulario */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: #faf7fd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 4px rgb(104 70 142 / 20%);
+}
+
+/* Casillas y opciones: pequeño "salto" al marcarlas */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  animation: check-pop 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

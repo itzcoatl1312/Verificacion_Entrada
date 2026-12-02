@@ -17,14 +17,14 @@ export default function EventCard({
   const cancelado = evento.estado === "cancelado";
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8e3dc] bg-white shadow-sm">
-      <div className="flex h-36 w-full items-center justify-center bg-[#eee6f5] px-4 text-center text-sm font-bold text-[#68468e]">
+    <article className="anim-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] shadow-sm">
+      <div className="flex h-36 w-full items-center justify-center bg-[#ddd0ec] px-4 text-center text-sm font-bold text-[#68468e]">
         {evento.categoria || "Evento Comunitario"}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-md bg-[#f1ebf7] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
+          <span className="rounded-md bg-[#e4d9f0] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
             {evento.categoria || "General"}
           </span>
           <span
@@ -46,7 +46,7 @@ export default function EventCard({
           {evento.descripcion}
         </p>
 
-        <div className="mt-4 space-y-1.5 border-t border-[#f0ece6] pt-3.5 text-xs text-[#40384a]">
+        <div className="mt-4 space-y-1.5 border-t border-[#ddd3e8] pt-3.5 text-xs text-[#40384a]">
           <div>
             <span className="font-semibold text-[#30283b]">Fecha: </span>
             <span>{fechaLegible(evento.fecha)}</span>

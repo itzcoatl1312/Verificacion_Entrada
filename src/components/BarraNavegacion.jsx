@@ -18,8 +18,8 @@ export default function BarraNavegacion({
             aria-current={activa ? "page" : undefined}
             className={`cursor-pointer rounded-lg border-0 px-3 py-2 text-sm font-medium transition-colors ${
               activa
-                ? "bg-[#f1ebf7] font-semibold text-[#30283b]"
-                : "bg-transparent text-[#68468e] hover:bg-[#f1ebf7]/60"
+                ? "bg-[#68468e] font-semibold text-white"
+                : "bg-transparent text-[#cfc3e0] hover:bg-white/10 hover:text-white"
             }`}
           >
             {texto}

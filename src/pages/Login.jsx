@@ -59,8 +59,8 @@ function Login({ children }) {
 
   if (loading) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] p-6">
-        <p className="rounded-[10px] bg-white px-5 py-4 text-sm font-medium text-[#68468e] shadow-sm">
+      <main className="grid min-h-screen place-items-center bg-[#16121f] p-6">
+        <p className="rounded-[10px] bg-[#f3eef8] px-5 py-4 text-sm font-medium text-[#68468e] shadow-sm">
           Verificando sesión...
         </p>
       </main>
@@ -69,9 +69,10 @@ function Login({ children }) {
 
   if (user && (profileMissing || authError)) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] bg-[radial-gradient(ellipse_at_top_left,#eee6f5_0,transparent_48%)] p-6">
-        <section className="w-full max-w-[440px] rounded-[20px] border border-[#e8e3dc] bg-white px-[22px] py-7 shadow-[0_18px_48px_rgb(48_40_59/10%)] sm:p-9">
-          <span className="mb-7 inline-block text-[1.15rem] font-extrabold text-[#68468e]">
+      <main className="grid min-h-screen place-items-center bg-[#16121f] bg-[radial-gradient(ellipse_at_top_left,#4a3369_0,transparent_55%)] p-6">
+        <section className="w-full max-w-[440px] anim-pop rounded-[20px] border border-[#cfc4dc] bg-[#f3eef8] px-[22px] py-7 shadow-[0_24px_64px_rgb(0_0_0/45%)] sm:p-9">
+          <span className="mb-7 flex items-center gap-3 text-[1.15rem] font-extrabold text-[#30283b]">
+            <img src="/logo-qr.svg" alt="" className="h-11 w-11 rounded-xl" />
             Escaner QR
           </span>
           <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
@@ -102,7 +103,7 @@ function Login({ children }) {
               <button
                 type="submit"
                 disabled={guardandoPerfil}
-                className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#68468e] font-bold text-white transition-colors hover:bg-[#563773] disabled:opacity-60"
+                className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#1f1a2b] font-bold text-white transition-colors hover:bg-[#3a2d54] disabled:opacity-60"
               >
                 {guardandoPerfil ? "Restaurando..." : "Crear perfil de visitante"}
               </button>
@@ -130,9 +131,10 @@ function Login({ children }) {
 
   if (!user) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] bg-[radial-gradient(ellipse_at_top_left,#eee6f5_0,transparent_48%)] p-6">
-        <section className="w-full max-w-[440px] rounded-[20px] border border-[#e8e3dc] bg-white px-[22px] py-7 shadow-[0_18px_48px_rgb(48_40_59/10%)] sm:p-9">
-          <span className="mb-7 inline-block text-[1.15rem] font-extrabold text-[#68468e]">
+      <main className="grid min-h-screen place-items-center bg-[#16121f] bg-[radial-gradient(ellipse_at_top_left,#4a3369_0,transparent_55%)] p-6">
+        <section className="w-full max-w-[440px] anim-pop rounded-[20px] border border-[#cfc4dc] bg-[#f3eef8] px-[22px] py-7 shadow-[0_24px_64px_rgb(0_0_0/45%)] sm:p-9">
+          <span className="mb-7 flex items-center gap-3 text-[1.15rem] font-extrabold text-[#30283b]">
+            <img src="/logo-qr.svg" alt="" className="h-11 w-11 rounded-xl" />
             Escaner QR
           </span>
           <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
@@ -198,7 +200,7 @@ function Login({ children }) {
             </label>
             <button
               type="submit"
-              className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#68468e] font-bold text-white transition-colors hover:bg-[#563773]"
+              className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#1f1a2b] font-bold text-white transition-colors hover:bg-[#3a2d54]"
             >
               {registrando ? "Crear cuenta" : "Entrar"}
             </button>
