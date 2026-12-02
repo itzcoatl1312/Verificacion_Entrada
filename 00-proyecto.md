@@ -1,4 +1,4 @@
-# Patito — gestión y validación de accesos mediante códigos QR
+# Pulsepass — gestión y validación de accesos mediante códigos QR
 
 ## 1. Descripción del proyecto
 

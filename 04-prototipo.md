@@ -66,16 +66,6 @@ Elementos:
 
 ```mermaid
 flowchart TD
-<<<<<<< Updated upstream
-    A[Inicio de sesión] --> B{Rol configurado en Firebase}
-    B -->|Administrador| C[Administrar eventos e historial]
-    B -->|Validador| D[Validar QR]
-    B -->|Visitante| E[Reservar y consultar boletos]
-    E --> F[Mostrar código QR]
-    D --> G{Validar boleto}
-    G -->|Válido| H[Acceso autorizado]
-    G -->|Inválido| I[Acceso rechazado]
-=======
     A[Inicio de sesión] --> B{Rol del usuario}
 
     B -->|Administrador| C[Catálogo de eventos]
@@ -99,7 +89,6 @@ flowchart TD
     P -->|Rechazado| R[Mostrar motivo]
     Q --> S[Registrar validación]
     R --> S
->>>>>>> Stashed changes
 ```
 
 ## 4. Demostración propuesta
@@ -136,8 +125,4 @@ La demostración debe recorrer un caso completo y mostrar al menos un resultado 
 
 ## 7. Resultado esperado
 
-<<<<<<< Updated upstream
-Al finalizar la demostración, debe quedar claro cómo se configura el acceso en Firebase, cómo se publica un evento, cómo se obtiene un boleto QR, cómo se valida en el punto de entrada y cómo queda documentado el resultado.
-=======
 El prototipo integra las funciones principales para gestionar eventos y controlar el acceso mediante boletos con códigos QR. El desarrollo contempla el registro y autenticación de usuarios, la publicación de eventos, la reservación de boletos y su posterior validación la lógica de validación permite identificar boletos no reconocidos, cancelados o previamente utilizados, además de registrar los resultados de los intentos de acceso. Estas funciones constituyen la base del sistema propuesto para reducir la duplicidad de boletos y mejorar el control de entrada a eventos.
->>>>>>> Stashed changes

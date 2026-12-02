@@ -2,7 +2,7 @@
 
 ## 1. Mapa de Navegación por Rol
 
-### 1.1 Rol: Visitante (Acceso Público / Sin Inicio de Sesión)
+### 1.1 Rol: Visitante (Acceso Público / Con Inicio de Sesión)
 ![alt text](image.png)
 ### 1.2 Rol: Administrador
 ![alt text](image-1.png)
