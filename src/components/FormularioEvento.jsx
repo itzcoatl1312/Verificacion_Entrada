@@ -135,7 +135,19 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             className={claseControl}
           />
         </div>
-
+{evento.imagen && (
+  <div className="sm:col-span-2">
+    <p className="mb-2 text-sm font-medium">Vista previa:</p>
+    <img
+      src={evento.imagen}
+      alt="Vista previa del evento"
+      className="h-48 w-full rounded-xl object-cover"
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+      }}
+    />
+  </div>
+)}
         <div className="grid gap-1.5">
           <label htmlFor="categoria" className="text-sm font-semibold text-[#40384a]">
             Categoría

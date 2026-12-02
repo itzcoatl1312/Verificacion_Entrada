@@ -4,25 +4,22 @@
 
 | Rol | Descripción | Responsabilidades principales |
 |---|---|---|
-| Administrador | Gestiona la plataforma. | Crear, editar,publicar y cancelar eventos administrar usuarios y asignar organizadores|
+| Administrador | Gestiona los eventos de la plataforma. | Crear, editar, publicar, activar, finalizar y cancelar eventos. |
 | Validador | Realiza la validación en el punto de acceso. | Consultar los eventos, activar eventos y validar los codigos Qr de acceso|
 | Visitante | Persona que solicita ingresar. | Consultar el catálogo de eventos, revisar sus detalles, registrarse y obtener sus boletos QR para presentarlos en el acceso. |
 
 ## 2. Requerimientos funcionales
 
 - **RF-01. Autenticación:** El sistema debe permitir que el personal autorizado inicie sesión.
-- **RF-02. Gestión de usuarios:** El administrador debe poder registrar, consultar, editar y desactivar usuarios.
+- **RF-02. Cuentas y roles:** Las cuentas se crean en Firebase Authentication y los perfiles y roles se configuran directamente en Firestore; la aplicación no administra usuarios ni asigna roles.
 - **RF-03. Gestión de eventos:** El administrador debe poder crear, consultar y editar eventos.
-
-- **RF-04. Publicacion de Eventos:** El administrador debe poder guardar eventos como borradores o publicarlos para que sean visibles en el catalogo publico
-
 - **RF-04. Catalogo de eventos** El sistema debe mostrar los eventos publicados y permitir a los visitantes consultar su información
 
-- **RF-05 Activacion de eventos** El organizador debe poder activar un evento que tenga asignado, habilitando la validacion de Codigos Qr
+- **RF-05 Activacion de eventos** El administrador debe poder activar un evento que tenga asignado, habilitando la validacion de Codigos Qr
 
 - **RF-07 Generacion de Codigo QR** El sistema debe generar un Codigo Qr unico para cada boleto o registro de acceso, asociado al evento.
 
-- **RF-08. Validación de QR:** el personal de seguridad debe poder escanear un código y consultar su estado.
+- **RF-08. Validación de QR:** el validador debe poder escanear un código y consultar su estado.
 
 - **RF-09. Control de vigencia:** el sistema debe identificar códigos vencidos o cancelados.
 - **RF-07. Control de uso:** cuando una autorización sea de un solo uso, el sistema debe impedir que se utilice nuevamente después de una entrada válida.
@@ -46,30 +43,30 @@
 
 | ID | Historia de usuario | Criterio de aceptación |
 |---|---|---|
-| HU-01 | Como administrador, quiero registrar usuarios para mantener un padrón de personas. | El usuario queda guardado y puede consultarse en el listado. |
-| HU-02 |Como administrador, quiero crear eventos para publicar actividades disponibles para los visitantes. |El evento queda guardado con sus datos y un estado inicial de borrador.|
-| HU-03 |Como administrador, quiero publicar un evento para que los visitantes puedan consultarlo en el catálogo. | El evento publicado aparece en el catálogo público. |
-| HU-04 |Como visitante, quiero consultar los eventos disponibles para conocer sus características y decidir a cuáles asistir. | El catálogo muestra los eventos publicados y sus detalles. |
-| HU-05 | Como visitante, quiero obtener un boleto QR para presentar mi entrada al evento. | El sistema genera un QR único asociado al boleto y al evento correspondiente. |
-| HU-05 | Como validador, quiero activar un evento para habilitar la validación de boletos. | El evento cambia a estado activo y permite validar sus códigos QR. |
+| HU-01 | Como administrador, quiero crear eventos para publicar actividades disponibles para los visitantes. | El evento queda guardado con sus datos y un estado inicial de borrador. |
+| HU-02 | Como administrador, quiero publicar un evento para que los visitantes puedan consultarlo en el catálogo. | El evento publicado aparece en el catálogo público. |
+| HU-03 | Como visitante, quiero consultar los eventos disponibles para conocer sus características y decidir a cuáles asistir. | El catálogo muestra los eventos publicados y sus detalles. |
+| HU-04 | Como visitante, quiero obtener un boleto QR para presentar mi entrada al evento. | El sistema genera un QR único asociado al boleto y al evento correspondiente. |
+| HU-05 | Como administrador, quiero activar un evento publicado para habilitar la validación de boletos. | El evento cambia a estado activo y permite validar sus códigos QR. |
 | HU-06 | Como validador, quiero escanear un código QR para comprobar si un boleto permite el acceso. | El sistema muestra claramente si el acceso está autorizado o rechazado. |
 | HU-07 | Como sistema, quiero impedir la reutilización de un QR de un solo uso. | Después de una validación exitosa, un segundo intento se rechaza. |
-| HU-08 | Como administrador, quiero cancelar un evento para evitar que se sigan utilizando sus boletos. | El evento cambia a estado cancelado y sus boletos dejan de permitir el acceso.|
+| HU-08 | Como administrador, quiero cancelar un evento para evitar que se sigan utilizando sus boletos. | El evento cambia a estado cancelado y sus boletos dejan de permitir el acceso. |
 | HU-09 | Como administrador, quiero consultar el historial para revisar los movimientos registrados. | Se muestran fecha, hora, autorización y resultado de cada intento. |
 
 ## 5. Reglas de negocio
 
 1. Solamente el administrador puede crear eventos y modificar su información administrativa.
-2. Los eventos deben contar con un estado: borrador, publicado, activo, finalizado o cancelado.
-3. Los eventos en estado borrador no deben aparecer en el catálogo público.
-4. Los eventos publicados deben aparecer en el catálogo, pero todavía no deben permitir la validación de accesos.
-5. Cada boleto debe estar asociado a un evento y contar con un identificador único.
-6. Cada código QR debe corresponder a un boleto registrado en el sistema.
-7. Los eventos con capacidad limitada no deben permitir la emisión de boletos por encima de los lugares disponibles.
-8. Un boleto utilizado, cancelado o vencido no debe permitir un nuevo acceso.
-9. Cada intento de validación debe generar un registro, incluso cuando el acceso sea rechazado.
-10. La cancelación de un evento debe invalidar sus boletos para futuras entradas.
-11. Un evento finalizado no debe aceptar nuevas validaciones.
+2. Las cuentas se crean en Firebase Authentication y los perfiles/roles se administran en Firestore, fuera de la aplicación.
+3. Los eventos deben contar con un estado: borrador, publicado, activo, finalizado o cancelado.
+4. Los eventos en estado borrador no deben aparecer en el catálogo público.
+5. Los eventos publicados deben aparecer en el catálogo, pero todavía no deben permitir la validación de accesos.
+6. Cada boleto debe estar asociado a un evento y contar con un identificador único.
+7. Cada código QR debe corresponder a un boleto registrado en el sistema.
+8. Los eventos con capacidad limitada no deben permitir la emisión de boletos por encima de los lugares disponibles.
+9. Un boleto utilizado, cancelado o vencido no debe permitir un nuevo acceso.
+10. Cada intento de validación debe generar un registro, incluso cuando el acceso sea rechazado.
+11. La cancelación de un evento debe invalidar sus boletos para futuras entradas.
+12. Un evento finalizado no debe aceptar nuevas validaciones.
 
 
 

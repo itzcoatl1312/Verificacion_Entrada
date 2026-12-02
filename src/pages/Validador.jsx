@@ -221,11 +221,13 @@ export default function Validador() {
         )}
 
         <div
-          id={lectorId}
-          className={`mx-auto my-4 w-full max-w-sm overflow-hidden rounded-xl ${
+          className={`relative mx-auto my-4 w-full max-w-sm overflow-hidden rounded-xl ${
             escaneando ? "block" : "hidden"
           }`}
-        />
+        >
+          <div id={lectorId} className="w-full" />
+          {escaneando && <div className="scan-line" aria-hidden="true" />}
+        </div>
 
         {!resultado && (
           <form onSubmit={validar} className="space-y-4">

@@ -27,7 +27,18 @@ function validarCategoria(categoria) {
 
 function validarImagen(imagen) {
   if (!imagen?.trim()) return null;
-  return /^(https?:|blob:|data:)/.test(imagen.trim()) ? null: "La URL de la imagen no es válida";
+
+  try {
+    const url = new URL(imagen.trim());
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "La imagen debe tener una URL HTTP o HTTPS válida";
+    }
+
+    return null;
+  } catch {
+    return "La URL de la imagen no es válida";
+  }
 }
 
 function validarFecha(fecha) {

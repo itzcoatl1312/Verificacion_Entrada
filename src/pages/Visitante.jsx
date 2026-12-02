@@ -78,9 +78,20 @@ export default function Visitante() {
             key={evento.id}
             className="flex flex-col overflow-hidden rounded-2xl border border-[#cfc4dc] bg-[#f3eef8] shadow-sm"
           >
-            <div className="flex h-36 w-full items-center justify-center bg-[#ddd0ec] px-4 text-center text-sm font-bold text-[#68468e]">
-              {evento.categoria || "Evento"}
-            </div>
+            <div className="h-44 w-full overflow-hidden bg-[#ddd0ec]">
+            {evento.imagen ? (
+            <img
+            src={evento.imagen}
+              alt={`Portada de ${evento.nombre}`}
+              className="h-full w-full object-cover"
+                loading="lazy"
+    />
+  ) : (
+    <div className="flex h-full w-full items-center justify-center px-4 text-center text-sm font-bold text-[#68468e]">
+      {evento.categoria || "Evento"}
+    </div>
+  )}
+</div>
             <div className="flex flex-1 flex-col p-5">
               <span className="inline-block w-fit rounded-md bg-[#e4d9f0] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
                 {evento.categoria || "General"}

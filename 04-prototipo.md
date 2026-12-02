@@ -2,13 +2,13 @@
 
 ## 1. Objetivo del prototipo
 
-Mostrar visualmente el funcionamiento de la plataforma de gestión y validación de accesos mediante códigos QR. El prototipo debe permitir recorrer el proceso desde el registro de una persona hasta la respuesta que recibe el personal de seguridad al escanear su código.
+Mostrar visualmente el funcionamiento de la plataforma de gestión y validación de accesos mediante códigos QR. El prototipo debe permitir recorrer el proceso desde la publicación de un evento y la reserva de un boleto hasta la respuesta que recibe el personal validador.
 
 ## 2. Pantallas principales
 
 ### 2.1 Inicio de sesión
 
-Permite que el administrador y el personal de seguridad ingresen con sus credenciales. El sistema identifica el rol y muestra las funciones correspondientes.
+Permite iniciar sesión con una cuenta creada en Firebase Authentication. El sistema consulta en Firestore el perfil y el rol configurados y muestra las funciones correspondientes.
 
 Elementos:
 - Campo de correo o nombre de usuario.
@@ -18,40 +18,31 @@ Elementos:
 
 ### 2.2 Panel administrativo
 
-Presenta un resumen de la operación y accesos directos a los módulos principales.
+Permite administrar eventos y consultar el historial de accesos. La gestión de cuentas y roles se realiza directamente en Firebase, no desde este panel.
 
 Elementos:
-- Total de usuarios registrados.
-- Autorizaciones vigentes.
-- Accesos validados.
-- Últimos movimientos.
-- Accesos a usuarios, autorizaciones e historial.
+- Estado de los eventos.
+- Acciones válidas para publicar, activar, finalizar o cancelar eventos.
+- Historial de accesos.
 
-### 2.3 Gestión de usuarios
-
-Permite registrar y consultar a las personas que utilizarán el sistema.
+### 2.3 Cuentas y roles en Firebase
+Las cuentas se crean en Firebase Authentication y sus perfiles se configuran en Firestore usando el UID como ID del documento.
 
 Elementos:
-- Formulario de registro.
-- Nombre y datos de contacto.
-- Rol y estado.
-- Tabla de usuarios registrados.
-- Acciones para editar o desactivar.
+- Documento `usuarios/{UID}`.
+- Campos de perfil: nombre, correo, rol y estado.
 
 ### 2.4 Gestión y generación de códigos QR
 
-Permite crear una autorización para una persona y generar el código QR correspondiente.
+Permite al visitante reservar un boleto para un evento publicado y consultar el QR asociado.
 
 Elementos:
-- Selección del usuario.
-- Fecha de inicio y vencimiento.
-- Tipo de uso: único o múltiple.
-- Estado de la autorización.
+- Evento y estado del boleto.
 - Visualización del código QR generado.
 
 ### 2.5 Escáner y validación
 
-Es la pantalla utilizada por el personal de seguridad para leer los códigos QR.
+Es la pantalla utilizada por el validador para leer los códigos QR después de seleccionar el evento.
 
 Elementos:
 - Área de lectura mediante cámara o entrada de prueba.
@@ -67,7 +58,7 @@ Permite consultar los intentos de entrada registrados.
 Elementos:
 - Fecha y hora.
 - Persona o autorización relacionada.
-- Personal que realizó la validación.
+- Validador que realizó la validación.
 - Resultado.
 - Motivo del rechazo, si aplica.
 
@@ -75,37 +66,47 @@ Elementos:
 
 ```mermaid
 flowchart TD
-    A[Inicio de sesión] --> B{Rol}
-    B -->|Administrador| C[Panel administrativo]
-    B -->|Seguridad| D[Escáner QR]
-    C --> E[Gestión de usuarios]
-    C --> F[Gestión de autorizaciones]
-    F --> G[Generar código QR]
-    C --> H[Historial de accesos]
-    D --> I[Escanear código]
-    I --> J{Validar autorización}
-    J -->|Válida| K[Acceso autorizado]
-    J -->|Inválida| L[Acceso rechazado]
-    K --> M[Guardar registro]
-    L --> M
+    A[Inicio de sesión] --> B{Rol del usuario}
+
+    B -->|Administrador| C[Catálogo de eventos]
+    B -->|Visitante| D[Catálogo de eventos]
+    B -->|Validador| E[Sección de validación]
+
+    C --> F[Crear evento]
+    F --> G{Guardar evento}
+    G -->|Borrador| H[Gestión de borradores]
+    G -->|Publicar| I[Evento en catálogo]
+
+    D --> J[Consultar evento]
+    J --> K[Reservar boleto]
+    K --> L[Generar boleto y código QR]
+    L --> M[Mis boletos]
+
+    E --> N[Seleccionar evento]
+    N --> O[Escanear o ingresar código]
+    O --> P{Validar boleto}
+    P -->|Autorizado| Q[Marcar boleto como utilizado]
+    P -->|Rechazado| R[Mostrar motivo]
+    Q --> S[Registrar validación]
+    R --> S
 ```
 
 ## 4. Demostración propuesta
 
 La demostración debe recorrer un caso completo y mostrar al menos un resultado autorizado y uno rechazado.
 
-1. **Registro:** el administrador registra a una persona.
-2. **Autorización:** crea un permiso de acceso con una fecha de vigencia.
-3. **Generación:** el sistema genera un código QR único.
-4. **Validación exitosa:** el personal de seguridad escanea el código y el sistema muestra “Acceso autorizado”.
+1. **Configuración:** las cuentas y sus roles se preparan en Firebase.
+2. **Evento:** el administrador publica un evento.
+3. **Reserva:** el visitante reserva un boleto y el sistema genera un QR único.
+4. **Validación exitosa:** el validador ingresa el código y el sistema muestra “Acceso autorizado”.
 5. **Segundo intento:** si el código es de un solo uso, se vuelve a escanear y el sistema muestra “Acceso rechazado: código utilizado”.
 6. **Historial:** se consulta el registro de ambos intentos.
 
 ## 5. Criterios para considerar funcional el prototipo
 
 - Se puede iniciar sesión con los roles definidos.
-- El administrador puede registrar usuarios.
-- Se puede crear una autorización asociada a un usuario.
+- Las cuentas y los roles se configuran en Firebase.
+- El administrador puede crear y publicar eventos.
 - El sistema genera un QR único.
 - El módulo de validación identifica códigos válidos e inválidos.
 - Se muestra el motivo del rechazo.
@@ -124,4 +125,4 @@ La demostración debe recorrer un caso completo y mostrar al menos un resultado 
 
 ## 7. Resultado esperado
 
-Al finalizar la demostración, debe quedar claro cómo se registra una persona, cómo se genera su autorización, cómo se utiliza el código QR en el punto de entrada y cómo queda documentado el resultado de la validación.
+El prototipo integra las funciones principales para gestionar eventos y controlar el acceso mediante boletos con códigos QR. El desarrollo contempla el registro y autenticación de usuarios, la publicación de eventos, la reservación de boletos y su posterior validación la lógica de validación permite identificar boletos no reconocidos, cancelados o previamente utilizados, además de registrar los resultados de los intentos de acceso. Estas funciones constituyen la base del sistema propuesto para reducir la duplicidad de boletos y mejorar el control de entrada a eventos.
