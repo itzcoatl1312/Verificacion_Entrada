@@ -1,4 +1,4 @@
-# Prototipo web para gestión y validación de accesos mediante códigos QR
+# Patito — gestión y validación de accesos mediante códigos QR
 
 ## 1. Descripción del proyecto
 
@@ -21,7 +21,7 @@ Desarrollar una aplicación web que permita:
 
 Para abordar esta problemática, se desarrollará un prototipo web con React y JavaScript, integrado a Firebase como base de datos en tiempo real, diseñado para la gestión de eventos y la validación de boletos mediante códigos QR únicos y dinámicos. Este proyecto busca demostrar la viabilidad técnica y operativa de la solución, sentando las bases para su futura escalabilidad en eventos de mayor concurrencia.
 
-1. Registrar y consultar usuarios.
+1. Consultar los perfiles de usuario y sus roles configurados en Firebase.
 2. Crear autorizaciones de acceso.
 3. Generar un código QR asociado a cada autorización.
 4. Validar el código QR al momento del ingreso.
@@ -33,14 +33,14 @@ Construir un prototipo web que demuestre el proceso de gestión y validación de
 
 ## 6. Alcance del prototipo
 
-El prototipo contempla la gestión básica de usuarios y autorizaciones, la generación y lectura de códigos QR, la validación de su estado y la consulta de un historial. La implementación final de medidas adicionales —como integración con dispositivos físicos, notificaciones o conexión con sistemas institucionales— podrá considerarse como trabajo futuro.
+El prototipo contempla la gestión de eventos, la reserva de boletos, la generación y lectura de códigos QR, la validación de su estado y la consulta de un historial. Las cuentas y sus roles se administran directamente en Firebase; no se modifican desde el panel de la aplicación. La implementación final de medidas adicionales —como integración con dispositivos físicos, notificaciones o conexión con sistemas institucionales— podrá considerarse como trabajo futuro.
 
 ## 7. Flujo general
 
-1. El administrador registra al visitante o usuario.
-2. El administrador crea una autorización con sus condiciones.
-3. El sistema genera un código QR asociado a esa autorización.
+1. El administrador crea y publica un evento.
+2. El visitante reserva un boleto para el evento.
+3. El sistema genera un código QR asociado al boleto.
 4. El visitante presenta el código QR.
-5. El personal de seguridad escanea el código.
+5. El personal validador escanea o ingresa el código.
 6. El sistema verifica su validez y muestra el resultado.
 7. El sistema registra la fecha, el resultado y el responsable de la validación.
