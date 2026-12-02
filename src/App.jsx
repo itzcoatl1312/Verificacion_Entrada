@@ -9,6 +9,8 @@ import Borradores from "./pages/Borradores";
 import Login from "./pages/Login";
 import BarraNavegacion from "./components/BarraNavegacion";
 import BannerInstalarPWA from "./components/BannerInstalarPWA";
+import LogoQR from "./components/LogoQR";
+import Aviso from "./components/Aviso";
 import { useAuth } from "./hooks/useAuth";
 import { cerrarSesion } from "./data/auth";
 
@@ -34,6 +36,7 @@ const opcionesPorRol = {
 function App() {
   const [vista, setVista] = useState("catalogo");
   const [refreshToken, setRefreshToken] = useState(0);
+  const [aviso, setAviso] = useState(null);
   const { role } = useAuth();
 
   const opciones = opcionesPorRol[role] || [];
@@ -59,14 +62,10 @@ function App() {
             <button
               type="button"
               onClick={() => setVista(vistasPermitidas[0] || "catalogo")}
-              className="group flex cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-base font-bold tracking-wide text-white no-underline"
+              className="font-display group flex cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-lg font-bold tracking-wide text-white no-underline"
             >
-              <img
-                src="/logo-qr.svg"
-                alt=""
-                className="h-9 w-9 rounded-[10px] ring-1 ring-white/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
-              />
-              Escaner QR
+              <LogoQR className="h-9 w-9 rounded-[10px] ring-1 ring-white/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+              Qubi
             </button>
             <button
               type="button"
@@ -97,7 +96,7 @@ function App() {
                 setRefreshToken((token) => token + 1);
                 setVista("catalogo");
               } else {
-                alert("Borrador guardado.");
+                setAviso({ id: Date.now(), texto: "Borrador guardado." });
               }
             }}
           />
@@ -116,6 +115,7 @@ function App() {
         )}
         </div>
       </div>
+      <Aviso aviso={aviso} onCerrar={() => setAviso(null)} />
     </Login>
   );
 }

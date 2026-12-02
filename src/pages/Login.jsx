@@ -1,3 +1,4 @@
+import LogoQR from "../components/LogoQR";
 import { useState } from "react";
 import { cerrarSesion, iniciarSesion } from "../data/auth";
 import {
@@ -71,9 +72,9 @@ function Login({ children }) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#16121f] bg-[radial-gradient(ellipse_at_top_left,#4a3369_0,transparent_55%)] p-6">
         <section className="w-full max-w-[440px] anim-pop rounded-[20px] border border-[#cfc4dc] bg-[#f3eef8] px-[22px] py-7 shadow-[0_24px_64px_rgb(0_0_0/45%)] sm:p-9">
-          <span className="mb-7 flex items-center gap-3 text-[1.15rem] font-extrabold text-[#30283b]">
-            <img src="/logo-qr.svg" alt="" className="h-11 w-11 rounded-xl" />
-            Escaner QR
+          <span className="font-display mb-7 flex items-center gap-3 text-[1.3rem] font-bold text-[#30283b]">
+            <LogoQR className="h-11 w-11 rounded-xl" />
+            Qubi
           </span>
           <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
             Recuperación de cuenta
@@ -133,9 +134,9 @@ function Login({ children }) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#16121f] bg-[radial-gradient(ellipse_at_top_left,#4a3369_0,transparent_55%)] p-6">
         <section className="w-full max-w-[440px] anim-pop rounded-[20px] border border-[#cfc4dc] bg-[#f3eef8] px-[22px] py-7 shadow-[0_24px_64px_rgb(0_0_0/45%)] sm:p-9">
-          <span className="mb-7 flex items-center gap-3 text-[1.15rem] font-extrabold text-[#30283b]">
-            <img src="/logo-qr.svg" alt="" className="h-11 w-11 rounded-xl" />
-            Escaner QR
+          <span className="font-display mb-7 flex items-center gap-3 text-[1.3rem] font-bold text-[#30283b]">
+            <LogoQR className="h-11 w-11 rounded-xl" />
+           Qubi
           </span>
           <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
             Verificación de entrada

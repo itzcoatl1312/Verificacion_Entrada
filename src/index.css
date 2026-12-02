@@ -143,3 +143,87 @@ input[type="radio"]:checked {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Tipografía ---------- */
+.font-display,
+h1,
+h2 {
+  font-family: "Space Grotesk", Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Logo animado ---------- */
+@keyframes parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@keyframes modulo-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.logo-ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeo 6s ease-in-out 2s infinite;
+}
+
+.logo-modulo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: modulo-in 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 45ms);
+}
+
+/* ---------- Resultado de validación ---------- */
+@keyframes trazo {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.anim-trazo {
+  stroke-dasharray: 100;
+  animation: trazo 0.55s ease-out backwards;
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  35% { transform: translateX(8px); }
+  55% { transform: translateX(-6px); }
+  75% { transform: translateX(4px); }
+}
+
+.anim-shake {
+  animation: pop-in 0.3s ease backwards, temblor 0.5s ease 0.3s;
+}
+
+/* ---------- Línea de escaneo ---------- */
+@keyframes escaneo {
+  from { top: 6%; }
+  to { top: 94%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #b79ae0, transparent);
+  box-shadow: 0 0 14px 3px rgb(183 154 224 / 70%);
+  pointer-events: none;
+  animation: escaneo 2.2s ease-in-out infinite alternate;
+}
+
+/* ---------- Avisos ---------- */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-toast {
+  animation: toast-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
