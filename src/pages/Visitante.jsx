@@ -45,10 +45,10 @@ export default function Visitante() {
   return (
     <main className="mx-auto max-w-[1040px] px-4 py-6">
       <header className="mb-4">
-        <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+        <span className="inline-block rounded-md bg-surface-raised px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-accent uppercase">
           Visitante
         </span>
-        <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
           Reservar acceso
         </h1>
       </header>
@@ -56,19 +56,19 @@ export default function Visitante() {
       {error && (
         <div
           role="alert"
-          className="mb-4 rounded-xl bg-[#fff0ef] p-4 text-sm font-medium text-[#a12e29]"
+          className="mb-4 rounded-xl bg-red-950/50 p-4 text-sm font-medium text-red-200"
         >
           {error}
         </div>
       )}
 
       {mensaje && (
-        <div className="mb-4 rounded-xl border border-[#e8e3dc] bg-white p-4 text-sm font-medium text-[#30283b]">
+        <div className="mb-4 rounded-xl border border-line bg-surface p-4 text-sm font-medium text-ink">
           <strong>{mensaje}</strong>
         </div>
       )}
 
-      <p className="mb-6 text-sm text-[#716b78]">
+      <p className="mb-6 text-sm text-muted">
         Reservando como {profile?.nombre || user?.email || "visitante"}.
       </p>
 
@@ -76,26 +76,26 @@ export default function Visitante() {
         {eventos.map((evento) => (
           <article
             key={evento.id}
-            className="flex flex-col overflow-hidden rounded-2xl border border-[#e8e3dc] bg-white shadow-sm"
+            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm"
           >
-            <div className="flex h-36 w-full items-center justify-center bg-[#eee6f5] px-4 text-center text-sm font-bold text-[#68468e]">
+            <div className="flex h-36 w-full items-center justify-center bg-purple/20 px-4 text-center text-sm font-bold text-accent">
               {evento.categoria || "Evento"}
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <span className="inline-block w-fit rounded-md bg-[#f1ebf7] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#68468e] uppercase">
+              <span className="inline-block w-fit rounded-md bg-surface-raised px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-accent uppercase">
                 {evento.categoria || "General"}
               </span>
-              <h2 className="mt-2.5 text-lg font-bold text-[#30283b]">
+              <h2 className="mt-2.5 text-lg font-bold text-ink">
                 {evento.nombre}
               </h2>
-              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#716b78]">
+              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">
                 {evento.descripcion}
               </p>
               <button
                 type="button"
                 onClick={() => reservar(evento)}
                 disabled={reservando === evento.id}
-                className="mt-4 w-full cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-4 w-full cursor-pointer rounded-lg border-0 bg-magenta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-magenta-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {reservando === evento.id ? "Generando..." : "Reservar boleto"}
               </button>
@@ -105,7 +105,7 @@ export default function Visitante() {
       </div>
 
       {eventos.length === 0 && (
-        <p className="mt-4 rounded-xl border border-[#e8e3dc] bg-white p-6 text-sm font-medium text-[#68468e]">
+        <p className="mt-4 rounded-xl border border-line bg-surface p-6 text-sm font-medium text-accent">
           No hay eventos disponibles para reservar.
         </p>
       )}

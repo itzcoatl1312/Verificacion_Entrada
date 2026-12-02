@@ -38,7 +38,7 @@ function crearValoresIniciales(eventoExistente) {
 }
 
 const claseControl =
-  "w-full rounded-lg border border-[#d9d3df] bg-white px-3 py-2.5 text-sm text-[#30283b] placeholder:text-[#9a93a3] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15";
+  "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30";
 
 export default function FormularioEvento({ creadoPor, eventoExistente, onGuardado }) {
   const [evento, setEvento] = useState(() => crearValoresIniciales(eventoExistente));
@@ -84,13 +84,13 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
   }
 
   return (
-    <section className="rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
       <form
         onSubmit={(event) => event.preventDefault()}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
         <div className="grid gap-1.5 sm:col-span-2">
-          <label htmlFor="nombre" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="nombre" className="text-sm font-semibold text-ink">
             Nombre del evento
           </label>
           <input
@@ -106,7 +106,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5 sm:col-span-2">
-          <label htmlFor="descripcion" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="descripcion" className="text-sm font-semibold text-ink">
             Descripción
           </label>
           <textarea
@@ -122,7 +122,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5 sm:col-span-2">
-          <label htmlFor="imagen" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="imagen" className="text-sm font-semibold text-ink">
             Imagen (opcional)
           </label>
           <input
@@ -137,7 +137,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="categoria" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="categoria" className="text-sm font-semibold text-ink">
             Categoría
           </label>
           <select
@@ -158,7 +158,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="ubicacion" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="ubicacion" className="text-sm font-semibold text-ink">
             Ubicación
           </label>
           <input
@@ -174,7 +174,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="fecha" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="fecha" className="text-sm font-semibold text-ink">
             Fecha
           </label>
           <input
@@ -190,7 +190,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="horaInicio" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="horaInicio" className="text-sm font-semibold text-ink">
             Hora de inicio
           </label>
           <input
@@ -205,7 +205,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="horaFin" className="text-sm font-semibold text-[#40384a]">
+          <label htmlFor="horaFin" className="text-sm font-semibold text-ink">
             Hora de finalización
           </label>
           <input
@@ -220,13 +220,13 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#30283b]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink">
             <input
               type="checkbox"
               name="capacidadLimitada"
               checked={evento.capacidadLimitada}
               onChange={actualizarCampo}
-              className="h-4 w-4 rounded border-[#d9d3df] accent-[#68468e]"
+              className="h-4 w-4 rounded border-line accent-magenta"
             />
             El evento tiene capacidad limitada
           </label>
@@ -234,7 +234,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
 
         {evento.capacidadLimitada && (
           <div className="grid gap-1.5">
-            <label htmlFor="capacidad" className="text-sm font-semibold text-[#40384a]">
+            <label htmlFor="capacidad" className="text-sm font-semibold text-ink">
               Capacidad de asistentes
             </label>
             <input
@@ -256,7 +256,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             type="button"
             onClick={() => guardar(false)}
             disabled={guardando}
-            className="cursor-pointer rounded-lg border border-[#68468e] bg-white px-4 py-2.5 text-sm font-semibold text-[#68468e] transition-colors hover:bg-[#f1ebf7] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-lg border border-magenta bg-surface px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-60"
           >
             Guardar borrador
           </button>
@@ -264,7 +264,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
             type="button"
             onClick={() => guardar(true)}
             disabled={guardando}
-            className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-lg border-0 bg-magenta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-magenta-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             Publicar evento
           </button>
@@ -274,7 +274,7 @@ export default function FormularioEvento({ creadoPor, eventoExistente, onGuardad
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-xl bg-[#fff0ef] p-3.5 text-sm font-medium text-[#a12e29]"
+          className="mt-4 rounded-xl bg-red-950/50 p-3.5 text-sm font-medium text-red-200"
         >
           {error}
         </div>

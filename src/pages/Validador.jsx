@@ -141,21 +141,21 @@ export default function Validador() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-6">
       <header className="mb-6">
-        <span className="inline-block rounded-md bg-[#f1ebf7] px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-[#68468e] uppercase">
+        <span className="inline-block rounded-md bg-surface-raised px-2.5 py-1 text-xs font-bold tracking-[0.06em] text-accent uppercase">
           Control de acceso
         </span>
-        <h1 className="mt-2 text-2xl font-bold text-[#30283b] sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
           Validar código QR
         </h1>
-        <p className="mt-1 text-sm text-[#716b78]">
+        <p className="mt-1 text-sm text-muted">
           Escanea el QR con la cámara o ingresa el token manualmente.
         </p>
       </header>
 
-      <section className="rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <div className="mb-4">
           <label
-            className="mb-1.5 block text-sm font-semibold text-[#40384a]"
+            className="mb-1.5 block text-sm font-semibold text-ink"
             htmlFor="eventoAcceso"
           >
             Evento al que se dará acceso
@@ -166,7 +166,7 @@ export default function Validador() {
             onChange={cambiarEvento}
             disabled={escaneando || validando || cargandoEventos}
             required
-            className="w-full rounded-lg border border-[#d9d3df] bg-white px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15 disabled:cursor-not-allowed disabled:bg-[#faf8f5]"
+            className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30 disabled:cursor-not-allowed disabled:bg-surface-raised"
           >
             <option value="">
               {cargandoEventos ? "Cargando eventos..." : "Selecciona un evento"}
@@ -182,7 +182,7 @@ export default function Validador() {
         {error && (
           <p
             role="alert"
-            className="mb-4 rounded-xl bg-[#fff0ef] px-3.5 py-2.5 text-sm font-medium text-[#a12e29]"
+            className="mb-4 rounded-xl bg-red-950/50 px-3.5 py-2.5 text-sm font-medium text-red-200"
           >
             {error}
           </p>
@@ -195,7 +195,7 @@ export default function Validador() {
                 type="button"
                 onClick={iniciarCamara}
                 disabled={validando || cargandoEventos || !eventoSeleccionado}
-                className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-lg border-0 bg-magenta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-magenta-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Abrir cámara para escanear
               </button>
@@ -203,7 +203,7 @@ export default function Validador() {
               <button
                 type="button"
                 onClick={detenerCamara}
-                className="cursor-pointer rounded-lg border border-[#d9d3df] bg-white px-4 py-2.5 text-sm font-semibold text-[#30283b] transition-colors hover:bg-[#f1ebf7]/60"
+                className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised/60"
               >
                 Detener cámara
               </button>
@@ -214,7 +214,7 @@ export default function Validador() {
         {errorCamara && (
           <p
             role="alert"
-            className="mb-4 rounded-xl bg-[#fff0ef] px-3.5 py-2.5 text-sm font-medium text-[#a12e29]"
+            className="mb-4 rounded-xl bg-red-950/50 px-3.5 py-2.5 text-sm font-medium text-red-200"
           >
             {errorCamara}
           </p>
@@ -231,7 +231,7 @@ export default function Validador() {
           <form onSubmit={validar} className="space-y-4">
             <div>
               <label
-                className="mb-1.5 block text-sm font-semibold text-[#40384a]"
+                className="mb-1.5 block text-sm font-semibold text-ink"
                 htmlFor="codigoQr"
               >
                 Código QR
@@ -241,7 +241,7 @@ export default function Validador() {
                 value={codigo}
                 onChange={(event) => setCodigo(event.target.value)}
                 required
-                className="w-full rounded-lg border border-[#d9d3df] bg-white px-3.5 py-2.5 text-sm text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30"
               />
             </div>
 
@@ -249,7 +249,7 @@ export default function Validador() {
               <button
                 type="submit"
                 disabled={validando || cargandoEventos || !eventoSeleccionado}
-                className="cursor-pointer rounded-lg border-0 bg-[#68468e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#563773] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-lg border-0 bg-magenta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-magenta-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {validando ? "Validando..." : "Validar acceso"}
               </button>

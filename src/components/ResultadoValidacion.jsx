@@ -9,8 +9,8 @@
       aria-live="polite"
       className={`mt-4 flex flex-col gap-2 rounded-2xl border-2 p-4 ${
         autorizado
-          ? "border-emerald-600 bg-emerald-100 text-emerald-950"
-          : "border-red-600 bg-red-100 text-red-950"
+          ? "border-emerald-500/70 bg-emerald-950/60 text-emerald-100"
+          : "border-red-500/70 bg-red-950/60 text-red-100"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

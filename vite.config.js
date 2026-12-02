@@ -11,11 +11,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons.svg'],
       manifest: {
-        name: 'Escaner QR',
-        short_name: 'Escaner QR',
+        name: 'PulsePass',
+        short_name: 'PulsePass',
         description: 'Plataforma de gestión, reserva y validación de boletos para eventos',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: '#0b080e',
+        background_color: '#0b080e',
         display: 'standalone',
         start_url: '/',
         icons: [

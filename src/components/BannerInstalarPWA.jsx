@@ -87,12 +87,12 @@ export default function BannerInstalarPWA() {
 
   return (
     <>
-      <div className="mx-4 mt-3 mb-2 flex items-center justify-between gap-3 rounded-xl border border-[#e8e3dc] bg-white px-4 py-2.5 text-sm shadow-sm">
+      <div className="mx-4 mt-3 mb-2 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm shadow-sm">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold text-[#30283b]">
-            Agrega Escaner QR a tu pantalla de inicio
+          <p className="truncate font-semibold text-ink">
+            Agrega PulsePass a tu pantalla de inicio
           </p>
-          <p className="truncate text-xs text-[#716b78]">
+          <p className="truncate text-xs text-muted">
             Acceso rápido sin barra del navegador
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function BannerInstalarPWA() {
           <button
             type="button"
             onClick={manejarClickInstalar}
-            className="rounded-lg bg-[#68468e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#563773]"
+            className="rounded-lg bg-magenta px-3 py-1.5 text-xs font-semibold text-white hover:bg-magenta-dark"
           >
             Instalar
           </button>
@@ -109,7 +109,7 @@ export default function BannerInstalarPWA() {
             type="button"
             onClick={cerrarBanner}
             aria-label="Cerrar aviso"
-            className="rounded-lg px-2 py-1 text-sm font-medium text-[#716b78] hover:bg-[#f1ebf7] hover:text-[#30283b]"
+            className="rounded-lg px-2 py-1 text-sm font-medium text-muted hover:bg-surface-raised hover:text-ink"
           >
             ✕
           </button>
@@ -123,36 +123,36 @@ export default function BannerInstalarPWA() {
           aria-modal="true"
           aria-labelledby="titulo-guia-pwa"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#e8e3dc] bg-white p-5 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-5 shadow-xl">
             <div className="text-center">
               <img
                 src="/pwa-192x192.png"
-                alt="Ícono de Escaner QR"
+                alt="Ícono de PulsePass"
                 className="mx-auto mb-3 h-14 w-14 rounded-2xl object-cover shadow-sm"
               />
-              <h2 id="titulo-guia-pwa" className="text-lg font-bold text-[#30283b]">
-                Instala Escaner QR en 2 pasos
+              <h2 id="titulo-guia-pwa" className="text-lg font-bold text-ink">
+                Instala PulsePass en 2 pasos
               </h2>
-              <p className="mt-1 text-xs text-[#716b78]">
+              <p className="mt-1 text-xs text-muted">
                 Sin descargas ni tienda — directo a tu pantalla de inicio
               </p>
             </div>
 
             <div className="mt-4 space-y-3">
-              <div className="flex items-center gap-3 rounded-xl border border-[#e8e3dc] bg-[#faf8f5] p-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#68468e] text-xs font-bold text-white">
+              <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-raised p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-magenta text-xs font-bold text-white">
                   1
                 </span>
-                <p className="flex-1 text-xs font-medium text-[#30283b]">
+                <p className="flex-1 text-xs font-medium text-ink">
                   Toca el botón <span className="font-bold">Compartir</span> en la barra del navegador
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#e8e3dc] bg-[#faf8f5] p-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#68468e] text-xs font-bold text-white">
+              <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-raised p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-magenta text-xs font-bold text-white">
                   2
                 </span>
-                <p className="flex-1 text-xs font-medium text-[#30283b]">
+                <p className="flex-1 text-xs font-medium text-ink">
                   Baja y elige <span className="font-bold">Agregar a pantalla de inicio</span>
                 </p>
               </div>
@@ -161,7 +161,7 @@ export default function BannerInstalarPWA() {
             <button
               type="button"
               onClick={() => setMostrarGuia(false)}
-              className="mt-5 w-full rounded-xl bg-[#f1ebf7] py-2.5 text-sm font-semibold text-[#68468e] hover:bg-[#e5d9f2]"
+              className="mt-5 w-full rounded-xl bg-surface-raised py-2.5 text-sm font-semibold text-accent hover:bg-surface-raised"
             >
               Entendido
             </button>

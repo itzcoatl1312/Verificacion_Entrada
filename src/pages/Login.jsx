@@ -6,6 +6,7 @@ import {
   mensajeErrorAuth,
 } from "../services/auth";
 import { useAuth } from "../hooks/useAuth";
+import logo from "../assets/WhatsApp Image 2026-12-01 at 8.42.58 PM.jpeg";
 
 function Login({ children }) {
   const { user, loading, authError, profileMissing } = useAuth();
@@ -59,35 +60,42 @@ function Login({ children }) {
 
   if (loading) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] p-6">
-        <p className="rounded-[10px] bg-white px-5 py-4 text-sm font-medium text-[#68468e] shadow-sm">
-          Verificando sesión...
-        </p>
+      <main className="grid min-h-screen place-items-center bg-gradient-to-br from-purple/20 via-paper to-paper p-6">
+        <section className="w-full max-w-[440px] rounded-lg border border-line bg-surface p-9 shadow-xl shadow-purple/10 max-[480px]:px-[22px] max-[480px]:py-7">
+          <img
+            className="mx-auto mb-4 block h-[120px] w-full max-w-[360px] object-contain mix-blend-screen"
+            src={logo}
+            alt="PulsePass, acceso a conciertos y eventos"
+          />
+          <p className="mb-6 leading-relaxed text-muted">Verificando sesión...</p>
+        </section>
       </main>
     );
   }
 
   if (user && (profileMissing || authError)) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] bg-[radial-gradient(ellipse_at_top_left,#eee6f5_0,transparent_48%)] p-6">
-        <section className="w-full max-w-[440px] rounded-[20px] border border-[#e8e3dc] bg-white px-[22px] py-7 shadow-[0_18px_48px_rgb(48_40_59/10%)] sm:p-9">
-          <span className="mb-7 inline-block text-[1.15rem] font-extrabold text-[#68468e]">
-            Escaner QR
-          </span>
-          <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
+      <main className="grid min-h-screen place-items-center bg-gradient-to-br from-purple/20 via-paper to-paper p-6">
+        <section className="w-full max-w-[440px] rounded-lg border border-line bg-surface px-[22px] py-7 shadow-xl shadow-purple/10 sm:p-9">
+          <img
+            className="mx-auto mb-4 block h-[120px] w-full max-w-[360px] object-contain mix-blend-screen"
+            src={logo}
+            alt="PulsePass, acceso a conciertos y eventos"
+          />
+          <p className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">
             Recuperación de cuenta
           </p>
-          <h1 className="mb-2 text-[1.8rem] font-bold leading-tight text-[#30283b]">
+          <h1 className="mb-2 text-[1.8rem] font-bold leading-tight text-ink">
             {profileMissing ? "Restaura tu perfil" : "No se puede acceder"}
           </h1>
-          <p className="mb-6 leading-normal text-[#716b78]">
+          <p className="mb-6 leading-normal text-muted">
             {profileMissing
               ? "Tu cuenta de acceso existe, pero falta su perfil. Puedes crear uno nuevo como visitante."
               : authError}
           </p>
           {profileMissing && (
             <form onSubmit={recuperarPerfil} className="grid gap-4">
-              <label className="grid gap-[7px] text-[0.9rem] font-semibold text-[#40384a]">
+              <label className="grid gap-[7px] text-[0.9rem] font-semibold text-ink">
                 Nombre
                 <input
                   type="text"
@@ -96,13 +104,13 @@ function Login({ children }) {
                   onChange={(event) => setNombre(event.target.value)}
                   autoComplete="name"
                   required
-                  className="min-h-[44px] w-full rounded-lg border border-[#d9d3df] px-3 py-2.5 text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                  className="min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30"
                 />
               </label>
               <button
                 type="submit"
                 disabled={guardandoPerfil}
-                className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#68468e] font-bold text-white transition-colors hover:bg-[#563773] disabled:opacity-60"
+                className="mt-1 min-h-[46px] cursor-pointer rounded border border-magenta bg-magenta px-4 py-2 font-bold tracking-wide text-white uppercase transition-colors hover:border-magenta-dark hover:bg-magenta-dark disabled:opacity-60"
               >
                 {guardandoPerfil ? "Restaurando..." : "Crear perfil de visitante"}
               </button>
@@ -111,7 +119,7 @@ function Login({ children }) {
           {error && (
             <p
               role="alert"
-              className="mt-4 rounded-lg bg-[#fff0ef] p-3 leading-[1.4] text-[#a12e29]"
+              className="mt-4 rounded-lg bg-red-950/50 p-3 leading-[1.4] text-red-200"
             >
               {error}
             </p>
@@ -119,7 +127,7 @@ function Login({ children }) {
           <button
             type="button"
             onClick={salir}
-            className="mt-5 w-full cursor-pointer border-0 bg-transparent p-2 font-semibold text-[#68468e] hover:underline"
+            className="mt-5 w-full cursor-pointer border-0 bg-transparent p-2 font-semibold text-accent hover:underline"
           >
             Cerrar sesión y usar otra cuenta
           </button>
@@ -130,18 +138,20 @@ function Login({ children }) {
 
   if (!user) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5f2] bg-[radial-gradient(ellipse_at_top_left,#eee6f5_0,transparent_48%)] p-6">
-        <section className="w-full max-w-[440px] rounded-[20px] border border-[#e8e3dc] bg-white px-[22px] py-7 shadow-[0_18px_48px_rgb(48_40_59/10%)] sm:p-9">
-          <span className="mb-7 inline-block text-[1.15rem] font-extrabold text-[#68468e]">
-            Escaner QR
-          </span>
-          <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-[#68468e] uppercase">
-            Verificación de entrada
+      <main className="grid min-h-screen place-items-center bg-gradient-to-br from-purple/20 via-paper to-paper p-6">
+        <section className="w-full max-w-[440px] rounded-lg border border-line bg-surface px-[22px] py-7 shadow-xl shadow-purple/10 sm:p-9">
+          <img
+            className="mx-auto mb-4 block h-[120px] w-full max-w-[360px] object-contain mix-blend-screen"
+            src={logo}
+            alt="PulsePass, acceso a conciertos y eventos"
+          />
+          <p className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">
+            Acceso a eventos
           </p>
-          <h1 className="mb-2 text-[1.8rem] font-bold leading-tight text-[#30283b]">
+          <h1 className="mb-2 text-[1.8rem] font-bold leading-tight text-ink">
             {registrando ? "Crear cuenta" : "Iniciar sesión"}
           </h1>
-          <p className="mb-6 leading-normal text-[#716b78]">
+          <p className="mb-6 leading-normal text-muted">
             {registrando
               ? "Regístrate como visitante para reservar tus eventos."
               : "Ingresa con tu cuenta para continuar."}
@@ -158,7 +168,7 @@ function Login({ children }) {
             className="grid gap-4"
           >
             {registrando && (
-              <label className="grid gap-[7px] text-[0.9rem] font-semibold text-[#40384a]">
+              <label className="grid gap-[7px] text-[0.9rem] font-semibold text-ink">
                 Nombre
                 <input
                   type="text"
@@ -167,11 +177,11 @@ function Login({ children }) {
                   onChange={(event) => setNombre(event.target.value)}
                   autoComplete="name"
                   required
-                  className="min-h-[44px] w-full rounded-lg border border-[#d9d3df] px-3 py-2.5 text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                  className="min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30"
                 />
               </label>
             )}
-            <label className="grid gap-[7px] text-[0.9rem] font-semibold text-[#40384a]">
+            <label className="grid gap-[7px] text-[0.9rem] font-semibold text-ink">
               Correo electrónico
               <input
                 type="email"
@@ -180,10 +190,10 @@ function Login({ children }) {
                 onChange={(event) => setEmail(event.target.value)}
                 autoComplete="email"
                 required
-                className="min-h-[44px] w-full rounded-lg border border-[#d9d3df] px-3 py-2.5 text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                className="min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30"
               />
             </label>
-            <label className="grid gap-[7px] text-[0.9rem] font-semibold text-[#40384a]">
+            <label className="grid gap-[7px] text-[0.9rem] font-semibold text-ink">
               Contraseña
               <input
                 type="password"
@@ -193,12 +203,12 @@ function Login({ children }) {
                 autoComplete={registrando ? "new-password" : "current-password"}
                 minLength="6"
                 required
-                className="min-h-[44px] w-full rounded-lg border border-[#d9d3df] px-3 py-2.5 text-[#30283b] focus:border-[#68468e] focus:outline-3 focus:outline-[#68468e]/15"
+                className="min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink focus:border-accent-dark focus:outline-3 focus:outline-accent-dark/30"
               />
             </label>
             <button
               type="submit"
-              className="mt-1 min-h-[46px] cursor-pointer rounded-lg border-0 bg-[#68468e] font-bold text-white transition-colors hover:bg-[#563773]"
+              className="mt-1 min-h-[46px] cursor-pointer rounded border border-magenta bg-magenta px-4 py-2 font-bold tracking-wide text-white uppercase transition-colors hover:border-magenta-dark hover:bg-magenta-dark"
             >
               {registrando ? "Crear cuenta" : "Entrar"}
             </button>
@@ -206,7 +216,7 @@ function Login({ children }) {
           {error && (
             <p
               role="alert"
-              className="mt-4 rounded-lg bg-[#fff0ef] p-3 leading-[1.4] text-[#a12e29]"
+              className="mt-4 rounded-lg bg-red-950/50 p-3 leading-[1.4] text-red-200"
             >
               {error}
             </p>
@@ -214,7 +224,7 @@ function Login({ children }) {
           {authError && (
             <p
               role="alert"
-              className="mt-4 rounded-lg bg-[#fff0ef] p-3 leading-[1.4] text-[#a12e29]"
+              className="mt-4 rounded-lg bg-red-950/50 p-3 leading-[1.4] text-red-200"
             >
               {authError}
             </p>
@@ -225,7 +235,7 @@ function Login({ children }) {
               setRegistrando((actual) => !actual);
               setError("");
             }}
-            className="mt-5 w-full cursor-pointer border-0 bg-transparent p-2 font-semibold text-[#68468e] hover:underline"
+            className="mt-5 w-full cursor-pointer border-0 bg-transparent p-2 font-bold tracking-wide text-ink uppercase hover:text-accent"
           >
             {registrando ? "Ya tengo una cuenta" : "Crear cuenta de visitante"}
           </button>
