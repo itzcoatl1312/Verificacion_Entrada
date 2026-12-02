@@ -56,16 +56,16 @@ export default function Administrador() {
   return (
     <main className="mx-auto w-full max-w-[852px] px-4 py-8">
       <header className="mb-7 border-b border-line pb-4">
-        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Administración</span>
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">Administración</span>
         <h1 className="my-2 text-[26px] text-ink">Panel administrativo</h1>
         <p className="m-0 text-sm text-muted">
           La administración de cuentas y roles se realiza directamente en Firebase.
         </p>
       </header>
 
-      {errorVisible && <div role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{errorVisible}</div>}
+      {errorVisible && <div role="alert" className="mt-4 rounded-lg bg-red-950/50 px-4 py-3 text-sm text-red-200">{errorVisible}</div>}
 
-      <section className="mb-5 rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+      <section className="mb-5 rounded-md border border-line bg-surface p-6 shadow-sm max-[480px]:p-[18px]">
         <h2 className="mb-4 text-lg text-ink">Eventos</h2>
         {cargando && <p className="p-10 text-center text-muted">Cargando eventos...</p>}
         {eventos.map((item) => (
@@ -79,8 +79,8 @@ export default function Administrador() {
                   onClick={() => cambiarEstadoEvento(item, accion.estado)}
                   disabled={actualizandoEvento === item.id}
                   className={accion.estado === "cancelado"
-                    ? "rounded border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-wait"
-                    : "rounded border border-ink bg-white px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-wait"
+                    ? "rounded border border-red-900 bg-red-950/50 px-3 py-2 text-[13px] font-semibold text-red-300 transition hover:bg-red-950/60 disabled:cursor-wait"
+                    : "rounded border border-line bg-surface px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-wait"
                   }
                 >
                   {accion.etiqueta}
@@ -92,7 +92,7 @@ export default function Administrador() {
         {!cargando && eventos.length === 0 && <p className="text-sm text-muted">Todavía no hay eventos registrados.</p>}
       </section>
 
-      <section className="rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+      <section className="rounded-md border border-line bg-surface p-6 shadow-sm max-[480px]:p-[18px]">
         <h2 className="mb-4 text-lg text-ink">Historial de accesos</h2>
         {historial.map((item) => (
           <div key={item.id} className="flex flex-col gap-1 border-b border-line py-2 text-sm text-muted">

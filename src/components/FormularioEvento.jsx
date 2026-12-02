@@ -96,7 +96,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
   }
 
   return (
-    <section className="rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+    <section className="rounded-md border border-line bg-surface p-6 shadow-sm max-[480px]:p-[18px]">
       <form
         onSubmit={(event) => event.preventDefault()}
         className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
@@ -113,7 +113,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={actualizarCampo}
             placeholder="Ej. Concierto de bienvenida"
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -129,7 +129,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             placeholder="Describe brevemente de qué trata el evento..."
             rows="4"
             required
-            className="min-h-[100px] w-full resize-y rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[100px] w-full resize-y rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={actualizarUrlImagen}
             disabled={procesandoImagen || guardando}
             placeholder="https://ejemplo.com/imagen.jpg"
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
           <span className="text-xs text-muted">Puedes pegar una URL o elegir de tu galería. Las imágenes locales se comprimen y guardan como texto en Firestore (máximo 700 KB).</span>
           <input
@@ -154,7 +154,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={seleccionarImagen}
             disabled={procesandoImagen || guardando}
             aria-label="Seleccionar imagen del evento"
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2 text-sm text-ink file:mr-3 file:rounded file:border-0 file:bg-paper file:px-3 file:py-2 file:font-semibold file:text-ink"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink file:mr-3 file:rounded file:border-0 file:bg-paper file:px-3 file:py-2 file:font-semibold file:text-ink"
           />
           {procesandoImagen && <span className="text-xs text-muted">Comprimiendo imagen...</span>}
           {evento.imagen && (
@@ -176,7 +176,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.categoria}
             onChange={actualizarCampo}
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           >
             <option value="">Selecciona una categoría</option>
             {CategoriaEvento.map((categoria) => (
@@ -199,7 +199,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             onChange={actualizarCampo}
             placeholder="Ej. Auditorio Ibero"
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -215,7 +215,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.fecha}
             onChange={actualizarCampo}
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -230,7 +230,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.horaInicio}
             onChange={actualizarCampo}
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -246,7 +246,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.fechaFin}
             onChange={actualizarCampo}
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -261,7 +261,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             value={evento.horaFin}
             onChange={actualizarCampo}
             required
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
           />
         </div>
 
@@ -292,7 +292,7 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
               value={evento.capacidad}
               onChange={actualizarCampo}
               required
-              className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
+              className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark"
             />
           </div>
         )}
@@ -302,21 +302,21 @@ export default function FormularioEvento({ creadoPor, onGuardado }) {
             type="button"
             onClick={() => guardar(false)}
             disabled={guardando || procesandoImagen}
-            className="rounded border border-ink bg-white px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-wait disabled:opacity-60"
+            className="rounded border border-line bg-surface px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-wait disabled:opacity-60"
           >Guardar borrador
           </button>
           <button
             type="button"
             onClick={() => guardar(true)}
             disabled={guardando || procesandoImagen}
-            className="rounded border border-ink bg-ink px-4 py-2.5 font-bold tracking-wide text-white uppercase transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:cursor-wait disabled:opacity-60"
+            className="rounded border border-magenta bg-magenta px-4 py-2.5 font-bold tracking-wide text-white uppercase transition-colors hover:border-magenta-dark hover:bg-magenta-dark disabled:cursor-wait disabled:opacity-60"
           >Publicar evento
           </button>
         </div>
       </form>
 
       {error && (
-        <div role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div role="alert" className="mt-4 rounded-lg bg-red-950/50 px-4 py-3 text-sm text-red-200">
           {error}
         </div>
       )}

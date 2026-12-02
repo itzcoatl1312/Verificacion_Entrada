@@ -4,7 +4,7 @@ export default function CrearEvento({ creadoPor, onGuardado }) {
   return (
     <main className="mx-auto w-full max-w-[852px] px-4 py-8">
       <header className="mb-7 border-b border-line pb-4">
-        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">
           Administración
         </span>
         <h1 className="my-2 text-[26px] text-ink">

@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #171717;
-  --color-muted: #625e57;
-  --color-paper: #faf9f6;
-  --color-line: #e6e2d9;
-  --color-accent: #d9a51f;
-  --color-accent-dark: #8a6400;
+  --color-ink: #f4eff7;
+  --color-muted: #b6adbd;
+  --color-paper: #0b080e;
+  --color-surface: #17121c;
+  --color-surface-raised: #21182a;
+  --color-line: #392d43;
+  --color-accent: #f0b52a;
+  --color-accent-dark: #d19614;
+  --color-accent-ink: #1b1012;
+  --color-magenta: #e53280;
+  --color-magenta-dark: #bd1b63;
+  --color-purple: #713c9f;
   --font-sans: Arial, "Segoe UI", sans-serif;
   --font-display: Impact, "Arial Narrow", "Segoe UI", sans-serif;
 }
@@ -18,6 +24,7 @@
 
   body {
     @apply m-0 min-h-screen min-w-[320px] bg-paper font-sans text-ink antialiased;
+    color-scheme: dark;
   }
 
   button {
@@ -39,6 +46,6 @@
   }
 
   ::selection {
-    @apply bg-accent text-ink;
+    @apply bg-accent text-accent-ink;
   }
 }

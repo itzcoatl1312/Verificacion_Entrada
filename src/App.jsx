@@ -9,7 +9,7 @@ import Visitante from "./pages/Visitante";
 import MisBoletos from "./pages/MisBoletos";
 import Validador from "./pages/Validador";
 import Login from "./pages/Login";
-import logo from "./assets/Guerreros_ Música, Boletos y Ritmo.png";
+import logo from "./assets/WhatsApp Image 2026-12-01 at 8.42.58 PM.jpeg";
 
 const opcionesPorRol = {
   administrador: [
@@ -49,8 +49,8 @@ function App() {
 
   return (
     <Login>
-      <div className="min-h-screen bg-paper text-left text-ink">
-        <header className="mx-auto flex w-full max-w-[1072px] flex-col items-start justify-between gap-4 border-b border-line bg-white px-4 py-4 sm:flex-row sm:items-center">
+      <div className="min-h-screen bg-gradient-to-b from-purple/15 via-paper to-paper text-left text-ink">
+        <header className="mx-auto flex w-full max-w-[1072px] flex-col items-start justify-between gap-4 border-b border-magenta/30 bg-surface px-4 py-4 sm:flex-row sm:items-center">
           <div className="flex items-center">
             <button
               type="button"
@@ -58,9 +58,9 @@ function App() {
               className="inline-flex border-0 bg-transparent p-0 text-ink"
             >
               <img
-                className="block h-[72px] w-[184px] object-cover object-[center_38%]"
+                className="block h-[72px] w-[184px] object-cover object-[center_38%] mix-blend-screen"
                 src={logo}
-                alt="Warriors, boletos para conciertos"
+                alt="PulsePass, acceso a conciertos y eventos"
               />
             </button>
           </div>
@@ -74,7 +74,7 @@ function App() {
         </header>
 
         {errorSesion && (
-          <p role="alert" className="mx-auto my-4 w-[calc(100%-2rem)] max-w-[1040px] text-red-800">
+          <p role="alert" className="mx-auto my-4 w-[calc(100%-2rem)] max-w-[1040px] text-red-200">
             {errorSesion}
           </p>
         )}

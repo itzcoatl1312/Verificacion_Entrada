@@ -26,8 +26,8 @@ export default function EventCard({
   const cancelado = evento.estado === "cancelado";
 
   return (
-    <article className="flex h-full flex-col bg-white text-left text-ink">
-      <div className="flex h-[130px] items-center justify-center overflow-hidden border-b border-line bg-gradient-to-br from-accent/20 to-paper text-sm font-semibold tracking-wide text-ink">
+    <article className="flex h-full flex-col bg-surface text-left text-ink">
+      <div className="flex h-[130px] items-center justify-center overflow-hidden border-b border-line bg-gradient-to-br from-magenta/20 to-purple/30 text-sm font-semibold tracking-wide text-ink">
         {evento.imagen ? (
           <img
             src={evento.imagen}
@@ -46,7 +46,7 @@ export default function EventCard({
             {evento.categoria || "General"}
           </span>
           <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-            cancelado ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"
+            cancelado ? "bg-red-950/60 text-red-200" : "bg-green-950/50 text-green-200"
           }`}>
             {estados[evento.estado] || evento.estado}
           </span>
@@ -93,8 +93,8 @@ export default function EventCard({
                 onClick={() => onCambiarEstado?.(evento, accion.estado)}
                 disabled={estadoCambiando}
                 className={accion.estado === "cancelado"
-                  ? "w-full rounded border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-wait"
-                  : "rounded border border-ink bg-white px-4 py-2 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper"}
+                  ? "w-full rounded border border-red-900 bg-red-950/50 px-3 py-2 text-[13px] font-semibold text-red-300 transition hover:bg-red-950/60 disabled:cursor-wait"
+                  : "rounded border border-line bg-surface px-4 py-2 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper"}
               >
                 {estadoCambiando ? "Actualizando..." : accion.etiqueta}
               </button>

@@ -110,13 +110,13 @@ export default function Validador() {
   return (
     <main className="mx-auto w-full max-w-[852px] px-4 py-8">
       <header className="mb-7 border-b border-line pb-4">
-        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">Control de acceso</span>
+        <span className="mb-2 inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">Control de acceso</span>
         <h1 className="my-2 text-[26px] text-ink">Validar código QR</h1>
         <p className="m-0 text-sm text-muted">
           Abre la cámara para escanear el boleto o ingresa el código manualmente.
         </p>
       </header>
-      <section className="grid gap-4 rounded-md border border-line bg-white p-6 shadow-sm max-[480px]:p-[18px]">
+      <section className="grid gap-4 rounded-md border border-line bg-surface p-6 shadow-sm max-[480px]:p-[18px]">
         <div className="grid gap-1.5">
           <label className="mb-1.5 block text-[13px] font-semibold text-ink" htmlFor="eventoValidacion">Evento a validar</label>
           <select
@@ -124,7 +124,7 @@ export default function Validador() {
             value={eventoIdSeleccionado}
             onChange={(event) => setEventoId(event.target.value)}
             disabled={cargandoEventos || eventosActivos.length === 0}
-            className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
+            className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
             required
           >
             <option value="">
@@ -135,7 +135,7 @@ export default function Validador() {
             ))}
           </select>
         </div>
-        {errorEventos && <div role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-red-800">{errorEventos}</div>}
+        {errorEventos && <div role="alert" className="rounded-lg bg-red-950/50 px-4 py-3 text-red-200">{errorEventos}</div>}
         {!cargandoEventos && eventosActivos.length === 0 && (
           <p className="p-10 text-center text-muted">No hay eventos activos para validar.</p>
         )}
@@ -144,7 +144,7 @@ export default function Validador() {
             type="button"
             onClick={escaneando ? detenerEscaneo : iniciarEscaneo}
             disabled={validando || !eventoIdSeleccionado}
-            className="rounded border border-ink bg-ink px-4 py-2.5 font-bold tracking-wide text-white uppercase transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded border border-magenta bg-magenta px-4 py-2.5 font-bold tracking-wide text-white uppercase transition-colors hover:border-magenta-dark hover:bg-magenta-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             {escaneando ? "Detener cámara" : "Validar con cámara"}
           </button>
@@ -158,7 +158,7 @@ export default function Validador() {
           {!escaneando && <p className="absolute m-0 p-5 text-center text-muted">La vista de cámara aparecerá aquí.</p>}
         </div>
 
-        {errorCamara && <div role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-red-800">{errorCamara}</div>}
+        {errorCamara && <div role="alert" className="rounded-lg bg-red-950/50 px-4 py-3 text-red-200">{errorCamara}</div>}
 
         <form onSubmit={validarManual} className="mt-2 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div className="grid gap-1.5 sm:col-span-2">
@@ -169,14 +169,14 @@ export default function Validador() {
               onChange={(event) => setCodigo(event.target.value)}
               required
               disabled={!eventoIdSeleccionado}
-              className="min-h-[42px] w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
+              className="min-h-[42px] w-full rounded border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent-dark focus:outline-2 focus:outline-accent-dark disabled:cursor-not-allowed disabled:bg-paper"
             />
           </div>
           <div className="flex flex-wrap gap-2.5 sm:col-span-2">
             <button
               type="submit"
               disabled={validando || escaneando || !eventoIdSeleccionado}
-              className="rounded border border-ink bg-white px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded border border-line bg-surface px-4 py-2.5 font-bold tracking-wide text-ink uppercase transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
             >
               {validando ? "Validando..." : "Validar código manual"}
             </button>

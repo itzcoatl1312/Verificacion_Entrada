@@ -34,7 +34,7 @@ export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
     <main className="mx-auto w-full max-w-[1072px] px-4 py-8">
       <header className="mb-7 flex flex-col items-start justify-between gap-5 border-b border-line pb-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">
+          <span className="inline-block rounded-sm bg-accent px-2 py-1 text-[11px] font-bold tracking-wider text-accent-ink uppercase">
             Agenda Ibero
           </span>
           <h1 className="my-2 text-[26px] text-ink">
@@ -52,14 +52,14 @@ export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
             void recargar();
           }}
           disabled={cargando}
-          className="w-full rounded border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+          className="w-full rounded border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
           {cargando ? "Actualizando..." : "Actualizar catálogo"}
         </button>
       </header>
 
       {(error || errorOperacion) && (
-        <div role="alert" className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-red-800">
+        <div role="alert" className="mb-5 rounded-lg bg-red-950/50 px-4 py-3 text-red-200">
           {errorOperacion || error}
         </div>
       )}
@@ -71,7 +71,7 @@ export default function Catalogo({ refreshToken = 0, puedeCancelar = false }) {
       ) : eventos.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {eventos.map((evento) => (
-            <div key={evento.id} className="group overflow-hidden rounded-md border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+            <div key={evento.id} className="group overflow-hidden rounded-md border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
               <EventCard
                 evento={evento}
                 mostrarAcciones={puedeCancelar}
