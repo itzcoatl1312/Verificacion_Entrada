@@ -2,7 +2,7 @@
 
 ## 1. Objetivo del prototipo
 
-Mostrar visualmente el funcionamiento de la plataforma de gestión y validación de accesos mediante códigos QR. El prototipo debe permitir recorrer el proceso desde la publicación de un evento y la reserva de un boleto hasta la respuesta que recibe el personal validador.
+Mostrar visualmente el funcionamiento de la plataforma de gestión y validación de accesos mediante códigos QR. El prototipo debe permitir recorrer el proceso desde la publicación de un evento y la reserva de un boleto hasta la respuesta que recibe el personal validador. 
 
 ## 2. Pantallas principales
 
