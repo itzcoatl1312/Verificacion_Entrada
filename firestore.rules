@@ -54,10 +54,17 @@ service cloud.firestore {
       allow update: if esAdmin()
         || (usuarioActivo()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boletosEmitidos', 'ultimaReservaId'])
-          && request.resource.data.boletosEmitidos == resource.data.get('boletosEmitidos', 0) + 1
+          && resource.data.boletosEmitidos is int
+          && resource.data.boletosEmitidos >= 0
+          && request.resource.data.boletosEmitidos == resource.data.boletosEmitidos + 1
           && request.resource.data.estado in ['publicado', 'activo']
-          && (!resource.data.capacidadLimitada
-            || request.resource.data.boletosEmitidos <= resource.data.capacidad)
+          && (
+            (resource.data.get('capacidad', null) == null
+              && !resource.data.get('capacidadLimitada', false))
+            || (resource.data.get('capacidad', null) is int
+              && resource.data.boletosEmitidos is int
+              && request.resource.data.boletosEmitidos <= resource.data.capacidad)
+          )
           && !exists(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid))
           && existsAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid))
           && getAfter(/databases/$(database)/documents/reservas/$(eventoId + '_' + request.auth.uid)).data.eventoId == eventoId
@@ -87,7 +94,10 @@ service cloud.firestore {
     match /boletos/{boletoId} {
       allow read: if esAdmin()
         || esValidador()
-        || (autenticado() && resource.data.usuarioId == request.auth.uid);
+        || (autenticado()
+          && resource.data.usuarioId == request.auth.uid
+          && exists(/databases/$(database)/documents/eventos/$(resource.data.eventoId))
+          && get(/databases/$(database)/documents/eventos/$(resource.data.eventoId)).data.estado == 'activo');
       allow create: if usuarioActivo()
         && request.resource.data.usuarioId == request.auth.uid
         && request.resource.data.estado == 'vigente'

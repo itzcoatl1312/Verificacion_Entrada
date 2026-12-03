@@ -1,32 +1,88 @@
 ﻿import { useEffect, useState } from "react";
-import { cargarEventosDisponibles } from "../services/eventos";
-import { crearBoleto } from "../services/boletos";
+import { escucharEventosPublicos } from "../services/eventos";
+import { crearBoleto, escucharReservasUsuario } from "../services/boletos";
 import { useAuth } from "../hooks/useAuth";
+
+function aforoCompleto(evento) {
+  const capacidadDefinida =
+    evento.capacidadLimitada === true ||
+    (evento.capacidad !== null && evento.capacidad !== undefined);
+  return (
+    capacidadDefinida &&
+    Number(evento.boletosEmitidos || 0) >= Number(evento.capacidad)
+  );
+}
+
+function contadorBoletosValido(evento) {
+  return Number.isInteger(evento.boletosEmitidos) && evento.boletosEmitidos >= 0;
+}
 
 export default function Visitante() {
   const { user, profile } = useAuth();
   const [eventos, setEventos] = useState([]);
+  const [reservasUsuario, setReservasUsuario] = useState({
+    usuarioId: "",
+    eventos: new Set(),
+  });
   const [reservando, setReservando] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let vigente = true;
-    cargarEventosDisponibles()
-      .then((lista) => {
-        if (vigente) setEventos(lista);
-      })
-      .catch((errorCarga) => {
+    const dejarDeEscuchar = escucharEventosPublicos(
+      (lista) => {
+        if (vigente) {
+          setEventos(
+            lista.filter((evento) => ["activo", "publicado"].includes(evento.estado)),
+          );
+        }
+      },
+      (errorCarga) => {
         if (vigente) setError(errorCarga.message);
-      });
+      },
+    );
     return () => {
       vigente = false;
+      dejarDeEscuchar();
     };
   }, []);
+
+  useEffect(() => {
+    if (!user?.uid) return;
+
+    let vigente = true;
+    const dejarDeEscuchar = escucharReservasUsuario(
+      user.uid,
+      (reservas) => {
+        if (vigente) {
+          setReservasUsuario({
+            usuarioId: user.uid,
+            eventos: new Set(reservas.map((reserva) => reserva.eventoId)),
+          });
+        }
+      },
+      (errorCarga) => {
+        if (vigente) setError(errorCarga.message);
+      },
+    );
+
+    return () => {
+      vigente = false;
+      dejarDeEscuchar();
+    };
+  }, [user?.uid]);
+
+  const eventosReservados =
+    reservasUsuario.usuarioId === user?.uid ? reservasUsuario.eventos : new Set();
 
   async function reservar(evento) {
     if (!user?.uid) {
       setError("Inicia sesión como visitante para reservar.");
+      return;
+    }
+    if (eventosReservados.has(evento.id)) {
+      setError("Ya reservaste un boleto para este evento.");
       return;
     }
     setReservando(evento.id);
@@ -34,6 +90,12 @@ export default function Visitante() {
     setMensaje("");
     try {
       await crearBoleto({ evento, usuarioId: user.uid });
+      setReservasUsuario((reservas) => ({
+        usuarioId: user.uid,
+        eventos: new Set(
+          reservas.usuarioId === user.uid ? reservas.eventos : [],
+        ).add(evento.id),
+      }));
       setMensaje(`Boleto generado para "${evento.nombre}". Consulta Mis boletos.`);
     } catch (errorReserva) {
       setError(errorReserva.message);
@@ -105,11 +167,39 @@ export default function Visitante() {
               <button
                 type="button"
                 onClick={() => reservar(evento)}
-                disabled={reservando === evento.id}
+                disabled={
+                  reservando === evento.id ||
+                  eventosReservados.has(evento.id) ||
+                  !contadorBoletosValido(evento) ||
+                  aforoCompleto(evento)
+                }
                 className="mt-4 w-full cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {reservando === evento.id ? "Generando..." : "Reservar boleto"}
+                {reservando === evento.id
+                  ? "Generando..."
+                  : eventosReservados.has(evento.id)
+                    ? "Ya reservaste este evento"
+                    : aforoCompleto(evento)
+                      ? "Aforo completo"
+                      : contadorBoletosValido(evento)
+                        ? "Reservar boleto"
+                        : "Reservas no disponibles"}
               </button>
+              {aforoCompleto(evento) && (
+                <p className="mt-2 text-center text-xs font-medium text-[#a12e29]">
+                  Ya no hay lugares disponibles para este evento.
+                </p>
+              )}
+              {!contadorBoletosValido(evento) && (
+                <p className="mt-2 text-center text-xs font-medium text-[#a12e29]">
+                  El administrador debe inicializar el control de boletos.
+                </p>
+              )}
+              {eventosReservados.has(evento.id) && (
+                <p className="mt-2 text-center text-xs font-medium text-[#716b78]">
+                  Solo se permite un boleto por visitante para cada evento.
+                </p>
+              )}
             </div>
           </article>
         ))}

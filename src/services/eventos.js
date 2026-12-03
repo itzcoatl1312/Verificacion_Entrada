@@ -21,6 +21,7 @@ function obtenerEventosRef() {
 export async function guardarEvento(evento) {
   const documento = await addDoc(obtenerEventosRef(), {
     ...evento,
+    boletosEmitidos: 0,
     estado: evento.estado || "activo",
     creadoEn: serverTimestamp(),
   });
