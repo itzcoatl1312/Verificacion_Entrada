@@ -1,6 +1,5 @@
 import {
   collection,
-  getDocs,
   doc,
   onSnapshot,
   query,
@@ -20,25 +19,29 @@ function crearToken() {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export async function cargarBoletosUsuario(usuarioId) {
-  if (!usuarioId) throw new Error("Inicia sesión para consultar tus boletos.");
-  const consulta = query(obtenerBoletosRef(), where("usuarioId", "==", usuarioId));
-  const snapshot = await getDocs(consulta);
-  return snapshot.docs.map((documento) => ({
-    id: documento.id,
-    ...documento.data(),
-  }));
+export function escucharBoletoUsuario(boletoId, alCambiar, alError) {
+  if (!boletoId) throw new Error("El boleto no tiene un identificador válido.");
+  if (!db) throw new Error("Firebase no está configurado.");
+  return onSnapshot(
+    doc(obtenerBoletosRef(), boletoId),
+    (snapshot) =>
+      alCambiar(
+        snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null,
+      ),
+    alError,
+  );
 }
 
-export function escucharBoletosUsuario(usuarioId, alCambiar, alError) {
-  if (!usuarioId) throw new Error("Inicia sesión para consultar tus boletos.");
-  const consulta = query(obtenerBoletosRef(), where("usuarioId", "==", usuarioId));
+export function escucharReservasUsuario(usuarioId, alCambiar, alError) {
+  if (!db) throw new Error("Firebase no está configurado.");
+  if (!usuarioId) throw new Error("Inicia sesión para consultar tus reservas.");
+  const consulta = query(
+    collection(db, "reservas"),
+    where("usuarioId", "==", usuarioId),
+  );
   return onSnapshot(
     consulta,
-    (snapshot) => alCambiar(snapshot.docs.map((documento) => ({
-      id: documento.id,
-      ...documento.data(),
-    }))),
+    (snapshot) => alCambiar(snapshot.docs.map((documento) => documento.data())),
     alError,
   );
 }
@@ -49,23 +52,41 @@ export async function crearBoleto({ evento, usuarioId }) {
 
   return runTransaction(db, async (transaction) => {
     const eventoRef = doc(db, "eventos", evento.id);
+    const reservaRef = doc(db, "reservas", `${evento.id}_${usuarioId}`);
     const eventoSnap = await transaction.get(eventoRef);
     if (!eventoSnap.exists()) throw new Error("El evento ya no existe.");
+
+    const reservaSnap = await transaction.get(reservaRef);
+    if (reservaSnap.exists()) {
+      throw new Error("Ya reservaste un boleto para este evento.");
+    }
 
     const datosEvento = eventoSnap.data();
     if (!["activo", "publicado"].includes(datosEvento.estado)) {
       throw new Error("El evento no está disponible para reservar.");
     }
 
-    const boletosEmitidos = Number(datosEvento.boletosEmitidos || 0);
-    if (datosEvento.capacidadLimitada) {
-      if (boletosEmitidos >= Number(datosEvento.capacidad)) {
+    const boletosEmitidos = datosEvento.boletosEmitidos;
+    if (!Number.isInteger(boletosEmitidos) || boletosEmitidos < 0) {
+      throw new Error(
+        "El control de boletos de este evento no está inicializado. Contacta al administrador.",
+      );
+    }
+
+    const capacidadDefinida =
+      datosEvento.capacidadLimitada === true ||
+      (datosEvento.capacidad !== null && datosEvento.capacidad !== undefined);
+    if (capacidadDefinida) {
+      const capacidad = Number(datosEvento.capacidad);
+      if (!Number.isInteger(capacidad) || capacidad < 1) {
+        throw new Error("La capacidad configurada para el evento no es válida.");
+      }
+      if (boletosEmitidos >= capacidad) {
         throw new Error("El evento ya alcanzó su capacidad.");
       }
     }
 
     const boletoRef = doc(collection(db, "boletos"));
-    const reservaRef = doc(db, "reservas", `${evento.id}_${usuarioId}`);
     const token = crearToken();
     const nuevoConteo = boletosEmitidos + 1;
 
