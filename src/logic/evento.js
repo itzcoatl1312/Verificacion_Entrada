@@ -63,6 +63,8 @@ function validarCapacidad(capacidadLimitada, capacidad) {
   return Number.isInteger(n) && n > 0? null: "La capacidad debe ser un número entero mayor a 0";
 }
 
+function agregarCapacidad(){
+}
 // Devuelve { valido, errores }.
 export function validarEvento(evento) {
   const errores = [
