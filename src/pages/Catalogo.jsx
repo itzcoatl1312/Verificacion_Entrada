@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
-import { cancelarEvento, cargarEvento } from "../services/eventos";
+import {
+  activarEvento,
+  cancelarEvento,
+  cargarEvento,
+} from "../services/eventos";
 import { useAuth } from "../hooks/useAuth";
 
 const estadosVisibles = ["activo", "cancelado", "publicado"];
@@ -49,7 +53,7 @@ export default function Catalogo({ refreshToken = 0 }) {
   const [eventos, setEventos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [cancelando, setCancelando] = useState("");
+  const [accionando, setAccionando] = useState(null);
   const [actualizar, setActualizar] = useState(0);
 
   useEffect(() => {
@@ -76,19 +80,31 @@ export default function Catalogo({ refreshToken = 0 }) {
     };
   }, [refreshToken, actualizar]);
 
-  async function manejarCancelacion(evento) {
-    if (!window.confirm(`¿Cancelar "${evento.nombre}"?`)) return;
+  async function manejarCambioEstado(evento, accion) {
+    if (
+      accion === "cancelar" &&
+      !window.confirm(`¿Cancelar "${evento.nombre}"?`)
+    ) {
+      return;
+    }
 
-    setCancelando(evento.id);
+    setAccionando({ eventoId: evento.id, accion });
     setError("");
     setCargando(true);
     try {
-      await cancelarEvento(evento.id);
+      if (accion === "activar") {
+        await activarEvento(evento.id);
+      } else {
+        await cancelarEvento(evento.id);
+      }
       setActualizar((valor) => valor + 1);
-    } catch (errorCancelacion) {
-      setError(errorCancelacion.message || "No fue posible cancelar el evento.");
+    } catch (errorCambioEstado) {
+      setError(
+        errorCambioEstado.message ||
+          `No fue posible ${accion === "activar" ? "activar" : "cancelar"} el evento.`,
+      );
     } finally {
-      setCancelando("");
+      setAccionando(null);
     }
   }
 
@@ -155,8 +171,12 @@ export default function Catalogo({ refreshToken = 0 }) {
               <EventCard
                 evento={evento}
                 mostrarAcciones={role === "administrador" && !mostrandoEjemplo}
-                cancelando={cancelando === evento.id}
-                onCancelar={() => manejarCancelacion(evento)}
+                accionando={accionando?.eventoId === evento.id}
+                accionActual={
+                  accionando?.eventoId === evento.id ? accionando.accion : ""
+                }
+                onActivar={() => manejarCambioEstado(evento, "activar")}
+                onCancelar={() => manejarCambioEstado(evento, "cancelar")}
               />
             </div>
           ))}

@@ -11,8 +11,10 @@ function fechaLegible(fecha) {
 
 export default function EventCard({
   evento,
+  onActivar,
   onCancelar,
-  cancelando = false,
+  accionando = false,
+  accionActual = "",
   mostrarAcciones = false,
 }) {
   const cancelado = evento.estado === "cancelado";
@@ -95,14 +97,30 @@ export default function EventCard({
         </div>
 
         {mostrarAcciones && !cancelado && (
-          <button
-            type="button"
-            onClick={onCancelar}
-            disabled={cancelando}
-            className="mt-4 w-full cursor-pointer rounded-lg border border-[#f5c2c0] bg-[#fff5f5] px-4 py-2 text-sm font-semibold text-[#a12e29] transition-colors hover:bg-[#ffe8e7] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {cancelando ? "Cancelando..." : "Cancelar evento"}
-          </button>
+          <div className="mt-4 flex flex-col gap-2">
+            {evento.estado === "publicado" && (
+              <button
+                type="button"
+                onClick={onActivar}
+                disabled={accionando}
+                className="w-full cursor-pointer rounded-lg border-0 bg-[#1f1a2b] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#3a2d54] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {accionando && accionActual === "activar"
+                  ? "Activando..."
+                  : "Activar evento"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onCancelar}
+              disabled={accionando}
+              className="w-full cursor-pointer rounded-lg border border-[#f5c2c0] bg-[#fff5f5] px-4 py-2 text-sm font-semibold text-[#a12e29] transition-colors hover:bg-[#ffe8e7] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {accionando && accionActual === "cancelar"
+                ? "Cancelando..."
+                : "Cancelar evento"}
+            </button>
+          </div>
         )}
       </div>
     </article>
