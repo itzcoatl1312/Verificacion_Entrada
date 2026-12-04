@@ -1,4 +1,4 @@
-# Patito — gestión y validación de accesos mediante códigos QR
+# Qubi — Acceso a conciertos y eventos
 
 ## 1. Descripción del proyecto
 

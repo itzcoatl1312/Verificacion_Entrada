@@ -4,27 +4,15 @@
 
 | Rol | Descripción | Responsabilidades principales |
 |---|---|---|
-<<<<<<< Updated upstream
 | Administrador | Gestiona los eventos de la plataforma. | Crear, editar, publicar, activar, finalizar y cancelar eventos. |
-| Validador | Realiza la validación en el punto de acceso. | Consultar eventos activos y validar los códigos QR de acceso. |
-=======
-| Administrador | Gestiona la plataforma. | Crear, editar,publicar y cancelar eventos.|
 | Validador | Realiza la validación en el punto de acceso. | Consultar los eventos, activar eventos y validar los codigos Qr de acceso|
->>>>>>> Stashed changes
 | Visitante | Persona que solicita ingresar. | Consultar el catálogo de eventos, revisar sus detalles, registrarse y obtener sus boletos QR para presentarlos en el acceso. |
 
 ## 2. Requerimientos funcionales
 
 - **RF-01. Autenticación:** El sistema debe permitir que el personal autorizado inicie sesión.
-<<<<<<< Updated upstream
 - **RF-02. Cuentas y roles:** Las cuentas se crean en Firebase Authentication y los perfiles y roles se configuran directamente en Firestore; la aplicación no administra usuarios ni asigna roles.
 - **RF-03. Gestión de eventos:** El administrador debe poder crear, consultar y editar eventos.
-=======
-- **RF-02. Gestión de eventos:** El administrador debe poder crear, consultar y editar eventos.
->>>>>>> Stashed changes
-
-- **RF-03. Publicacion de Eventos:** El administrador debe poder guardar eventos como borradores o publicarlos para que sean visibles en el catalogo publico
-
 - **RF-04. Catalogo de eventos** El sistema debe mostrar los eventos publicados y permitir a los visitantes consultar su información
 
 - **RF-05 Activacion de eventos** El administrador debe poder activar un evento que tenga asignado, habilitando la validacion de Codigos Qr

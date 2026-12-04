@@ -1,4 +1,4 @@
-# Patito
+# Qubi - Acceso a conciertos y eventos
 
 Aplicación React y Firebase para publicar eventos, reservar boletos con códigos QR y validar accesos.
 
@@ -15,20 +15,20 @@ Usa únicamente `.env` para la configuración local y no compartas ni subas sus 
 
 La aplicación permite registrar cuentas de visitante. En Firebase Console, los documentos `usuarios/{UID}` se usan para activar cuentas y asignar manualmente los roles `administrador` o `validador`; el panel no administra usuarios ni puede asignar roles.
 
-## Publicar reglas y reservas seguras
+## Reservas, activación automática y despliegue
 
-Las reglas de Firestore e índices están en `firestore.rules` y `firestore.indexes.json`. Las imágenes elegidas desde el dispositivo se comprimen en el navegador y se guardan como una cadena Data URL en el campo `imagen` del evento, limitada a 700 KB para mantenerse dentro del límite de tamaño de documento de Firestore. También puedes usar una URL de imagen existente. No se utiliza Firebase Storage. La Callable Function `reservarBoleto` valida el perfil, el estado del evento, la capacidad y las reservas duplicadas dentro de una transacción. Las escrituras de boletos y su contador se hacen en el servidor.
+Las reservas se crean con una transacción de Firestore que valida el estado, la capacidad y las reservas duplicadas. Los visitantes pueden reservar mientras el evento está publicado; el QR se muestra cuando el administrador lo activa o cuando la función programada lo activa al llegar su fecha y hora de inicio. Hasta entonces, la reserva queda guardada y el QR permanece oculto; las reglas de Firestore impiden que el visitante lea el boleto antes de que el evento esté activo.
 
-Los eventos ya existentes deben tener el campo numérico `boletosEmitidos` antes de recibir nuevas reservas. Inicialízalo con el número actual de boletos emitidos para ese evento (usa `0` si no tiene ninguno); los eventos nuevos ya incluyen el campo.
+`functions/` contiene `activarEventosProgramados`, que revisa cada minuto los eventos publicados y activa los que ya llegaron a su fecha y hora de inicio, usando la zona horaria `America/Mexico_City`. Los eventos existentes deben tener el campo numérico `boletosEmitidos` inicializado con la cantidad de boletos ya emitidos; los eventos nuevos comienzan en `0`.
 
-Instala las dependencias de Functions y despliega las reglas, índices y funciones al proyecto de Firebase correspondiente:
+Instala las dependencias de Functions y despliega las reglas y la función al proyecto de Firebase correspondiente:
 
 ```powershell
 npm --prefix functions install
-firebase deploy --only firestore:rules,firestore:indexes,functions
+firebase deploy --only firestore:rules,functions
 ```
 
-La aplicación y la función usan la región `us-central1`. Configura el proyecto correcto en Firebase CLI antes de desplegar; las funciones de Firebase pueden requerir el plan Blaze.
+Configura el proyecto correcto en Firebase CLI antes de desplegar. La función usa la región `us-central1`; las funciones programadas requieren un proyecto de Firebase con facturación habilitada (plan Blaze).
 
 ## Verificación
 

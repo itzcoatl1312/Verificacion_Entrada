@@ -1,49 +1,69 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { escucharBoletosUsuario } from "../services/boletos";
+import { escucharBoletoUsuario, escucharReservasUsuario } from "../services/boletos";
 import { escucharEventosPublicos } from "../services/eventos";
 import { useAuth } from "../hooks/useAuth";
 
 export default function MisBoletos() {
   const { user } = useAuth();
-  const [boletos, setBoletos] = useState([]);
-  const [eventos, setEventos] = useState([]);
-  const [error, setError] = useState("");
+  const [datosUsuario, setDatosUsuario] = useState({
+    usuarioId: "",
+    reservas: [],
+    eventos: [],
+    error: "",
+    cargando: true,
+  });
+  const [boletosPorUsuario, setBoletosPorUsuario] = useState({
+    usuarioId: "",
+    lista: [],
+  });
   const [verAnteriores, setVerAnteriores] = useState(false);
   const [boletoSeleccionadoId, setBoletoSeleccionadoId] = useState(null);
-  const [cargando, setCargando] = useState(true);
+
+  const datosActuales =
+    datosUsuario.usuarioId === user?.uid
+      ? datosUsuario
+      : { reservas: [], eventos: [], error: "", cargando: Boolean(user?.uid) };
+  const { reservas, eventos, error, cargando } = datosActuales;
 
   useEffect(() => {
-    if (!user?.uid) {
-      setBoletos([]);
-      setEventos([]);
-      setCargando(false);
-      return;
-    }
+    if (!user?.uid) return;
 
     let vigente = true;
-    let boletosListos = false;
+    let reservasListas = false;
     let eventosListos = false;
-    setError("");
-    setCargando(true);
+    let reservasActuales = [];
+    let eventosActuales = [];
 
-    const actualizarCarga = () => {
-      if (boletosListos && eventosListos) setCargando(false);
+    const actualizarDatos = () => {
+      if (!vigente) return;
+      setDatosUsuario({
+        usuarioId: user.uid,
+        reservas: reservasActuales,
+        eventos: eventosActuales,
+        error: "",
+        cargando: !(reservasListas && eventosListos),
+      });
     };
 
     const manejarError = (errorCarga) => {
       if (!vigente) return;
-      setError(errorCarga.message);
-      setCargando(false);
+      setDatosUsuario({
+        usuarioId: user.uid,
+        reservas: reservasActuales,
+        eventos: eventosActuales,
+        error: errorCarga.message,
+        cargando: false,
+      });
     };
 
-    const dejarDeEscucharBoletos = escucharBoletosUsuario(
+    const dejarDeEscucharReservas = escucharReservasUsuario(
       user.uid,
       (lista) => {
         if (!vigente) return;
-        setBoletos(lista);
-        boletosListos = true;
-        actualizarCarga();
+        reservasActuales = lista;
+        reservasListas = true;
+        actualizarDatos();
       },
       manejarError,
     );
@@ -51,19 +71,64 @@ export default function MisBoletos() {
     const dejarDeEscucharEventos = escucharEventosPublicos(
       (lista) => {
         if (!vigente) return;
-        setEventos(lista);
+        eventosActuales = lista;
         eventosListos = true;
-        actualizarCarga();
+        actualizarDatos();
       },
       manejarError,
     );
 
     return () => {
       vigente = false;
-      dejarDeEscucharBoletos();
+      dejarDeEscucharReservas();
       dejarDeEscucharEventos();
     };
   }, [user?.uid]);
+
+  const estadosEventos = new Map(eventos.map((evento) => [evento.id, evento.estado]));
+  const boletosActivosKey = reservas
+    .filter((reserva) => estadosEventos.get(reserva.eventoId) === "activo")
+    .map((reserva) => reserva.boletoId)
+    .filter(Boolean)
+    .sort()
+    .join("|");
+
+  useEffect(() => {
+    if (!user?.uid) return;
+
+    const dejarDeEscuchar = boletosActivosKey
+      ? boletosActivosKey.split("|").map((boletoId) =>
+          escucharBoletoUsuario(
+            boletoId,
+            (boleto) => {
+              setBoletosPorUsuario((actual) => {
+                const lista =
+                  actual.usuarioId === user.uid ? actual.lista : [];
+                return {
+                  usuarioId: user.uid,
+                  lista: [
+                    ...lista.filter((item) => item.id !== boletoId),
+                    ...(boleto ? [boleto] : []),
+                  ],
+                };
+              });
+            },
+            (errorCarga) =>
+              setDatosUsuario((actual) => ({
+                usuarioId: user.uid,
+                reservas:
+                  actual.usuarioId === user.uid ? actual.reservas : [],
+                eventos:
+                  actual.usuarioId === user.uid ? actual.eventos : [],
+                error: errorCarga.message,
+                cargando: false,
+              })),
+          ),
+        )
+      : [];
+
+    return () => dejarDeEscuchar.forEach((dejarDeEscucharBoleto) => dejarDeEscucharBoleto());
+  }, [user?.uid, boletosActivosKey]);
 
   useEffect(() => {
     if (!boletoSeleccionadoId) return;
@@ -78,15 +143,28 @@ export default function MisBoletos() {
     return () => window.removeEventListener("keydown", manejarTecla);
   }, [boletoSeleccionadoId]);
 
-  const estadosEventos = new Map(eventos.map((evento) => [evento.id, evento.estado]));
+  const boletos =
+    boletosPorUsuario.usuarioId === user?.uid ? boletosPorUsuario.lista : [];
   const boletosVisibles = boletos.filter(
     (boleto) =>
       boleto.estado === "vigente" &&
       estadosEventos.has(boleto.eventoId) &&
-      estadosEventos.get(boleto.eventoId) !== "cancelado",
+      estadosEventos.get(boleto.eventoId) === "activo",
   );
+  const nombresEventos = new Map(eventos.map((evento) => [evento.id, evento.nombre]));
+  const reservasPendientes = reservas
+    .filter((reserva) => estadosEventos.get(reserva.eventoId) === "publicado")
+    .map((reserva) => ({
+      id: reserva.boletoId,
+      eventoNombre: nombresEventos.get(reserva.eventoId) || "Evento",
+    }));
   const boletosAnteriores = boletos.filter((b) => b.estado !== "vigente");
-  const boletoAmpliado = boletos.find((b) => b.id === boletoSeleccionadoId) || null;
+  const boletoAmpliado =
+    boletos.find(
+      (boleto) =>
+        boleto.id === boletoSeleccionadoId &&
+        estadosEventos.get(boleto.eventoId) === "activo",
+    ) || null;
 
   return (
     <main className="mx-auto max-w-[1040px] px-4 py-6">
@@ -167,7 +245,21 @@ export default function MisBoletos() {
         </p>
       )}
 
-      {user?.uid && !cargando && boletos.length === 0 && !error && (
+      {user?.uid && !cargando && reservasPendientes.length > 0 && (
+        <section className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4">
+          <h2 className="font-semibold text-[#30283b]">Reservas pendientes de activación</h2>
+          <p className="mt-1 text-sm text-[#716b78]">
+            Tu reserva está guardada. El código QR estará disponible cuando el administrador active el evento o llegue su fecha y hora de inicio.
+          </p>
+          <ul className="mt-3 list-inside list-disc text-sm text-[#30283b]">
+            {reservasPendientes.map((boleto) => (
+              <li key={boleto.id}>{boleto.eventoNombre}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {user?.uid && !cargando && reservas.length === 0 && !error && (
         <p className="mt-4 rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-4 text-sm text-[#716b78]">
           No tienes boletos registrados.
         </p>
@@ -206,9 +298,11 @@ export default function MisBoletos() {
                       {boleto.eventoNombre}
                     </h2>
 
-                    <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-2.5">
-                      <QRCodeSVG value={boleto.token} size={140} />
-                    </div>
+                    {estadosEventos.get(boleto.eventoId) === "activo" && (
+                      <div className="rounded-xl border border-[#cfc4dc] bg-[#f3eef8] p-2.5">
+                        <QRCodeSVG value={boleto.token} size={140} />
+                      </div>
+                    )}
 
                     <p className="text-xs text-[#716b78]">
                       Este pase ya no es válido para ingreso.

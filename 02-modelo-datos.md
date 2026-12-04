@@ -60,23 +60,6 @@ La Callable Function `reservarBoleto` crea un solo boleto por visitante y evento
 
 ## Relaciones
 
-<<<<<<< Updated upstream
-- Un visitante puede tener boletos para distintos eventos, pero solo uno por evento.
-- Cada boleto pertenece a un evento y a un visitante.
-- Un boleto puede tener varios intentos de validación.
-- Un validador puede registrar muchos intentos.
-- El QR contiene únicamente el token aleatorio; no incluye datos personales.
-
-```mermaid
-erDiagram
-    USUARIO ||--o{ BOLETO : reserva
-    EVENTO ||--o{ BOLETO : emite
-    BOLETO ||--o{ VALIDACION : registra
-    USUARIO ||--o{ VALIDACION : valida
-
-    USUARIO {
-        string uid PK
-=======
 ## 2. Relaciones
 
 - Un **Usuario** puede realizar **Reservaciones** para diferentes eventos.
@@ -107,7 +90,6 @@ erDiagram
 
     USUARIOS {
         string id
->>>>>>> Stashed changes
         string nombre
         string correo
         string rol
@@ -115,20 +97,6 @@ erDiagram
         timestamp creadoEn
     }
 
-<<<<<<< Updated upstream
-    EVENTO {
-        string eventoId PK
-        string nombre
-        string estado
-        int capacidad
-        int boletosEmitidos
-    }
-
-    BOLETO {
-        string boletoId PK
-        string eventoId FK
-        string usuarioId FK
-=======
     EVENTOS {
         string id
         string nombre
@@ -157,7 +125,6 @@ erDiagram
         string eventoId
         string eventoNombre
         string usuarioId
->>>>>>> Stashed changes
         string token
         string estado
         string tipoUso
@@ -165,13 +132,6 @@ erDiagram
         timestamp utilizadoEn
     }
 
-<<<<<<< Updated upstream
-    VALIDACION {
-        string validacionId PK
-        string idBoleto FK
-        string validadorId FK
-        datetime fechaHora
-=======
     VALIDACIONES {
         string id
         string idBoleto
@@ -180,13 +140,10 @@ erDiagram
         string usuarioId
         string validadorId
         timestamp fechaHora
->>>>>>> Stashed changes
         string resultado
         string motivo
     }
 ```
-<<<<<<< Updated upstream
-=======
 
 ## 4. Consideraciones de integridad y seguridad
 
@@ -199,4 +156,3 @@ erDiagram
 - La validación verifica que el boleto corresponda al evento seleccionado y que no haya sido utilizado o cancelado.
 - Cuando un boleto es autorizado, su estado cambia a utilizado para impedir su reutilización.
 - Los intentos de validación se almacenan para conservar la trazabilidad de los resultados.
->>>>>>> Stashed changes

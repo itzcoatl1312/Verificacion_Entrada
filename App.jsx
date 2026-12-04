@@ -27,7 +27,7 @@ function App() {
     <div className="uno">
       <header className="unopuntodos">
         <button type="button" onClick={() => setVista("catalogo")} className="dos app-logo">
-          Patito
+          Qubi
         </button>
         <nav aria-label="Navegación principal" className="app-nav">
           {opciones.map(([nombre, texto]) => (
